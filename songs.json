@@ -1,0 +1,4 @@
+[
+  { "file": "songs/piosenka1.mp3", "title": "Piosenka 1", "artist": "Wykonawca", "album": "Album" },
+  { "file": "songs/piosenka2.mp3" }
+]
