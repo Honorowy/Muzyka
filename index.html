@@ -141,8 +141,31 @@ $('#file').onchange=async e=>{
 };
 async function remove(id){
  const m=lib.find(x=>x.id===id);if(!m||!confirm(`Usunąć „${m.title}” z biblioteki?`))return;
+ if(m.src)localStorage.setItem(RM,JSON.stringify([...rmList(),m.src]));
  if(cur&&cur.id===id){A.pause();A.removeAttribute('src');cur=null;queue=[]}
  await del(id);await load();
+}
+
+/* --- piosenki z repozytorium (songs.json -> IndexedDB) --- */
+const RM='muzyka-rm';
+const rmList=()=>{try{return JSON.parse(localStorage.getItem(RM)||'[]')}catch(e){return[]}};
+async function sync(){
+ let songs;
+ try{const r=await fetch('songs.json',{cache:'no-store'});if(!r.ok)return;songs=await r.json()}catch(e){return}
+ const have=new Set(lib.map(m=>m.src).filter(Boolean)),rm=new Set(rmList());
+ const todo=songs.filter(s=>!have.has(s.file)&&!rm.has(s.file));
+ if(!todo.length)return;
+ navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+ let n=0;
+ for(const s of todo){
+  toast(`Pobieranie ${++n} z ${todo.length}…`);
+  try{
+   const r=await fetch(s.file);if(!r.ok)throw 0;
+   const b=await r.blob(),t=await tags(b);
+   await save({title:s.title||t.title||s.file.split('/').pop().replace(/\.[^.]+$/,''),artist:s.artist||t.artist||'Nieznany wykonawca',album:s.album||t.album||'Nieznany album',cover:t.cover||null,src:s.file},b);
+  }catch(e){toast('Nie udało się pobrać: '+s.file);await new Promise(r=>setTimeout(r,1500))}
+ }
+ toast();await load();
 }
 
 /* --- widoki --- */
@@ -233,7 +256,7 @@ if('mediaSession' in navigator){
  s('play',()=>A.play());s('pause',()=>A.pause());s('previoustrack',prev);s('nexttrack',()=>next());s('seekto',d=>{A.currentTime=d.seekTime});
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-setPlay();ctl();load();
+setPlay();ctl();load().then(sync);
 </script>
 </body>
 </html>
