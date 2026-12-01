@@ -1,18 +1,21 @@
-const V='muzyka-v2',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const V='muzyka-v3',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const nf=(req,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),ms);fetch(req).then(r=>{clearTimeout(t);ok(r)},e=>{clearTimeout(t);no(e)})});
+const put=(req,res)=>{const c=res.clone();caches.open(V).then(x=>x.put(req,c))};
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- const u=new URL(e.request.url);
+ const q=e.request;
+ if(q.method!=='GET')return;
+ const u=new URL(q.url);
  // mp3 trafiaja do IndexedDB (robi to index.html), wiec SW ich nie cache'uje drugi raz
  if(u.pathname.includes('/songs/'))return;
- // lista piosenek: najpierw siec (zeby nowe utwory byly widoczne od razu), offline -> cache
- if(u.pathname.endsWith('/songs.json')){
-  e.respondWith(fetch(e.request).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(e.request,c));return res}).catch(()=>caches.match(e.request,{ignoreSearch:true})));
+ // strona i lista piosenek: najpierw siec (max 3 s), offline -> cache. Dzieki temu aktualizacje widac od razu
+ if(q.mode==='navigate'||u.pathname.endsWith('/songs.json')||u.pathname.endsWith('/index.html')){
+  e.respondWith(nf(q,3000).then(res=>{if(res.ok)put(q,res);return res}).catch(()=>caches.match(q,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
   return;
  }
- e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>{
-  const n=fetch(e.request).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(e.request,c));return res}).catch(()=>r||caches.match('index.html'));
+ e.respondWith(caches.match(q,{ignoreSearch:true}).then(r=>{
+  const n=fetch(q).then(res=>{put(q,res);return res}).catch(()=>r);
   return r||n;
  }));
 });
