@@ -19,7 +19,7 @@
   },
   {
     "file": "songs/wszystkojedno.mp3",
-    "title": "Wszystkojedno",
+    "title": "Wszystko jedno",
     "artist": "Malik",
     "album": "Album"
   },
@@ -43,8 +43,8 @@
   },
   {
     "file": "songs/payme.mp3",
-    "title": "payme",
-    "artist": "Unknown",
+    "title": "Pay me",
+    "artist": "Javier",
     "album": "Album"
   }
 ]
