@@ -51,25 +51,29 @@
     "file": "songs/112.mp3",
     "title": "112",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/112.jpg"
   },
   {
     "file": "songs/BANDO.mp3",
     "title": "BANDO",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/BANDO.jpg"
   },
   {
     "file": "songs/Bratan.mp3",
     "title": "Bratan",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Bratan.jpg"
   },
   {
     "file": "songs/Czarno Biały Świat.mp3",
     "title": "Czarno Biały Świat",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Czarno Biały Świat.jpg"
   },
   {
     "file": "songs/DELI SUPREME.mp3",
@@ -81,25 +85,29 @@
     "file": "songs/Elon Musk.mp3",
     "title": "Elon Musk",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Elon Musk.jpg"
   },
   {
     "file": "songs/GLOBAL.mp3",
     "title": "GLOBAL",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/GLOBAL.jpg"
   },
   {
     "file": "songs/How.mp3",
     "title": "How",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/How.jpg"
   },
   {
     "file": "songs/Hrabia.mp3",
     "title": "Hrabia",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Hrabia.jpg"
   },
   {
     "file": "songs/I To Jest Fakt.mp3",
@@ -111,7 +119,8 @@
     "file": "songs/Ibiza.mp3",
     "title": "Ibiza",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Ibiza.jpg"
   },
   {
     "file": "songs/JAKOŚ JESTEM.mp3",
@@ -129,55 +138,64 @@
     "file": "songs/LACOSTE.mp3",
     "title": "LACOSTE",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/LACOSTE.jpg"
   },
   {
     "file": "songs/LATER.mp3",
     "title": "LATER",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/LATER.jpg"
   },
   {
     "file": "songs/Labirynt.mp3",
     "title": "Labirynt",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Labirynt.jpg"
   },
   {
     "file": "songs/Louis V.mp3",
     "title": "Louis V",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Louis V.jpg"
   },
   {
     "file": "songs/MOLLY.mp3",
     "title": "MOLLY",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/MOLLY.jpg"
   },
   {
     "file": "songs/MON AMI.mp3",
     "title": "MON AMI",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/MON AMI.jpg"
   },
   {
     "file": "songs/Mam Cię.mp3",
     "title": "Mam Cię",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Mam Cię.jpg"
   },
   {
     "file": "songs/NIE MOGĘ SPAĆ.mp3",
     "title": "NIE MOGĘ SPAĆ",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/NIE MOGĘ SPAĆ.jpg"
   },
   {
     "file": "songs/OULALALA.mp3",
     "title": "OULALALA",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/OULALALA.jpg"
   },
   {
     "file": "songs/Ona Należy Do Podwórek.mp3",
@@ -189,37 +207,43 @@
     "file": "songs/Orbit.mp3",
     "title": "Orbit",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Orbit.jpg"
   },
   {
     "file": "songs/Pach Pach.mp3",
     "title": "Pach Pach",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Pach Pach.jpg"
   },
   {
     "file": "songs/Perypetie.mp3",
     "title": "Perypetie",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Perypetie.jpg"
   },
   {
     "file": "songs/Pressure Makes Diamonds.mp3",
     "title": "Pressure Makes Diamonds",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Pressure Makes Diamonds.jpg"
   },
   {
     "file": "songs/Rutyna.mp3",
     "title": "Rutyna",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Rutyna.jpg"
   },
   {
     "file": "songs/Skaczę w tłum.mp3",
     "title": "Skaczę w tłum",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Skaczę w tłum.jpg"
   },
   {
     "file": "songs/Stuku Puku (feat. Suzan, Daniel Koszczuk, Kwolczi).mp3",
@@ -231,7 +255,8 @@
     "file": "songs/Szampan.mp3",
     "title": "Szampan",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Szampan.jpg"
   },
   {
     "file": "songs/VKIE - MY KONTRA ONI (BEZ WSTĘPU).mp3",
@@ -243,139 +268,162 @@
     "file": "songs/W PLANACH.mp3",
     "title": "W PLANACH",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/W PLANACH.jpg"
   },
   {
     "file": "songs/bez pretensji.mp3",
     "title": "bez pretensji",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/bez pretensji.jpg"
   },
   {
     "file": "songs/biznes.mp3",
     "title": "biznes",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/biznes.jpg"
   },
   {
     "file": "songs/myśli pułapki.mp3",
     "title": "myśli pułapki",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/myśli pułapki.jpg"
   },
   {
     "file": "songs/no i git.mp3",
     "title": "no i git",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/no i git.jpg"
   },
   {
     "file": "songs/puff puff.mp3",
     "title": "puff puff",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/puff puff.jpg"
   },
   {
     "file": "songs/sok.mp3",
     "title": "sok",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/sok.jpg"
   },
   {
     "file": "songs/200.mp3",
     "title": "200",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/200.jpg"
   },
   {
     "file": "songs/6 zer.mp3",
     "title": "6 zer",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/6 zer.jpg"
   },
   {
     "file": "songs/Adieu.mp3",
     "title": "Adieu",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Adieu.jpg"
   },
   {
     "file": "songs/BUMBUM.mp3",
     "title": "BUMBUM",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/BUMBUM.jpg"
   },
   {
     "file": "songs/Biały i młody.mp3",
     "title": "Biały i młody",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Biały i młody.jpg"
   },
   {
     "file": "songs/Botoks.mp3",
     "title": "Botoks",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Botoks.jpg"
   },
   {
     "file": "songs/CALIFORNIA LOVE.mp3",
     "title": "CALIFORNIA LOVE",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/CALIFORNIA LOVE.jpg"
   },
   {
     "file": "songs/Dni powszednie.mp3",
     "title": "Dni powszednie",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Dni powszednie.jpg"
   },
   {
     "file": "songs/Do Fury (diri diri dam dam).mp3",
     "title": "Do Fury (diri diri dam dam)",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Do Fury (diri diri dam dam).jpg"
   },
   {
     "file": "songs/FLEGMA.mp3",
     "title": "FLEGMA",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/FLEGMA.jpg"
   },
   {
     "file": "songs/FRASCATI.mp3",
     "title": "FRASCATI",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/FRASCATI.jpg"
   },
   {
     "file": "songs/FRISBEE.mp3",
     "title": "FRISBEE",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/FRISBEE.jpg"
   },
   {
     "file": "songs/GO!.mp3",
     "title": "GO!",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/GO!.jpg"
   },
   {
     "file": "songs/Gang Albanii - Napad na bank.mp3",
     "title": "Gang Albanii - Napad na bank",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Gang Albanii - Napad na bank.jpg"
   },
   {
     "file": "songs/Gelato.mp3",
     "title": "Gelato",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Gelato.jpg"
   },
   {
     "file": "songs/IDI AMIN.mp3",
     "title": "IDI AMIN",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/IDI AMIN.jpg"
   },
   {
     "file": "songs/JAK MAM WSTAĆ？.mp3",
@@ -417,19 +465,22 @@
     "file": "songs/Królowie życia.mp3",
     "title": "Królowie życia",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Królowie życia.jpg"
   },
   {
     "file": "songs/Księżyc.mp3",
     "title": "Księżyc",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Księżyc.jpg"
   },
   {
     "file": "songs/LEGEND.mp3",
     "title": "LEGEND",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/LEGEND.jpg"
   },
   {
     "file": "songs/Linijki.mp3",
@@ -441,25 +492,29 @@
     "file": "songs/chillwagon.mp3",
     "title": "chillwagon",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/chillwagon.jpg"
   },
   {
     "file": "songs/jumper.mp3",
     "title": "jumper",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/jumper.jpg"
   },
   {
     "file": "songs/MIELI.mp3",
     "title": "MIELI",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/MIELI.jpg"
   },
   {
     "file": "songs/Menago (feat. Otsochodzi).mp3",
     "title": "Menago (feat. Otsochodzi)",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Menago (feat. Otsochodzi).jpg"
   },
   {
     "file": "songs/NIENAWIDZĘ WARSZAWY.mp3",
@@ -471,43 +526,50 @@
     "file": "songs/Na jedna karte.mp3",
     "title": "Na jedna karte",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Na jedna karte.jpg"
   },
   {
     "file": "songs/Na serio.mp3",
     "title": "Na serio",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Na serio.jpg"
   },
   {
     "file": "songs/Narcyz.mp3",
     "title": "Narcyz",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Narcyz.jpg"
   },
   {
     "file": "songs/Niewidzialny.mp3",
     "title": "Niewidzialny",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Niewidzialny.jpg"
   },
   {
     "file": "songs/Nowe Bloki.mp3",
     "title": "Nowe Bloki",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Nowe Bloki.jpg"
   },
   {
     "file": "songs/ORIGINAL.mp3",
     "title": "ORIGINAL",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/ORIGINAL.jpg"
   },
   {
     "file": "songs/OSTATNI RAZ.mp3",
     "title": "OSTATNI RAZ",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/OSTATNI RAZ.jpg"
   },
   {
     "file": "songs/Obudziłem się w Bukareszcie.mp3",
@@ -519,13 +581,15 @@
     "file": "songs/Ona ma.mp3",
     "title": "Ona ma",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Ona ma.jpg"
   },
   {
     "file": "songs/PENTHOUSE 2.mp3",
     "title": "PENTHOUSE 2",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/PENTHOUSE 2.jpg"
   },
   {
     "file": "songs/PLM - powieki (prod. PLM).mp3",
@@ -537,7 +601,8 @@
     "file": "songs/Patrzą na mnie.mp3",
     "title": "Patrzą na mnie",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Patrzą na mnie.jpg"
   },
   {
     "file": "songs/Początek (feat. Krzysztof Zalewski & Dawid Podisadło & Kortez).mp3",
@@ -549,13 +614,15 @@
     "file": "songs/Ponad Prawem.mp3",
     "title": "Ponad Prawem",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Ponad Prawem.jpg"
   },
   {
     "file": "songs/Promienie Słońca.mp3",
     "title": "Promienie Słońca",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Promienie Słońca.jpg"
   },
   {
     "file": "songs/RAP.mp3",
@@ -567,37 +634,43 @@
     "file": "songs/Robię Dym.mp3",
     "title": "Robię Dym",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Robię Dym.jpg"
   },
   {
     "file": "songs/Sicario.mp3",
     "title": "Sicario",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Sicario.jpg"
   },
   {
     "file": "songs/TO NIE MIŁOŚĆ.mp3",
     "title": "TO NIE MIŁOŚĆ",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/TO NIE MIŁOŚĆ.jpg"
   },
   {
     "file": "songs/Toast Toast.mp3",
     "title": "Toast Toast",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Toast Toast.jpg"
   },
   {
     "file": "songs/Traficante.mp3",
     "title": "Traficante",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Traficante.jpg"
   },
   {
     "file": "songs/Trójkąty i Kwadraty.mp3",
     "title": "Trójkąty i Kwadraty",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Trójkąty i Kwadraty.jpg"
   },
   {
     "file": "songs/WAWA022.mp3",
@@ -615,7 +688,8 @@
     "file": "songs/Wasabi.mp3",
     "title": "Wasabi",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Wasabi.jpg"
   },
   {
     "file": "songs/Włóczęga (feat. CatchUp).mp3",
@@ -627,60 +701,70 @@
     "file": "songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3",
     "title": "ZAKOCHAŁEM SIĘ POD APTEKĄ",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/ZAKOCHAŁEM SIĘ POD APTEKĄ.jpg"
   },
   {
     "file": "songs/ZEMSTA.mp3",
     "title": "ZEMSTA",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/ZEMSTA.jpg"
   },
   {
     "file": "songs/Zabiorę Cię Tam.mp3",
     "title": "Zabiorę Cię Tam",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Zabiorę Cię Tam.jpg"
   },
   {
     "file": "songs/Zapomnieć.mp3",
     "title": "Zapomnieć",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Zapomnieć.jpg"
   },
   {
     "file": "songs/Zapytaj O Mnie.mp3",
     "title": "Zapytaj O Mnie",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Zapytaj O Mnie.jpg"
   },
   {
     "file": "songs/Zielona szkoła.mp3",
     "title": "Zielona szkoła",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Zielona szkoła.jpg"
   },
   {
     "file": "songs/lustro.mp3",
     "title": "lustro",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/lustro.jpg"
   },
   {
     "file": "songs/mori.mp3",
     "title": "mori",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/mori.jpg"
   },
   {
     "file": "songs/pierwszy dzień zimy.mp3",
     "title": "pierwszy dzień zimy",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/pierwszy dzień zimy.jpg"
   },
   {
     "file": "songs/skubidubidubidu.mp3",
     "title": "skubidubidubidu",
     "artist": "Unknown",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/skubidubidubidu.jpg"
   }
 ]
