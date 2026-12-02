@@ -43,6 +43,8 @@ def extract_cover(path):
 def build_entry(path):
     name = os.path.splitext(os.path.basename(path))[0]
     title, artist, album = name, "Unknown", "Album"
+    if " - " in name:
+        artist, title = [p.strip() for p in name.split(" - ", 1)]
     try:
         tags = EasyID3(path)
         title = tags.get("title", [title])[0]
