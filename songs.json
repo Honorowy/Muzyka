@@ -282,12 +282,6 @@
     "album": "Album"
   },
   {
-    "file": "songs/wane - U⧸E [Official Audio].mp3",
-    "title": "wane - U⧸E [Official Audio]",
-    "artist": "Unknown",
-    "album": "Album"
-  },
-  {
     "file": "songs/200.mp3",
     "title": "200",
     "artist": "Unknown",
@@ -602,24 +596,6 @@
   {
     "file": "songs/Trójkąty i Kwadraty.mp3",
     "title": "Trójkąty i Kwadraty",
-    "artist": "Unknown",
-    "album": "Album"
-  },
-  {
-    "file": "songs/VKIE - DAM CI PORADY (prod. GMENIU) [🎥： XAWITO].mp3",
-    "title": "VKIE - DAM CI PORADY (prod. GMENIU) [🎥： XAWITO]",
-    "artist": "Unknown",
-    "album": "Album"
-  },
-  {
-    "file": "songs/VKIE - PRAGNIEŃ BRAK (prod. GMENIU) [🎥： XAWITO].mp3",
-    "title": "VKIE - PRAGNIEŃ BRAK (prod. GMENIU) [🎥： XAWITO]",
-    "artist": "Unknown",
-    "album": "Album"
-  },
-  {
-    "file": "songs/VKIE - TRUSKULOWY 2 (prod. SPELLXAST) [🎥： xawito].mp3",
-    "title": "VKIE - TRUSKULOWY 2 (prod. SPELLXAST) [🎥： xawito]",
     "artist": "Unknown",
     "album": "Album"
   },
