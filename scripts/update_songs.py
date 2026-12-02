@@ -80,3 +80,5 @@ for entry in result:
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(result, f, ensure_ascii=False, indent=2)
     f.write("\n")
+
+print(f"Okładki: {sum('cover' in e for e in result)} z {len(result)} utworów")
