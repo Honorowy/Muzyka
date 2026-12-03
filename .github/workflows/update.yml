@@ -1,0 +1,50 @@
+name: Update library
+
+# Po każdym pushu z nowymi utworami albo zmianą aplikacji:
+#  - odświeża songs.json i okładki (scripts/update_songs.py),
+#  - podstawia wersję cache do sw.js (scripts/stamp_sw.py).
+on:
+  push:
+    paths:
+      - 'songs/**'
+      - 'artists.json'
+      - 'scripts/**'
+      - 'index.html'
+      - 'manifest.json'
+      - 'sw.js'
+      - 'icon-*.png'
+      - 'apple-touch-icon.png'
+      - '.github/workflows/update.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-library
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install mutagen pillow
+
+      - run: python scripts/update_songs.py
+
+      - run: python scripts/stamp_sw.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add songs.json covers covers_report.txt sw.js
+          git diff --staged --quiet || git commit -m "Update library [skip ci]"
+          git pull --rebase
+          git push
