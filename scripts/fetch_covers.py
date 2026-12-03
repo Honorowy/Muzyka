@@ -5,6 +5,7 @@ SONGS_JSON = "songs.json"
 ARTISTS_JSON = "artists.json"
 DONE_JSON = "covers/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 COVERS_DIR = "covers"
+DONE_VER = "v2"  # zmiana wersji = ponowne sprawdzenie utworów bez okładki
 ONLY_KNOWN_ARTIST = True  # pomija utwory bez wykonawcy (dopasowanie po samym tytule bywa błędne)
 os.makedirs(COVERS_DIR, exist_ok=True)
 
@@ -34,10 +35,22 @@ def get(url):
         return r.read()
 
 
-def search(term):
+def itunes(term):
     q = urllib.parse.urlencode({"term": term, "media": "music", "entity": "song",
-                                "limit": 10, "country": "PL"})
-    return json.loads(get("https://itunes.apple.com/search?" + q))["results"]
+                                "limit": 25, "country": "PL"})
+    res = json.loads(get("https://itunes.apple.com/search?" + q))["results"]
+    time.sleep(3)  # limit API: ok. 20 zapytań na minutę
+    return [{"title": r["trackName"], "artist": r["artistName"], "src": "iTunes",
+             "art": r["artworkUrl100"].replace("100x100bb", "300x300bb")} for r in res]
+
+
+def deezer(term):
+    q = urllib.parse.urlencode({"q": term, "limit": 25})
+    res = json.loads(get("https://api.deezer.com/search?" + q)).get("data", [])
+    time.sleep(0.3)
+    return [{"title": r["title"], "artist": r["artist"]["name"], "src": "Deezer",
+             "art": r["album"].get("cover_big") or r["album"].get("cover_medium")}
+            for r in res if r.get("album")]
 
 
 def guess(e):
@@ -47,18 +60,36 @@ def guess(e):
     return title, (None if artist == "Unknown" else artist)
 
 
-def find(title, artist):
+ALT = re.compile(r"remix|live|na żywo|akustycz|acoustic|radio edit|version|wersja|instrumental", re.I)
+
+
+def pick(cands, title, artist):
+    """Tytuł musi się zgadzać, wykonawca też (jeśli znany). Oryginał ma pierwszeństwo przed remiksem/live."""
     t = norm(title)
-    clean = re.sub(r"\(.*?\)|\[.*?\]", "", title).strip()
     a = norm(main_artist(artist)) if artist else None
-    for r in search(f"{main_artist(artist)} {clean}" if artist else clean):
-        if norm(r["trackName"]) != t:
+    best = None
+    for c in cands:
+        if not c["art"] or norm(c["title"]) != t:
             continue
         if a:
-            b = norm(r["artistName"])
+            b = norm(c["artist"])
             if a not in b and b not in a:
                 continue
-        return r
+        raw = c["title"]
+        penalty = 2 if ALT.search(raw) else (1 if re.search(r"[(\[]", raw) else 0)
+        if best is None or penalty < best[0]:
+            best = (penalty, c)
+    return best[1] if best else None
+
+
+def find(title, artist):
+    clean = re.sub(r"\(.*?\)|\[.*?\]", "", title).strip()
+    queries = [f"{main_artist(artist)} {clean}", clean] if artist else [clean]
+    for source in (itunes, deezer):
+        for term in queries:
+            c = pick(source(term), title, artist)
+            if c:
+                return c
 
 
 songs = load(SONGS_JSON, [])
@@ -79,7 +110,7 @@ for e in songs:
     title, artist = guess(e)
     ov = artists.get(e["file"])
     has = bool(e.get("cover")) and os.path.exists(e["cover"])
-    key = f'{e["file"]}|{artist}|{title}'
+    key = f'{DONE_VER}|{e["file"]}|{artist}|{title}'
     if key in done:
         continue
     if has and not ov:
@@ -93,9 +124,9 @@ for e in songs:
         out = f"{COVERS_DIR}/{stem}.jpg"
         if r:
             with open(out, "wb") as f:
-                f.write(get(r["artworkUrl100"].replace("100x100bb", "300x300bb")))
+                f.write(get(r["art"]))
             e["cover"] = out
-            report.append(f"OK       {e['file']}  ->  {r['artistName']} - {r['trackName']}")
+            report.append(f"OK       {e['file']}  ->  {r['artist']} - {r['title']}  [{r['src']}]")
         elif has and ov and ov.get("reset_cover"):
             os.remove(e["cover"])
             e.pop("cover", None)
