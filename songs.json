@@ -65,15 +65,13 @@
     "file": "songs/Bratan.mp3",
     "title": "Bratan",
     "artist": "Malik",
-    "album": "Album",
-    "cover": "covers/Bratan.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Czarno Biały Świat.mp3",
     "title": "Czarno Biały Świat",
     "artist": "Malik",
-    "album": "Album",
-    "cover": "covers/Czarno Biały Świat.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/DELI SUPREME.mp3",
@@ -106,8 +104,7 @@
     "file": "songs/Hrabia.mp3",
     "title": "Hrabia",
     "artist": "PLM",
-    "album": "Album",
-    "cover": "covers/Hrabia.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/I To Jest Fakt.mp3",
@@ -132,7 +129,8 @@
     "file": "songs/JONY - DOSIPUNCH (prod. BAHsick).mp3",
     "title": "DOSIPUNCH (prod. BAHsick)",
     "artist": "JONY",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/JONY - DOSIPUNCH (prod. BAHsick).jpg"
   },
   {
     "file": "songs/LACOSTE.mp3",
@@ -145,8 +143,7 @@
     "file": "songs/LATER.mp3",
     "title": "LATER",
     "artist": "Baby V",
-    "album": "Album",
-    "cover": "covers/LATER.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Labirynt.mp3",
@@ -173,8 +170,7 @@
     "file": "songs/MON AMI.mp3",
     "title": "MON AMI",
     "artist": "Kronkel Dom",
-    "album": "Album",
-    "cover": "covers/MON AMI.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Mam Cię.mp3",
@@ -194,8 +190,7 @@
     "file": "songs/OULALALA.mp3",
     "title": "OULALALA",
     "artist": "Sentino",
-    "album": "Album",
-    "cover": "covers/OULALALA.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Ona Należy Do Podwórek.mp3",
@@ -207,8 +202,7 @@
     "file": "songs/Orbit.mp3",
     "title": "Orbit",
     "artist": "Majki",
-    "album": "Album",
-    "cover": "covers/Orbit.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Pach Pach.mp3",
@@ -228,8 +222,7 @@
     "file": "songs/Pressure Makes Diamonds.mp3",
     "title": "Pressure Makes Diamonds",
     "artist": "Malik",
-    "album": "Album",
-    "cover": "covers/Pressure Makes Diamonds.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Rutyna.mp3",
@@ -303,8 +296,7 @@
     "file": "songs/puff puff.mp3",
     "title": "puff puff",
     "artist": "Chillwagon",
-    "album": "Album",
-    "cover": "covers/puff puff.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/sok.mp3",
@@ -401,8 +393,7 @@
     "file": "songs/GO!.mp3",
     "title": "GO!",
     "artist": "Rusina",
-    "album": "Album",
-    "cover": "covers/GO!.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Gang Albanii - Napad na bank.mp3",
@@ -500,15 +491,13 @@
     "file": "songs/jumper.mp3",
     "title": "jumper",
     "artist": "Chillwagon",
-    "album": "Album",
-    "cover": "covers/jumper.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/MIELI.mp3",
     "title": "MIELI",
     "artist": "Malik",
-    "album": "Album",
-    "cover": "covers/MIELI.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Menago (feat. Otsochodzi).mp3",
@@ -562,8 +551,7 @@
     "file": "songs/ORIGINAL.mp3",
     "title": "ORIGINAL",
     "artist": "Kronkel Dom",
-    "album": "Album",
-    "cover": "covers/ORIGINAL.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/OSTATNI RAZ.mp3",
@@ -596,7 +584,8 @@
     "file": "songs/PLM - powieki (prod. PLM).mp3",
     "title": "powieki (prod. PLM)",
     "artist": "PLM",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/PLM - powieki (prod. PLM).jpg"
   },
   {
     "file": "songs/Patrzą na mnie.mp3",
@@ -649,8 +638,7 @@
     "file": "songs/TO NIE MIŁOŚĆ.mp3",
     "title": "TO NIE MIŁOŚĆ",
     "artist": "Rusina",
-    "album": "Album",
-    "cover": "covers/TO NIE MIŁOŚĆ.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Toast Toast.mp3",
@@ -683,14 +671,14 @@
     "file": "songs/Wac Toja - Perfekt (prod. SecretRank).mp3",
     "title": "Perfekt (prod. SecretRank)",
     "artist": "Wac Toja",
-    "album": "Album"
+    "album": "Album",
+    "cover": "covers/Wac Toja - Perfekt (prod. SecretRank).jpg"
   },
   {
     "file": "songs/Wasabi.mp3",
     "title": "Wasabi",
     "artist": "Deemz",
-    "album": "Album",
-    "cover": "covers/Wasabi.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Włóczęga (feat. CatchUp).mp3",
@@ -709,8 +697,7 @@
     "file": "songs/ZEMSTA.mp3",
     "title": "ZEMSTA",
     "artist": "Rusina",
-    "album": "Album",
-    "cover": "covers/ZEMSTA.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Zabiorę Cię Tam.mp3",
@@ -730,8 +717,7 @@
     "file": "songs/Zapytaj O Mnie.mp3",
     "title": "Zapytaj O Mnie",
     "artist": "Sentino",
-    "album": "Album",
-    "cover": "covers/Zapytaj O Mnie.jpg"
+    "album": "Album"
   },
   {
     "file": "songs/Zielona szkoła.mp3",

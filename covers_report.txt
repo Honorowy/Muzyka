@@ -6,109 +6,93 @@ BRAK     songs/5influ.mp3
 BRAK     songs/multisport.mp3
 BRAK     songs/nicea.mp3
 BRAK     songs/payme.mp3
-SPRAWDŹ  songs/112.mp3  ->  PRO8L3M - 112
-SPRAWDŹ  songs/BANDO.mp3  ->  ANNA - Bando
-SPRAWDŹ  songs/Bratan.mp3  ->  Olexesh - Bratan
-SPRAWDŹ  songs/Czarno Biały Świat.mp3  ->  Michał Wiśniewski - Czarno biały świat
+OK       songs/112.mp3  ->  PLM - 112
+ZOSTAWIONO songs/BANDO.mp3  (nie znaleziono nowej, zostaje stara)
+USUNIĘTO songs/Bratan.mp3  (stara okładka była błędna, nowej nie znaleziono)
+USUNIĘTO songs/Czarno Biały Świat.mp3  (stara okładka była błędna, nowej nie znaleziono)
 BRAK     songs/DELI SUPREME.mp3
-SPRAWDŹ  songs/Elon Musk.mp3  ->  LUNA - Elon Musk (W ogniu się unoszę)
-SPRAWDŹ  songs/GLOBAL.mp3  ->  Pusher, Oska030, Baba Hassan & DeeVoe - GLOBAL
-SPRAWDŹ  songs/How.mp3  ->  Białas & Lanek - How
-SPRAWDŹ  songs/Hrabia.mp3  ->  Lady Pank - Hrabia
-BRAK     songs/I To Jest Fakt.mp3
-SPRAWDŹ  songs/Ibiza.mp3  ->  Spontan, Majki, Cypis & Roxaok - IBIZA
-BRAK     songs/JAKOŚ JESTEM.mp3
-BRAK     songs/JONY - DOSIPUNCH (prod. BAHsick).mp3
-SPRAWDŹ  songs/LACOSTE.mp3  ->  Kony & Franky091 - Lacoste
-SPRAWDŹ  songs/LATER.mp3  ->  Rene Liu - Later
-SPRAWDŹ  songs/Labirynt.mp3  ->  Wac Toja - Labirynt
-SPRAWDŹ  songs/Louis V.mp3  ->  Pusher & Baba Hassan - Louis V (feat. Oska030)
-SPRAWDŹ  songs/MOLLY.mp3  ->  PRO8L3M - Molly
-SPRAWDŹ  songs/MON AMI.mp3  ->  Таня Меженцева - Mon Ami
-SPRAWDŹ  songs/Mam Cię.mp3  ->  Paluch, Miroff & Poly - Mam Cię
-SPRAWDŹ  songs/NIE MOGĘ SPAĆ.mp3  ->  KARAŚ/ROGUCKI - Nie mogę spać
-SPRAWDŹ  songs/OULALALA.mp3  ->  Kimotion - OULALALA (feat. Angie Robba)
-BRAK     songs/Ona Należy Do Podwórek.mp3
-SPRAWDŹ  songs/Orbit.mp3  ->  Miley Cyrus - Orbit
-SPRAWDŹ  songs/Pach Pach.mp3  ->  N!GHT & Luneex - PACH! PACH!
-SPRAWDŹ  songs/Perypetie.mp3  ->  CatchUp & Magiera - Perypetie
-SPRAWDŹ  songs/Pressure Makes Diamonds.mp3  ->  Folamour - Pressure Makes Diamonds
-SPRAWDŹ  songs/Rutyna.mp3  ->  KęKę - Rutyna
-SPRAWDŹ  songs/Skaczę w tłum.mp3  ->  Margiela - Skaczę W Tłum (Skaczę W Tłum)
-BRAK     songs/Stuku Puku (feat. Suzan, Daniel Koszczuk, Kwolczi).mp3
-SPRAWDŹ  songs/Szampan.mp3  ->  sanah - Szampan
+ZOSTAWIONO songs/Elon Musk.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/GLOBAL.mp3  ->  Pusher, Oska030, Baba Hassan & DeeVoe - GLOBAL
+OK       songs/How.mp3  ->  Białas & Lanek - How
+USUNIĘTO songs/Hrabia.mp3  (stara okładka była błędna, nowej nie znaleziono)
+ZOSTAWIONO songs/Ibiza.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/JONY - DOSIPUNCH (prod. BAHsick).mp3  ->  Jony & BAHsick - DOSIPUNCH
+OK       songs/LACOSTE.mp3  ->  Kony & Franky091 - Lacoste
+USUNIĘTO songs/LATER.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/Labirynt.mp3  ->  Waima - Labirynt
+OK       songs/Louis V.mp3  ->  Pusher & Baba Hassan - Louis V (feat. Oska030)
+OK       songs/MOLLY.mp3  ->  PRO8L3M - Molly
+USUNIĘTO songs/MON AMI.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/Mam Cię.mp3  ->  Paluch, Miroff & Poly - Mam Cię
+ZOSTAWIONO songs/NIE MOGĘ SPAĆ.mp3  (nie znaleziono nowej, zostaje stara)
+USUNIĘTO songs/OULALALA.mp3  (stara okładka była błędna, nowej nie znaleziono)
+USUNIĘTO songs/Orbit.mp3  (stara okładka była błędna, nowej nie znaleziono)
+ZOSTAWIONO songs/Pach Pach.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/Perypetie.mp3  ->  CatchUp & Magiera - Perypetie
+USUNIĘTO songs/Pressure Makes Diamonds.mp3  (stara okładka była błędna, nowej nie znaleziono)
+ZOSTAWIONO songs/Rutyna.mp3  (nie znaleziono nowej, zostaje stara)
+ZOSTAWIONO songs/Skaczę w tłum.mp3  (nie znaleziono nowej, zostaje stara)
+ZOSTAWIONO songs/Szampan.mp3  (nie znaleziono nowej, zostaje stara)
 BRAK     songs/VKIE - MY KONTRA ONI (BEZ WSTĘPU).mp3
-SPRAWDŹ  songs/W PLANACH.mp3  ->  Beka KSH - W Planach
-SPRAWDŹ  songs/bez pretensji.mp3  ->  PLM - bez pretensji
-SPRAWDŹ  songs/biznes.mp3  ->  Pięć Dwa Dębiec - Biznes
-SPRAWDŹ  songs/myśli pułapki.mp3  ->  Cypek - myśli pułapki
-SPRAWDŹ  songs/no i git.mp3  ->  Frycivk, OG Olgierd & Fryta Beatz - no i git
-SPRAWDŹ  songs/puff puff.mp3  ->  M.anifest, The Cavemen. & Flea - PUFF PUFF
-SPRAWDŹ  songs/sok.mp3  ->  Doublexx & Jutro - Sok
-SPRAWDŹ  songs/200.mp3  ->  Gibbs - 200%
-SPRAWDŹ  songs/6 zer.mp3  ->  The Abstract - 6 Zer (Prod. Flezbeats) [feat. TMS]
-SPRAWDŹ  songs/Adieu.mp3  ->  Rammstein - Adieu
-SPRAWDŹ  songs/BUMBUM.mp3  ->  Sentino & Koneser - BUMBUM
-SPRAWDŹ  songs/Biały i młody.mp3  ->  Bedoes 2115 & Kubi Producent - Biały i młody
-SPRAWDŹ  songs/Botoks.mp3  ->  Witold Mikolajczuk - Botoks
-SPRAWDŹ  songs/CALIFORNIA LOVE.mp3  ->  2Pac - California Love (feat. Dr. Dre & Roger Troutman) [Remix]
-SPRAWDŹ  songs/Dni powszednie.mp3  ->  skumaj, Vkie, 2latefor & macspazzed - Dni powszednie
-SPRAWDŹ  songs/Do Fury (diri diri dam dam).mp3  ->  Faster - Do Fury (diri diri dam dam) [Radio Edit]
-SPRAWDŹ  songs/FLEGMA.mp3  ->  Suumoo - Flegma
-SPRAWDŹ  songs/FRASCATI.mp3  ->  Taco Hemingway & Zeppy Zep - FRASCATI (feat. Livka)
-SPRAWDŹ  songs/FRISBEE.mp3  ->  Ahxello - Frisbee
-SPRAWDŹ  songs/GO!.mp3  ->  CORTIS - GO!
+ZOSTAWIONO songs/W PLANACH.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/bez pretensji.mp3  ->  PLM - bez pretensji
+ZOSTAWIONO songs/biznes.mp3  (nie znaleziono nowej, zostaje stara)
+ZOSTAWIONO songs/myśli pułapki.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/no i git.mp3  ->  Frycivk, OG Olgierd & Fryta Beatz - no i git
+USUNIĘTO songs/puff puff.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/sok.mp3  ->  PLM - sok
+OK       songs/200.mp3  ->  PLM - 200
+ZOSTAWIONO songs/6 zer.mp3  (nie znaleziono nowej, zostaje stara)
+ZOSTAWIONO songs/Adieu.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/BUMBUM.mp3  ->  Sentino & Koneser - BUMBUM
+OK       songs/Biały i młody.mp3  ->  Bedoes 2115 & Kubi Producent - Biały i młody
+ZOSTAWIONO songs/CALIFORNIA LOVE.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/Dni powszednie.mp3  ->  skumaj, Vkie, 2latefor & macspazzed - Dni powszednie
+OK       songs/Do Fury (diri diri dam dam).mp3  ->  Faster - Do Fury (diri diri dam dam) [Radio Edit]
+ZOSTAWIONO songs/FLEGMA.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/FRASCATI.mp3  ->  Taco Hemingway & Zeppy Zep - FRASCATI (feat. Livka)
+ZOSTAWIONO songs/FRISBEE.mp3  (nie znaleziono nowej, zostaje stara)
+USUNIĘTO songs/GO!.mp3  (stara okładka była błędna, nowej nie znaleziono)
 OK       songs/Gang Albanii - Napad na bank.mp3  ->  Gang Albanii - Napad na bank
-SPRAWDŹ  songs/Gelato.mp3  ->  Taco Hemingway - Gelato
-SPRAWDŹ  songs/IDI AMIN.mp3  ->  Sentino, Alberto & Koneser - IDI AMIN
-BRAK     songs/JAK MAM WSTAĆ？.mp3
-BRAK     songs/KRA KRA (feat. Koneser & Pikers).mp3
-BRAK     songs/KRESKÓWKA.mp3
+OK       songs/Gelato.mp3  ->  Taco Hemingway - Gelato
+OK       songs/IDI AMIN.mp3  ->  Sentino, Alberto & Koneser - IDI AMIN
 BRAK     songs/Kinny Zimmer - Jadę Nocą Na Mazurach feat. Szpaku.mp3
-BRAK     songs/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.mp3
-BRAK     songs/Klasa robotnicza albo przypał (feat. Małolat).mp3
-SPRAWDŹ  songs/Królowie życia.mp3  ->  Gang Albanii - Królowie życia
-SPRAWDŹ  songs/Księżyc.mp3  ->  Kacper HTA & Gibbs - Księżyc
-SPRAWDŹ  songs/LEGEND.mp3  ->  Tevvez - Legend
-BRAK     songs/Linijki.mp3
-SPRAWDŹ  songs/chillwagon.mp3  ->  Chillwagon - chillwagon (trailer)
-SPRAWDŹ  songs/jumper.mp3  ->  Waterflame - Jumper
-SPRAWDŹ  songs/MIELI.mp3  ->  Coro Fradis Furlans - Mieli
-SPRAWDŹ  songs/Menago (feat. Otsochodzi).mp3  ->  PlanBe - Menago (feat. Otsochodzi)
-BRAK     songs/NIENAWIDZĘ WARSZAWY.mp3
-SPRAWDŹ  songs/Na jedna karte.mp3  ->  Wojni & Wrobel - NA JEDNĄ KARTĘ
-SPRAWDŹ  songs/Na serio.mp3  ->  Białas & Lanek - Na serio (feat. Bedoes 2115)
-SPRAWDŹ  songs/Narcyz.mp3  ->  ŁZY Adam Konkol - Narcyz
-SPRAWDŹ  songs/Niewidzialny.mp3  ->  Gibbs - Niewidzialny
-SPRAWDŹ  songs/Nowe Bloki.mp3  ->  M.O.S.A.D. & Sentino - Nowe Bloki
-SPRAWDŹ  songs/ORIGINAL.mp3  ->  Malcolm Todd - Original
-SPRAWDŹ  songs/OSTATNI RAZ.mp3  ->  Sentino, BNP & Kaz Bałagane - OSTATNI RAZ
-BRAK     songs/Obudziłem się w Bukareszcie.mp3
-SPRAWDŹ  songs/Ona ma.mp3  ->  majtis, Alien BSC & samunowak - Ona Ma
-SPRAWDŹ  songs/PENTHOUSE 2.mp3  ->  Sentino, Koneser & BNP - PENTHOUSE 2
-BRAK     songs/PLM - powieki (prod. PLM).mp3
-SPRAWDŹ  songs/Patrzą na mnie.mp3  ->  Panteraz - Patrzą Na Mnie
-BRAK     songs/Początek (feat. Krzysztof Zalewski & Dawid Podisadło & Kortez).mp3
-SPRAWDŹ  songs/Ponad Prawem.mp3  ->  KWLQ - PONAD PRAWEM
-SPRAWDŹ  songs/Promienie Słońca.mp3  ->  Young Igi - Promienie Słońca
-BRAK     songs/RAP.mp3
-SPRAWDŹ  songs/Robię Dym.mp3  ->  Teka - Robię Dym (feat. Sentino)
-SPRAWDŹ  songs/Sicario.mp3  ->  Slon - Sicario (feat. Szpaku)
-SPRAWDŹ  songs/TO NIE MIŁOŚĆ.mp3  ->  Disco Attack - To Nie Miłość
-SPRAWDŹ  songs/Toast Toast.mp3  ->  Szczyl - Toast Toast (feat. Agatka Mierzwa)
-SPRAWDŹ  songs/Traficante.mp3  ->  DJ Remo & Sentino - Traficante
-SPRAWDŹ  songs/Trójkąty i Kwadraty.mp3  ->  Dawid Podsiadło - Trójkąty i Kwadraty
-BRAK     songs/WAWA022.mp3
-BRAK     songs/Wac Toja - Perfekt (prod. SecretRank).mp3
-SPRAWDŹ  songs/Wasabi.mp3  ->  Cavetown - wasabi
-BRAK     songs/Włóczęga (feat. CatchUp).mp3
-SPRAWDŹ  songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3  ->  Taco Hemingway & Rumak - ZAKOCHAŁEM SIĘ POD APTEKĄ (feat. Livka)
-SPRAWDŹ  songs/ZEMSTA.mp3  ->  Przemek Kucyk & zimny gulasz - Zemsta
-SPRAWDŹ  songs/Zabiorę Cię Tam.mp3  ->  Fukaj & Vito Bambino - Zabiore Cię Tam
-SPRAWDŹ  songs/Zapomnieć.mp3  ->  MiłyPan - Zapomnieć
-SPRAWDŹ  songs/Zapytaj O Mnie.mp3  ->  Jan Wojdak & Wawele - Zapytaj o mnie
-SPRAWDŹ  songs/Zielona szkoła.mp3  ->  xavier. & NBALVCKY - Zielona Szkoła
-SPRAWDŹ  songs/lustro.mp3  ->  Katarzyna Pysiak - Lustro
-SPRAWDŹ  songs/mori.mp3  ->  Dawid Podsiadło - mori
-SPRAWDŹ  songs/pierwszy dzień zimy.mp3  ->  Kenopsja - Pierwszy dzień zimy
-SPRAWDŹ  songs/skubidubidubidu.mp3  ->  Seni - Skubidubidubidu
+ZOSTAWIONO songs/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/Królowie życia.mp3  ->  Gang Albanii - Królowie życia
+OK       songs/Księżyc.mp3  ->  Kacper HTA & Gibbs - Księżyc
+OK       songs/LEGEND.mp3  ->  Sentino - LEGEND
+OK       songs/chillwagon.mp3  ->  Chillwagon - chillwagon
+USUNIĘTO songs/jumper.mp3  (stara okładka była błędna, nowej nie znaleziono)
+USUNIĘTO songs/MIELI.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/Menago (feat. Otsochodzi).mp3  ->  PlanBe - Menago (feat. Otsochodzi)
+ZOSTAWIONO songs/Na jedna karte.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/Na serio.mp3  ->  Białas & Lanek - Na serio (feat. Bedoes 2115)
+OK       songs/Narcyz.mp3  ->  Kaz Bałagane - Narcyz
+OK       songs/Niewidzialny.mp3  ->  Gibbs - Niewidzialny
+OK       songs/Nowe Bloki.mp3  ->  M.O.S.A.D. & Sentino - Nowe Bloki
+USUNIĘTO songs/ORIGINAL.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/OSTATNI RAZ.mp3  ->  Sentino, BNP & Kaz Bałagane - OSTATNI RAZ
+OK       songs/Ona ma.mp3  ->  Brylant & Popek - Ona ma
+OK       songs/PENTHOUSE 2.mp3  ->  Sentino, Koneser & BNP - PENTHOUSE 2
+OK       songs/PLM - powieki (prod. PLM).mp3  ->  PLM - powieki
+ZOSTAWIONO songs/Patrzą na mnie.mp3  (nie znaleziono nowej, zostaje stara)
+ZOSTAWIONO songs/Ponad Prawem.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/Promienie Słońca.mp3  ->  Young Igi - Promienie Słońca
+OK       songs/Robię Dym.mp3  ->  Teka - Robię Dym (feat. Sentino)
+ZOSTAWIONO songs/Sicario.mp3  (nie znaleziono nowej, zostaje stara)
+USUNIĘTO songs/TO NIE MIŁOŚĆ.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/Toast Toast.mp3  ->  Szczyl - Toast Toast (feat. Agatka Mierzwa)
+OK       songs/Traficante.mp3  ->  DJ Remo & Sentino - Traficante
+OK       songs/Trójkąty i Kwadraty.mp3  ->  Dawid Podsiadło - Trójkąty i Kwadraty (na żywo, akustycznie)
+OK       songs/Wac Toja - Perfekt (prod. SecretRank).mp3  ->  Wac Toja - Perfekt
+USUNIĘTO songs/Wasabi.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3  ->  Taco Hemingway & Rumak - ZAKOCHAŁEM SIĘ POD APTEKĄ (feat. Livka)
+USUNIĘTO songs/ZEMSTA.mp3  (stara okładka była błędna, nowej nie znaleziono)
+OK       songs/Zabiorę Cię Tam.mp3  ->  Fukaj & Vito Bambino - Zabiore Cię Tam
+OK       songs/Zapomnieć.mp3  ->  MiłyPan - Zapomnieć
+USUNIĘTO songs/Zapytaj O Mnie.mp3  (stara okładka była błędna, nowej nie znaleziono)
+ZOSTAWIONO songs/Zielona szkoła.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/lustro.mp3  ->  PLM - lustro
+OK       songs/mori.mp3  ->  Dawid Podsiadło - mori
+ZOSTAWIONO songs/pierwszy dzień zimy.mp3  (nie znaleziono nowej, zostaje stara)
+OK       songs/skubidubidubidu.mp3  ->  Majki - skubidubidubidu (feat. Seni) [Majki Remix]
