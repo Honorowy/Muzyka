@@ -188,7 +188,7 @@ async function sync(){
  const by=new Map(lib.filter(m=>m.src).map(m=>[m.src,m]));
  for(const s of songs){
   const e=by.get(s.file);
-  if(e){let u=0;if(s.cover&&e.coverUrl!==s.cover){e.coverUrl=s.cover;u=1}for(const k of ['title','artist','album'])if(s[k]&&e[k]!==s[k]){e[k]=s[k];u=1}if(u){await putMeta(e);ch++}continue}
+  if(e){let u=0;if((e.coverUrl||null)!==(s.cover||null)){e.coverUrl=s.cover||null;u=1}for(const k of ['title','artist','album'])if(s[k]&&e[k]!==s[k]){e[k]=s[k];u=1}if(u){await putMeta(e);ch++}continue}
   if(rm.has(s.file))continue;
   await addMeta({title:s.title||s.file.split('/').pop().replace(/\.[^.]+$/,''),artist:s.artist||'Nieznany wykonawca',album:s.album||'Nieznany album',cover:null,coverUrl:s.cover||null,src:s.file,offline:false});ch++;
  }
