@@ -1,4 +1,4 @@
-const V='muzyka-5f833589',C='muzyka-covers',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const V='muzyka-0800d13f',C='muzyka-covers',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
 // V podmienia scripts/stamp_sw.py (hash plików aplikacji); C (okładki) przeżywa zmianę wersji
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
