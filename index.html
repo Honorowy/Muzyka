@@ -177,26 +177,36 @@ const INVIDIOUS_INSTANCES = [
   "https://vid.priv.au"
 ];
 /* --- Stabilne API wyszukiwania muzyki z sieci --- */
+/* --- Stabilne API wyszukiwania muzyki z sieci --- */
 let remoteResults = [];
 let remoteLoading = false;
 let searchTimeout = null;
+let searchSeq = 0; // Licznik zapobiegający nadpisaniu nowszych wyników starszymi
 
 async function searchRemote(query) {
-  if(!query || query.length < 2) {
+  const mySeq = ++searchSeq;
+  const trimmed = (query || '').trim();
+
+  if(trimmed.length < 2) {
     remoteResults = [];
     remoteLoading = false;
     list();
     return;
   }
+
+  // Czyścimy stare wyniki i pokazujemy status ładowania od razu
+  remoteResults = [];
   remoteLoading = true;
   list();
 
   try {
-    // Korzystamy z publicznego, darmowego API iTunes Search (doskonała baza utworów muzycznych)
-    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=15&country=PL`);
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(trimmed)}&media=music&entity=song&limit=15&country=PL`);
     if(!res.ok) throw new Error('Network error');
     const data = await res.json();
-    
+
+    // Jeśli w międzyczasie użytkownik wpisał coś innego, ignorujemy ten spóźniony wynik
+    if(mySeq !== searchSeq) return;
+
     remoteResults = (data.results || []).map(x => ({
       id: 'remote_' + x.trackId,
       title: x.trackName,
@@ -204,12 +214,13 @@ async function searchRemote(query) {
       album: x.collectionName || 'Album',
       dur: Math.round((x.trackTimeMillis || 0) / 1000),
       cover: (x.artworkUrl100 || '').replace('100x100bb', '300x300bb'),
-      previewUrl: x.previewUrl // 30-sekundowy darmowy i legalny podgląd audio wprost od Apple
+      previewUrl: x.previewUrl
     }));
-    
+
     remoteLoading = false;
     list();
   } catch(e) {
+    if(mySeq !== searchSeq) return;
     remoteResults = [];
     remoteLoading = false;
     list();
