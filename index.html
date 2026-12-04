@@ -237,6 +237,7 @@ async function playRemote(item) {
     offline: false
   };
   
+  gid++; queue=[]; base=[]; qi=-1;
   cur = virtualSong;
   if(A.dataset.u) URL.revokeObjectURL(A.dataset.u);
   A.removeAttribute('data-u');
@@ -548,15 +549,15 @@ function list(){
         </div>
       `).join('');
     } else {
-      html += '<p class="info">Brak wyników z sieci.</p>';
+      html += q.trim().length>=2 ? '<p class="info">Brak wyników z sieci.</p>' : '<p class="info">Wpisz co najmniej 2 znaki.</p>';
     }
   } else {
     html += '<p class="empty s">Wpisz tytuł utworu lub wykonawcę, aby wyszukać w bibliotece i w internecie.</p>';
   }
   
   el.innerHTML = html;
-  view = [];
-  curSongs = [];
+  view = r.map(m=>m.id);
+  curSongs = r;
   return;
  }
 
@@ -774,7 +775,7 @@ const setPlay=()=>{
 A.onplay=A.onpause=setPlay;
 A.ontimeupdate=()=>{
  if(!cur||!isFinite(A.duration))return;
- const n=Date.now();if(n-lsv>3000){lsv=n;W(LS,{k:fk(cur),t:A.currentTime})}
+ const n=Date.now();if(n-lsv>3000){lsv=n;if(cur.id!==999999)W(LS,{k:fk(cur),t:A.currentTime})}
  if(sleepAt&&n>=sleepAt){sleepSet();A.pause();flash('Timer: zatrzymano')}
  if(!preDone&&A.duration-A.currentTime<20){preDone=1;preload(1)}
  if(!drag){$('#seek').max=A.duration;$('#seek').value=A.currentTime;$('#tc').textContent=fmt(A.currentTime)}
