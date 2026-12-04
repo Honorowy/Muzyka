@@ -14,6 +14,8 @@ self.addEventListener('fetch',e=>{
  const q=e.request;
  if(q.method!=='GET')return;
  const u=new URL(q.url);
+ // zewnetrzne zadania (np. wyszukiwanie iTunes) idą prosto do sieci, bez cache
+ if(u.origin!==location.origin)return;
  // mp3 trafiaja do IndexedDB (robi to index.html), wiec SW ich nie cache'uje drugi raz
  if(u.pathname.includes('/songs/'))return;
  // okladki maja ?v=hash w adresie, wiec wpis jest niezmienny: cache-first po dokladnym URL-u
@@ -27,7 +29,7 @@ self.addEventListener('fetch',e=>{
   return;
  }
  e.respondWith(caches.match(q,{ignoreSearch:true}).then(r=>{
-  const n=fetch(q).then(res=>{put(q,res);return res}).catch(()=>r);
+  const n=fetch(q).then(res=>{if(res.ok)put(q,res);return res}).catch(()=>r);
   return r||n;
  }));
 });
