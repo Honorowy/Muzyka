@@ -168,20 +168,11 @@ const QK='muzyka-queue',LS='muzyka-last',PR='muzyka-prefs',PK='muzyka-pl',SK='mu
 {const p=J(PR,{});shuf=p.shuf?1:0;rep=p.rep|0;rate=p.rate||1}
 const savePr=()=>W(PR,{shuf,rep,rate});
 
-/* --- Piped API dla wyszukiwania w sieci --- */
-/* --- Invidious API dla stabilnego wyszukiwania w sieci --- */
-const INVIDIOUS_INSTANCES = [
-  "https://invidious.nerdvpn.de",
-  "https://inv.nadeko.net",
-  "https://invidious.perennialte.ch",
-  "https://vid.priv.au"
-];
-/* --- Stabilne API wyszukiwania muzyki z sieci --- */
 /* --- Stabilne API wyszukiwania muzyki z sieci --- */
 let remoteResults = [];
 let remoteLoading = false;
 let searchTimeout = null;
-let searchSeq = 0; // Licznik zapobiegający nadpisaniu nowszych wyników starszymi
+let searchSeq = 0;
 
 async function searchRemote(query) {
   const mySeq = ++searchSeq;
@@ -194,7 +185,6 @@ async function searchRemote(query) {
     return;
   }
 
-  // Czyścimy stare wyniki i pokazujemy status ładowania od razu
   remoteResults = [];
   remoteLoading = true;
   list();
@@ -204,7 +194,6 @@ async function searchRemote(query) {
     if(!res.ok) throw new Error('Network error');
     const data = await res.json();
 
-    // Jeśli w międzyczasie użytkownik wpisał coś innego, ignorujemy ten spóźniony wynik
     if(mySeq !== searchSeq) return;
 
     remoteResults = (data.results || []).map(x => ({
@@ -501,9 +490,18 @@ function render(keep){
   sq.value=q;
   sq.oninput=e=>{
     q=e.target.value;
-    list();
     clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => searchRemote(q), 400);
+    if(q.trim().length < 2){
+      searchSeq++;
+      remoteResults = [];
+      remoteLoading = false;
+      list();
+    } else {
+      remoteLoading = true;
+      remoteResults = [];
+      list();
+      searchTimeout = setTimeout(() => searchRemote(q), 350);
+    }
   };
  }
  el.onclick=onListClick;el.oncontextmenu=e=>{const r=e.target.closest('.row[data-i]');if(!r)return;e.preventDefault();if(Date.now()-lastMenu>900)menu(byId.get(+r.dataset.i))};
@@ -533,7 +531,7 @@ function list(){
     html += `<p class="info" style="padding: 4px 0; font-weight: 600;">Lokalne w bibliotece</p>`;
     html += r.length ? r.map(rowHtml).join('') : '<p class="info">Brak lokalnych wyników.</p>';
     
-    html += `<p class="info" style="padding: 16px 0 4px; font-weight: 600;">Wyniki z YouTube Music / iTunes</p>`;
+    html += `<p class="info" style="padding: 16px 0 4px; font-weight: 600;">Wyniki z iTunes / sieci</p>`;
     if(remoteLoading) {
       html += '<p class="info">Szukam w internecie...</p>';
     } else if(remoteResults.length) {
@@ -585,7 +583,7 @@ function list(){
  curSongs=r;view=r.map(m=>m.id);
  const empty=!r.length&&bar?`<p class="empty s">${sel==='fav'?'Brak ulubionych.<br>Dotknij ♡ przy utworze.':'Playlista jest pusta.<br>Dodaj utwory z menu ···.'}</p>`:'';
  const mo=tab==='playlists'&&sel!=='fav'?'<div class="tb"><button class="pill" data-act="more" aria-label="Opcje playlisty">···</button></div>':'';
- el.innerHTML=(bar?(r.length?tbar(r):mo):'')+empty+r.apper?.(...) || r.map(rowHtml).join('');
+ el.innerHTML=(bar?(r.length?tbar(r):mo):'')+empty+r.map(rowHtml).join('');
  if(bar)stor();
 }
 function onListClick(e){
@@ -824,7 +822,7 @@ function npOpen(on){
  np.classList.toggle('open',on);np.inert=!on;
  for(const e of [$('#app'),$('nav'),$('#mini')])e.inert=on;
  if(on)$('.grab').focus({preventScroll:true});
- else{np.classList.remove('q');$('#qb').classList.remove('on');if(had&&cur곡||cur)$('.mm').focus({preventScroll:true})}
+ else{np.classList.remove('q');$('#qb').classList.remove('on');if(had&&cur)$('.mm').focus({preventScroll:true})}
 }
 $('.mm').onclick=()=>npOpen(true);
 let ty=null,tx0=0;
