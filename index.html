@@ -169,10 +169,12 @@ const QK='muzyka-queue',LS='muzyka-last',PR='muzyka-prefs',PK='muzyka-pl',SK='mu
 const savePr=()=>W(PR,{shuf,rep,rate});
 
 /* --- Piped API dla wyszukiwania w sieci --- */
-const PIPED_INSTANCES = [
-  "https://pipedapi.kavin.rocks",
-  "https://pipedapi.yt.artemislena.eu",
-  "https://pipedapi.privacy.com.de"
+/* --- Invidious API dla stabilnego wyszukiwania w sieci --- */
+const INVIDIOUS_INSTANCES = [
+  "https://invidious.nerdvpn.de",
+  "https://inv.nadeko.net",
+  "https://invidious.perennialte.ch",
+  "https://vid.priv.au"
 ];
 let remoteResults = [];
 let remoteLoading = false;
@@ -188,22 +190,22 @@ async function searchRemote(query) {
   remoteLoading = true;
   list();
 
-  for(const host of PIPED_INSTANCES) {
+  for(const host of INVIDIOUS_INSTANCES) {
     try {
-      const res = await fetch(`${host}/search?q=${encodeURIComponent(query)}&filter=music_songs`, {signal: AbortSignal.timeout(4000)});
+      const res = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, {signal: AbortSignal.timeout(4000)});
       if(!res.ok) continue;
       const data = await res.json();
-      const items = data.items || data;
       
-      remoteResults = items.filter(x => x.type === 'stream' || x.duration).slice(0, 15).map(x => ({
-        id: 'remote_' + x.url.split('v=').pop(),
+      remoteResults = data.map(x => ({
+        id: 'remote_' + x.videoId,
         title: x.title,
-        artist: x.uploaderName || 'Nieznany wykonawca',
+        artist: x.author || 'Nieznany wykonawca',
         album: 'YouTube Music',
-        dur: x.duration || 0,
-        cover: x.thumbnail,
-        url: 'https://www.youtube.com' + x.url
-      }));
+        dur: x.lengthSeconds || 0,
+        cover: x.videoThumbnails && x.videoThumbnails.length ? x.videoThumbnails[0].url : '',
+        url: 'https://www.youtube.com/watch?v=' + x.videoId
+      })).slice(0, 15);
+      
       remoteLoading = false;
       list();
       return;
@@ -218,17 +220,20 @@ async function playRemote(item) {
   toast('Pobieranie strumienia audio...');
   const videoId = item.url.split('v=').pop();
   
-  for(const host of PIPED_INSTANCES) {
+  for(const host of INVIDIOUS_INSTANCES) {
     try {
-      const res = await fetch(`${host}/streams/${videoId}`, {signal: AbortSignal.timeout(4000)});
+      const res = await fetch(`${host}/api/v1/videos/${videoId}`, {signal: AbortSignal.timeout(4000)});
       if(!res.ok) continue;
       const data = await res.json();
       
-      const audioStreams = (data.audioStreams || []).filter(x => x.url);
-      if(!audioStreams.length) continue;
+      // Szukamy formatów audio (adaptiveFormats z typem audio/m4a lub audio/webm)
+      let streams = (data.adaptiveFormats || []).filter(x => x.type && x.type.includes('audio'));
+      if(!streams.length) streams = data.formatStreams || [];
+      if(!streams.length) continue;
       
-      audioStreams.sort((a,b) => (b.bitrate || 0) - (a.bitrate || 0));
-      const streamUrl = audioStreams[0].url;
+      // Sortujemy po najwyższej jakości / bitrate
+      streams.sort((a,b) => (b.bitrate || 0) - (a.bitrate || 0));
+      const streamUrl = streams[0].url;
       
       toast();
       
