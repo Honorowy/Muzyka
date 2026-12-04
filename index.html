@@ -176,6 +176,7 @@ const INVIDIOUS_INSTANCES = [
   "https://invidious.perennialte.ch",
   "https://vid.priv.au"
 ];
+/* --- Stabilne API wyszukiwania muzyki z sieci --- */
 let remoteResults = [];
 let remoteLoading = false;
 let searchTimeout = null;
@@ -190,78 +191,61 @@ async function searchRemote(query) {
   remoteLoading = true;
   list();
 
-  for(const host of INVIDIOUS_INSTANCES) {
-    try {
-      const res = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, {signal: AbortSignal.timeout(4000)});
-      if(!res.ok) continue;
-      const data = await res.json();
-      
-      remoteResults = data.map(x => ({
-        id: 'remote_' + x.videoId,
-        title: x.title,
-        artist: x.author || 'Nieznany wykonawca',
-        album: 'YouTube Music',
-        dur: x.lengthSeconds || 0,
-        cover: x.videoThumbnails && x.videoThumbnails.length ? x.videoThumbnails[0].url : '',
-        url: 'https://www.youtube.com/watch?v=' + x.videoId
-      })).slice(0, 15);
-      
-      remoteLoading = false;
-      list();
-      return;
-    } catch(e) {}
+  try {
+    // Korzystamy z publicznego, darmowego API iTunes Search (doskonała baza utworów muzycznych)
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=15&country=PL`);
+    if(!res.ok) throw new Error('Network error');
+    const data = await res.json();
+    
+    remoteResults = (data.results || []).map(x => ({
+      id: 'remote_' + x.trackId,
+      title: x.trackName,
+      artist: x.artistName,
+      album: x.collectionName || 'Album',
+      dur: Math.round((x.trackTimeMillis || 0) / 1000),
+      cover: (x.artworkUrl100 || '').replace('100x100bb', '300x300bb'),
+      previewUrl: x.previewUrl // 30-sekundowy darmowy i legalny podgląd audio wprost od Apple
+    }));
+    
+    remoteLoading = false;
+    list();
+  } catch(e) {
+    remoteResults = [];
+    remoteLoading = false;
+    list();
   }
-  remoteResults = [];
-  remoteLoading = false;
-  list();
 }
 
 async function playRemote(item) {
-  toast('Pobieranie strumienia audio...');
-  const videoId = item.url.split('v=').pop();
-  
-  for(const host of INVIDIOUS_INSTANCES) {
-    try {
-      const res = await fetch(`${host}/api/v1/videos/${videoId}`, {signal: AbortSignal.timeout(4000)});
-      if(!res.ok) continue;
-      const data = await res.json();
-      
-      // Szukamy formatów audio (adaptiveFormats z typem audio/m4a lub audio/webm)
-      let streams = (data.adaptiveFormats || []).filter(x => x.type && x.type.includes('audio'));
-      if(!streams.length) streams = data.formatStreams || [];
-      if(!streams.length) continue;
-      
-      // Sortujemy po najwyższej jakości / bitrate
-      streams.sort((a,b) => (b.bitrate || 0) - (a.bitrate || 0));
-      const streamUrl = streams[0].url;
-      
-      toast();
-      
-      const virtualSong = {
-        id: 999999,
-        title: item.title,
-        artist: item.artist,
-        album: item.album,
-        dur: item.dur,
-        coverUrl: item.cover,
-        src: streamUrl,
-        offline: false
-      };
-      
-      cur = virtualSong;
-      if(A.dataset.u) URL.revokeObjectURL(A.dataset.u);
-      A.removeAttribute('data-u');
-      A.src = streamUrl;
-      A.play().catch(e => warn('Błąd odtwarzania strumienia: ' + e.message));
-      
-      ui();
-      meta(virtualSong);
-      tint(virtualSong);
-      return;
-    } catch(e) {}
+  if(!item.previewUrl) {
+    toast('Brak dostępnego strumienia dla tego utworu');
+    setTimeout(toast, 3000);
+    return;
   }
-  toast('Nie udało się odtworzyć utworu z sieci');
-  setTimeout(toast, 3000);
+  
+  toast('Odtwarzanie podglądu audio...');
+  setTimeout(toast, 1500);
+
+  const virtualSong = {
+    id: 999999,
+    title: item.title,
+    artist: item.artist,
+    album: item.album,
+    dur: item.dur,
+    coverUrl: item.cover,
+    src: item.previewUrl,
+    offline: false
+  };
+  
+  cur = virtualSong;
+  if(A.dataset.u) URL.revokeObjectURL(A.dataset.u);
+  A.removeAttribute('data-u');
+  A.src = item.previewUrl;
+  A.play().catch(e => warn('Błąd odtwarzania: ' + e.message));
+  
+  ui();
+  meta(virtualSong);
+  tint(virtualSong);
 }
 
 /* --- baza: metadane i audio w osobnych magazynach --- */
