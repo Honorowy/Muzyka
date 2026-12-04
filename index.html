@@ -523,15 +523,17 @@ function tbar(ms){
 function list(){
  const el=$('#list');if(!el)return;
  const d=drill();
+ 
  if(tab=='search'){
   const s=norm(q);
   let r = s ? lib.filter(m=>norm(m.title+' '+m.artist+' '+m.album).includes(s)) : [];
   let html = '';
+  
   if(s) {
     html += `<p class="info" style="padding: 4px 0; font-weight: 600;">Lokalne w bibliotece</p>`;
     html += r.length ? r.map(rowHtml).join('') : '<p class="info">Brak lokalnych wyników.</p>';
     
-    html += `<p class="info" style="padding: 16px 0 4px; font-weight: 600;">Wyniki z YouTube Music</p>`;
+    html += `<p class="info" style="padding: 16px 0 4px; font-weight: 600;">Wyniki z YouTube Music / iTunes</p>`;
     if(remoteLoading) {
       html += '<p class="info">Szukam w internecie...</p>';
     } else if(remoteResults.length) {
@@ -543,23 +545,24 @@ function list(){
               <b>${esc(m.title)}</b>
               <span>${esc(m.artist)} ${m.dur ? '· ' + fmt(m.dur) : ''}</span>
             </div>
-            <button class="dl" style="color:var(--acc); font-weight:bold; font-size:16px;" data-remotedl="${idx}" aria-label="Odtwórz strumień">▶</button>
+            <button class="dl" style="color:var(--acc); font-weight:bold; font-size:16px;" data-remotedl="${idx}" aria-label="Odtwórz podgląd">▶</button>
           </div>
         </div>
       `).join('');
     } else {
-      html += '<p class="info">Brak wyników z sieci...</p>';
+      html += '<p class="info">Brak wyników z sieci.</p>';
     }
   } else {
     html += '<p class="empty s">Wpisz tytuł utworu lub wykonawcę, aby wyszukać w bibliotece i w internecie.</p>';
   }
+  
   el.innerHTML = html;
   view = [];
   curSongs = [];
   return;
-}
+ }
 
-if(!lib.length){el.innerHTML='<p class="empty">Biblioteka jest pusta.<br>Dotknij „Dodaj” i wybierz pliki MP3.</p>';view=curSongs=[];return}
+ if(!lib.length){el.innerHTML='<p class="empty">Biblioteka jest pusta.<br>Dotknij „Dodaj” i wybierz pliki MP3.</p>';view=curSongs=[];return}
  if(tab=='artists'&&!d){
   el.innerHTML='<div class="grid ar">'+groups().map(g=>`<div data-a="${esc(g.k)}" role="button" tabindex="0" aria-label="${esc(g.name)}, ${nSongs(g.ms.length)}">${art(g.ms.find(hc)||g.ms[0])}<b>${esc(g.name)}</b><span>${nSongs(g.ms.length)}</span></div>`).join('')+'</div>';
   return;
@@ -582,7 +585,7 @@ if(!lib.length){el.innerHTML='<p class="empty">Biblioteka jest pusta.<br>Dotknij
  curSongs=r;view=r.map(m=>m.id);
  const empty=!r.length&&bar?`<p class="empty s">${sel==='fav'?'Brak ulubionych.<br>Dotknij ♡ przy utworze.':'Playlista jest pusta.<br>Dodaj utwory z menu ···.'}</p>`:'';
  const mo=tab==='playlists'&&sel!=='fav'?'<div class="tb"><button class="pill" data-act="more" aria-label="Opcje playlisty">···</button></div>':'';
- el.innerHTML=(bar?(r.length?tbar(r):mo):'')+empty+r.map(rowHtml).join('');
+ el.innerHTML=(bar?(r.length?tbar(r):mo):'')+empty+r.apper?.(...) || r.map(rowHtml).join('');
  if(bar)stor();
 }
 function onListClick(e){
