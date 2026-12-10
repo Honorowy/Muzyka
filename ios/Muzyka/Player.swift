@@ -172,7 +172,14 @@ final class PlayerStore: ObservableObject {
         current = t
         clock.duration = t.duration
         clock.time = t0
-        let item = AVPlayerItem(url: url)
+        let item: AVPlayerItem
+        if t.src != nil, !url.isFileURL {
+            // Wydania GitHuba oddają pliki jako application/octet-stream - podpowiadamy typ audio.
+            let asset = AVURLAsset(url: url, options: ["AVURLAssetOutOfBandMIMETypeKey": "audio/mpeg"])
+            item = AVPlayerItem(asset: asset)
+        } else {
+            item = AVPlayerItem(url: url)
+        }
         itemObs = item.observe(\.status, options: [.new]) { [weak self] it, _ in
             if it.status == .failed {
                 let msg = it.error?.localizedDescription ?? "nieznany błąd"
