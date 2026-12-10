@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Odświeża songs.json w jednym przebiegu.
 
-Co robi:
-  1. dopisuje nowe pliki z songs/ (tagi ID3), usuwa wpisy bez pliku,
-     wykonawcę bierze z tagów, a gdy ich brak - z nazwy pliku "Wykonawca - Tytuł.mp3",
-  2. stosuje poprawki wykonawców z artists.json,
-  3. dopisuje czas trwania (`dur`, w sekundach) i datę dodania (`added`),
-  4. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
+Utwory MP3 leżą w WYDANIACH (Releases) tego repozytorium - bez limitu 1 GB.
+Workflow zapisuje listę plików z wydań do assets.json, a ten skrypt:
+  1. dopisuje nowe pliki z wydań (tagi ID3) i usuwa wpisy bez pliku;
+     starsze pliki z folderu songs/ nadal działają (stary sposób),
+  2. wykonawcę bierze z tagów, a gdy ich brak - z nazwy pliku "Wykonawca - Tytuł.mp3",
+  3. stosuje poprawki wykonawców z artists.json,
+  4. dopisuje czas trwania (`dur`) i datę dodania (`added`),
+  5. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
      z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
-  5. dopisuje do adresu okładki wersję (`covers/x.jpg?v=<hash>`), żeby
-     po podmianie pliku przeglądarka nie pokazywała starej z cache.
+  6. dopisuje do adresu okładki wersję (`covers/x.jpg?v=<hash>`).
 
 Użycie:  python scripts/update_songs.py [--no-online]
 Wymaga:  pip install mutagen pillow
 """
+import datetime
 import hashlib
 import json
 import os
@@ -42,6 +44,8 @@ SONGS_DIR = "songs"
 COVERS_DIR = "covers"
 SONGS_JSON = "songs.json"
 ARTISTS_JSON = "artists.json"
+ASSETS_JSON = "assets.json"      # lista plików z wydań (robi ją workflow)
+CACHE_DIR = ".asset_cache"       # tu lądują pobrane nowe pliki (nie trafia do repozytorium)
 DONE_JSON = f"{COVERS_DIR}/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 REPORT = "covers_report.txt"
 DONE_VER = "v3"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
@@ -52,6 +56,7 @@ ONLINE = "--no-online" not in sys.argv
 GENERIC_ALBUM = ("", "Album")
 
 os.makedirs(COVERS_DIR, exist_ok=True)
+os.makedirs(CACHE_DIR, exist_ok=True)
 
 
 def load_json(path, default):
@@ -66,6 +71,26 @@ def stem(path):
     return os.path.splitext(os.path.basename(path))[0]
 
 
+def is_url(f):
+    return f.startswith(("http://", "https://"))
+
+
+def entry_name(file):
+    """Nazwa pliku bez rozszerzenia - także dla adresów z wydań."""
+    if is_url(file):
+        base = urllib.parse.unquote(os.path.basename(urllib.parse.urlparse(file).path))
+        return os.path.splitext(base)[0]
+    return stem(file)
+
+
+def default_title(file):
+    """Tytuł, gdy brak tagów. GitHub zamienia spacje w nazwach plików na kropki - cofamy to."""
+    n = entry_name(file)
+    if is_url(file):
+        n = re.sub(r"\s+", " ", n.replace(".", " ").replace("_", " ")).strip()
+    return n
+
+
 def split_name(title, artist):
     """Brak wykonawcy w tagach: "Wykonawca - Tytuł" z nazwy pliku -> (tytuł, wykonawca)."""
     if artist in ("", "Unknown") and " - " in title:
@@ -73,6 +98,13 @@ def split_name(title, artist):
         if a and t:
             return t, a
     return title, artist
+
+
+def parse_time(s):
+    try:
+        return int(datetime.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
+    except Exception:
+        return int(time.time())
 
 
 # ---------- okładki ----------
@@ -127,7 +159,7 @@ def main_artist(a):
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
 
@@ -191,8 +223,10 @@ def find(title, artist):
 
 
 # ---------- wpisy ----------
-def build_entry(path):
-    title, artist, album = stem(path), "Unknown", "Album"
+def build_entry(path, file=None, added=None):
+    """path - plik na dysku (do tagów), file - wartość pola "file" w songs.json."""
+    file = file or path
+    title, artist, album = default_title(file), "Unknown", "Album"
     if EasyID3 is not None:
         try:
             tags = EasyID3(path)
@@ -203,8 +237,8 @@ def build_entry(path):
         except Exception:
             pass
     title, artist = split_name(title, artist)
-    return {"file": path.replace("\\", "/"), "title": title, "artist": artist,
-            "album": album, "added": int(time.time())}
+    return {"file": file.replace("\\", "/"), "title": title, "artist": artist,
+            "album": album, "added": added or int(time.time())}
 
 
 def duration(path):
@@ -219,29 +253,71 @@ def duration(path):
 existing = {s["file"]: s for s in load_json(SONGS_JSON, [])}
 artists = load_json(ARTISTS_JSON, {})
 done = set(load_json(DONE_JSON, []))
+assets = load_json(ASSETS_JSON, [])
+asset_by_url = {a["url"]: a for a in assets}
+
+
+def local_file(file):
+    """Plik na dysku runnera (z repozytorium albo z pamięci podręcznej wydań) lub None."""
+    if is_url(file):
+        a = asset_by_url.get(file)
+        if a:
+            p = f"{CACHE_DIR}/{a['name']}"
+            return p if os.path.exists(p) else None
+        return None
+    return file if os.path.exists(file) else None
+
+
+def alive(f):
+    if is_url(f):
+        return f in asset_by_url or not asset_by_url  # brak listy wydań: nie kasuj wpisów
+    return os.path.exists(f)
+
+
+def override(e):
+    """Wpis z artists.json: kluczem może być adres/ścieżka z songs.json albo sama nazwa pliku."""
+    base = urllib.parse.unquote(os.path.basename(urllib.parse.urlparse(e["file"]).path))
+    return artists.get(e["file"]) or artists.get(base)
+
 
 # zachowaj istniejące wpisy (z Twoimi poprawkami), usuń te bez pliku
-songs = [e for f, e in existing.items() if os.path.exists(f)]
-
-# dodaj nowe pliki
+songs = [e for f, e in existing.items() if alive(f)]
 known = {e["file"] for e in songs}
-for fname in sorted(os.listdir(SONGS_DIR)):
-    path = f"{SONGS_DIR}/{fname}"
-    if fname.lower().endswith(EXTS) and path not in known:
-        songs.append(build_entry(path))
-        print("Nowy utwór:", path)
+
+# nowe pliki z folderu songs/ (stary sposób)
+if os.path.isdir(SONGS_DIR):
+    for fname in sorted(os.listdir(SONGS_DIR)):
+        path = f"{SONGS_DIR}/{fname}"
+        if fname.lower().endswith(EXTS) and path not in known:
+            songs.append(build_entry(path))
+            print("Nowy utwór:", path)
+
+# nowe pliki z wydań: pobierz do pamięci podręcznej (tylko nowe), odczytaj tagi
+for a in assets:
+    if a["url"] in known:
+        continue
+    p = f"{CACHE_DIR}/{a['name']}"
+    try:
+        if not os.path.exists(p):
+            with open(p, "wb") as f:
+                f.write(get(a["url"]))
+    except Exception as ex:
+        print("Nie udało się pobrać", a["name"], ex)
+        continue
+    songs.append(build_entry(p, a["url"], parse_time(a.get("added"))))
+    print("Nowy utwór (wydanie):", a["name"])
 
 # wykonawcy z artists.json (tylko tam, gdzie jest jeszcze "Unknown")
 for e in songs:
-    ov = artists.get(e["file"])
+    ov = override(e)
     if ov and "artist" in ov and e.get("artist", "Unknown") in ("", "Unknown"):
         e["artist"] = ov["artist"]
-        if "title" in ov and e.get("title") == stem(e["file"]):
+        if "title" in ov and e.get("title") == default_title(e["file"]):
             e["title"] = ov["title"]
 
 # nadal bez wykonawcy, a nazwa pliku to "Wykonawca - Tytuł": rozdziel
 for e in songs:
-    if e.get("artist", "Unknown") in ("", "Unknown") and e.get("title") == stem(e["file"]):
+    if e.get("artist", "Unknown") in ("", "Unknown") and e.get("title") == default_title(e["file"]):
         e["title"], e["artist"] = split_name(e["title"], e.get("artist", "Unknown"))
 
 # adresy okładek bez ?v= (nazwy plików); brakujące pliki odpadają
@@ -253,17 +329,19 @@ for e in songs:
         else:
             e.pop("cover")
 
-# czas trwania
+# czas trwania (tylko gdy plik jest pod ręką; reszta uzupełni się w aplikacji)
 for e in songs:
     if not e.get("dur"):
-        d = duration(e["file"])
+        lf = local_file(e["file"])
+        d = duration(lf) if lf else None
         if d:
             e["dur"] = d
 
 # okładki: najpierw z tagów MP3
 for e in songs:
     if "cover" not in e:
-        c = extract_cover(e["file"])
+        lf = local_file(e["file"])
+        c = extract_cover(lf) if lf else None
         if c:
             e["cover"] = c
 
@@ -272,7 +350,7 @@ report = []
 if ONLINE:
     for e in songs:
         title, artist = guess(e)
-        ov = artists.get(e["file"])
+        ov = override(e)
         has = bool(e.get("cover"))
         need_album = e.get("album", "") in GENERIC_ALBUM
         key = f'{DONE_VER}|{e["file"]}|{artist}|{title}'
@@ -284,26 +362,26 @@ if ONLINE:
             continue
         try:
             r = find(title, artist)
-            out = f"{COVERS_DIR}/{stem(e['file'])}.jpg"
+            out = f"{COVERS_DIR}/{entry_name(e['file'])}.jpg"
             if r:
                 if not has or ov:  # istniejącej okładki (np. z tagów) nie nadpisuj
                     save_cover_image(get(r["art"]), out)
                     e["cover"] = out
                 if need_album and r.get("album"):
                     e["album"] = r["album"]
-                report.append(f"OK       {e['file']}  ->  {r['artist']} - {r['title']}"
+                report.append(f"OK       {entry_name(e['file'])}  ->  {r['artist']} - {r['title']}"
                               f"  [{r['src']}]  album: {e['album']}")
             elif has and ov and ov.get("reset_cover"):
                 os.remove(e["cover"])
                 e.pop("cover", None)
-                report.append(f"USUNIĘTO {e['file']}  (stara okładka była błędna, nowej nie znaleziono)")
+                report.append(f"USUNIĘTO {entry_name(e['file'])}  (stara okładka była błędna, nowej nie znaleziono)")
             elif has:
-                report.append(f"ZOSTAWIONO {e['file']}  (nie znaleziono dopasowania w sieci)")
+                report.append(f"ZOSTAWIONO {entry_name(e['file'])}  (nie znaleziono dopasowania w sieci)")
             else:
-                report.append(f"BRAK     {e['file']}")
+                report.append(f"BRAK     {entry_name(e['file'])}")
             done.add(key)
         except Exception as ex:  # błąd sieci: spróbuje przy następnym uruchomieniu
-            report.append(f"BŁĄD     {e['file']}  ({ex})")
+            report.append(f"BŁĄD     {entry_name(e['file'])}  ({ex})")
             time.sleep(5)
         print(report[-1])
 
@@ -324,7 +402,7 @@ if report:  # pusty raport nie nadpisuje poprzedniego
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write("\n".join(report) + "\n")
 
-unknown = [e["file"] for e in out if e.get("artist", "Unknown") in ("", "Unknown")]
+unknown = [entry_name(e["file"]) for e in out if e.get("artist", "Unknown") in ("", "Unknown")]
 if unknown:
     print("\nBez wykonawcy (uzupełnij tagi albo artists.json):")
     for f in unknown:
