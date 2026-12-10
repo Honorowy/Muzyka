@@ -1,0 +1,56 @@
+name: Build iOS app
+
+# Buduje niepodpisany plik Muzyka.ipa (do podpisania w Sideloadly).
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: App icon from icon-512.png
+        run: |
+          mkdir -p ios/Muzyka/Assets.xcassets/AppIcon.appiconset
+          sips -z 1024 1024 icon-512.png --out ios/Muzyka/Assets.xcassets/AppIcon.appiconset/icon.png
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        working-directory: ios
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project Muzyka.xcodeproj -scheme Muzyka \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tee build.log
+
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Muzyka.app Payload/
+          zip -qr Muzyka.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muzyka-ipa
+          path: ios/Muzyka.ipa
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: ios/build.log
