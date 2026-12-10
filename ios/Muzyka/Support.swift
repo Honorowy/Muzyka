@@ -44,6 +44,13 @@ enum Config {
 
     /// Buduje adres pliku z ścieżki względnej (spacje, polskie znaki, ?v=… w okładkach).
     static func remote(_ rel: String) -> URL? {
+        // Pełny adres (np. plik z wydania GitHuba) - używamy go wprost.
+        if rel.hasPrefix("http://") || rel.hasPrefix("https://") {
+            if let u = URL(string: rel) { return u }
+            let allowed = CharacterSet.urlHostAllowed.union(.urlPathAllowed).union(.urlQueryAllowed)
+                .union(CharacterSet(charactersIn: ":/?#[]@%"))
+            return rel.addingPercentEncoding(withAllowedCharacters: allowed).flatMap { URL(string: $0) }
+        }
         var path = rel
         var query: String? = nil
         if let q = rel.firstIndex(of: "?") {
