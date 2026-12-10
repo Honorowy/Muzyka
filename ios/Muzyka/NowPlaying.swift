@@ -1,0 +1,216 @@
+import SwiftUI
+
+struct NowPlayingView: View {
+    @EnvironmentObject var lib: LibraryStore
+    @EnvironmentObject var player: PlayerStore
+
+    var body: some View {
+        ZStack {
+            background
+            if let t = player.current {
+                VStack(spacing: 14) {
+                    if player.showQueue {
+                        QueueView()
+                    } else {
+                        Spacer(minLength: 0)
+                        CoverView(url: lib.coverSource(t), corner: 14)
+                            .frame(maxWidth: 340, maxHeight: 340)
+                            .shadow(color: .black.opacity(0.25), radius: 24, y: 12)
+                        Spacer(minLength: 0)
+                        meta(t)
+                    }
+                    SeekBar(clock: player.clock)
+                    controls
+                    extras
+                    SystemVolume().frame(height: 34)
+                }
+                .padding(.horizontal, 28)
+                .padding(.top, 28)
+                .padding(.bottom, 12)
+                .frame(maxWidth: 420)
+            }
+        }
+    }
+
+    private var background: some View {
+        ZStack {
+            Color(.systemBackground)
+            if let c = player.tint {
+                LinearGradient(colors: [Color(uiColor: c).opacity(0.5), Color(uiColor: c).opacity(0)],
+                               startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.75))
+            }
+        }
+        .ignoresSafeArea()
+        .animation(.easeInOut(duration: 0.4), value: player.current?.id)
+    }
+
+    private func meta(_ t: Track) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(t.title).font(.title3.weight(.bold)).lineLimit(1)
+                Text(t.artist).font(.body).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            if t.preview == nil {
+                let fav = lib.isFav(t)
+                Button { lib.toggleFav(t) } label: {
+                    Image(systemName: fav ? "heart.fill" : "heart")
+                        .font(.title3)
+                        .foregroundStyle(fav ? Color.brand : Color.secondary)
+                        .frame(width: 40, height: 40)
+                }
+                .accessibilityLabel(fav ? "Usuń z ulubionych" : "Dodaj do ulubionych")
+            }
+        }
+    }
+
+    private var controls: some View {
+        HStack {
+            Button { player.toggleShuffle() } label: {
+                Image(systemName: "shuffle").font(.title3)
+                    .foregroundStyle(player.shuffle ? Color.brand : Color.primary)
+                    .frame(width: 48, height: 48)
+            }
+            .accessibilityLabel("Losowo: " + (player.shuffle ? "włączone" : "wyłączone"))
+            Spacer()
+            Button { player.prev() } label: {
+                Image(systemName: "backward.fill").font(.title).frame(width: 56, height: 56)
+            }
+            .accessibilityLabel("Poprzedni utwór")
+            Button { player.toggle() } label: {
+                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 44)).frame(width: 76, height: 76)
+            }
+            .accessibilityLabel(player.isPlaying ? "Pauza" : "Odtwórz")
+            Button { player.next() } label: {
+                Image(systemName: "forward.fill").font(.title).frame(width: 56, height: 56)
+            }
+            .accessibilityLabel("Następny utwór")
+            Spacer()
+            Button { player.cycleRepeat() } label: {
+                Image(systemName: player.repeatMode == 2 ? "repeat.1" : "repeat").font(.title3)
+                    .foregroundStyle(player.repeatMode > 0 ? Color.brand : Color.primary)
+                    .frame(width: 48, height: 48)
+            }
+            .accessibilityLabel("Powtarzanie: " + ["wyłączone", "wszystkie utwory", "jeden utwór"][player.repeatMode])
+        }
+        .foregroundStyle(Color.primary)
+    }
+
+    private var extras: some View {
+        HStack {
+            Button { player.cycleRate() } label: {
+                Text(String(format: "%g×", player.rate))
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(player.rate == 1 ? Color.secondary : Color.brand)
+                    .frame(minWidth: 52, minHeight: 40)
+            }
+            .accessibilityLabel("Prędkość odtwarzania")
+            Spacer()
+            Menu {
+                ForEach([15, 30, 45, 60], id: \.self) { m in
+                    Button("\(m) minut") { player.setSleep(minutes: m) }
+                }
+                Button("Po zakończeniu utworu") { player.sleepAfterTrack() }
+                if player.sleepEnd != nil || player.sleepAtEnd {
+                    Button("Wyłącz timer", role: .destructive) { player.setSleep(minutes: nil) }
+                }
+            } label: {
+                Image(systemName: "moon.zzz.fill")
+                    .foregroundStyle((player.sleepEnd != nil || player.sleepAtEnd) ? Color.brand : Color.secondary)
+                    .frame(width: 52, height: 40)
+            }
+            Spacer()
+            Button { player.showQueue.toggle() } label: {
+                Image(systemName: "list.bullet")
+                    .foregroundStyle(player.showQueue ? Color.brand : Color.secondary)
+                    .frame(width: 52, height: 40)
+            }
+            .accessibilityLabel("Kolejka")
+        }
+    }
+}
+
+struct SeekBar: View {
+    @ObservedObject var clock: PlaybackClock
+    @EnvironmentObject var player: PlayerStore
+    @State private var dragging = false
+    @State private var value = 0.0
+
+    var body: some View {
+        let shown = dragging ? value : clock.time
+        VStack(spacing: 2) {
+            Slider(value: Binding(get: { dragging ? value : clock.time }, set: { value = $0 }),
+                   in: 0...max(clock.duration, 1)) { editing in
+                if editing {
+                    dragging = true
+                    value = clock.time
+                } else {
+                    player.seek(to: value)
+                    dragging = false
+                }
+            }
+            HStack {
+                Text(fmt(shown))
+                Spacer()
+                Text("-" + fmt(max(0, clock.duration - shown)))
+            }
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct QueueView: View {
+    @EnvironmentObject var lib: LibraryStore
+    @EnvironmentObject var player: PlayerStore
+
+    var body: some View {
+        VStack(spacing: 4) {
+            HStack {
+                Text("Dalej").font(.title3.bold())
+                Spacer()
+                Button("Wyczyść kolejkę") { player.clearAfterCurrent() }
+                    .disabled(player.qi + 1 >= player.queue.count)
+            }
+            List {
+                ForEach(Array(player.queue.enumerated()), id: \.offset) { j, id in
+                    if let t = lib.byId[id] { row(j, t) }
+                }
+                .onMove { src, dst in
+                    if let a = src.first { player.moveQueue(from: a, to: dst > a ? dst - 1 : dst) }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .environment(\.editMode, .constant(.active))
+        }
+    }
+
+    private func row(_ j: Int, _ t: Track) -> some View {
+        HStack(spacing: 12) {
+            Button { player.go(j) } label: {
+                HStack(spacing: 12) {
+                    CoverView(url: lib.coverSource(t)).frame(width: 44)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(t.title).fontWeight(.medium)
+                            .foregroundStyle(j == player.qi ? Color.brand : Color.primary).lineLimit(1)
+                        Text(t.artist).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if j != player.qi {
+                Button { player.removeFromQueue(j) } label: {
+                    Image(systemName: "xmark").foregroundStyle(.secondary).frame(width: 32, height: 40)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Usuń z kolejki: " + t.title)
+            }
+        }
+        .opacity(j < player.qi ? 0.5 : 1)
+        .deleteDisabled(true)
+    }
+}
