@@ -1,19 +1,18 @@
 name: Update library
 
-# Po każdym pushu z nowymi utworami albo zmianą aplikacji:
-#  - odświeża songs.json i okładki (scripts/update_songs.py),
-#  - podstawia wersję cache do sw.js (scripts/stamp_sw.py).
+# Utwory MP3 leżą w wydaniach (Releases) - bez limitu 1 GB.
+# Workflow odświeża songs.json i okładki po:
+#  - opublikowaniu / edycji wydania z plikami MP3,
+#  - zmianie skryptów i artists.json,
+#  - ręcznym uruchomieniu (Actions -> Update library -> Run workflow).
 on:
+  release:
+    types: [published, edited]
   push:
     paths:
       - 'songs/**'
       - 'artists.json'
       - 'scripts/**'
-      - 'index.html'
-      - 'manifest.json'
-      - 'sw.js'
-      - 'icon-*.png'
-      - 'apple-touch-icon.png'
       - '.github/workflows/update.yml'
   workflow_dispatch:
 
@@ -36,15 +35,22 @@ jobs:
 
       - run: pip install mutagen pillow
 
-      - run: python scripts/update_songs.py
+      - name: List MP3 files from releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate \
+            --jq '.[] | select(.draft == false) | .assets[] | select(.name | test("\\.mp3$"; "i")) | {name: .name, url: .browser_download_url, added: .created_at}' \
+            | jq -s '.' > assets.json
+          echo "Plików MP3 w wydaniach: $(jq length assets.json)"
 
-      - run: python scripts/stamp_sw.py
+      - run: python scripts/update_songs.py
 
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add songs.json covers covers_report.txt sw.js
+          git add songs.json covers covers_report.txt
           git diff --staged --quiet || git commit -m "Update library [skip ci]"
           git pull --rebase
           git push
