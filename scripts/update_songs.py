@@ -3,9 +3,11 @@
 
 Co robi:
   1. dopisuje nowe pliki z songs/ (tagi ID3), usuwa wpisy bez pliku,
+     wykonawcę bierze z tagów, a gdy ich brak - z nazwy pliku "Wykonawca - Tytuł.mp3",
   2. stosuje poprawki wykonawców z artists.json,
   3. dopisuje czas trwania (`dur`, w sekundach) i datę dodania (`added`),
-  4. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer,
+  4. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
+     z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
   5. dopisuje do adresu okładki wersję (`covers/x.jpg?v=<hash>`), żeby
      po podmianie pliku przeglądarka nie pokazywała starej z cache.
 
@@ -42,11 +44,12 @@ SONGS_JSON = "songs.json"
 ARTISTS_JSON = "artists.json"
 DONE_JSON = f"{COVERS_DIR}/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 REPORT = "covers_report.txt"
-DONE_VER = "v2"  # zmiana wersji = ponowne sprawdzenie utworów bez okładki
+DONE_VER = "v3"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
 ONLY_KNOWN_ARTIST = True  # dopasowanie po samym tytule bywa błędne
 EXTS = (".mp3",)
 KEY_ORDER = ["file", "title", "artist", "album", "dur", "added", "cover"]
 ONLINE = "--no-online" not in sys.argv
+GENERIC_ALBUM = ("", "Album")
 
 os.makedirs(COVERS_DIR, exist_ok=True)
 
@@ -61,6 +64,15 @@ def load_json(path, default):
 
 def stem(path):
     return os.path.splitext(os.path.basename(path))[0]
+
+
+def split_name(title, artist):
+    """Brak wykonawcy w tagach: "Wykonawca - Tytuł" z nazwy pliku -> (tytuł, wykonawca)."""
+    if artist in ("", "Unknown") and " - " in title:
+        a, t = [p.strip() for p in title.split(" - ", 1)]
+        if a and t:
+            return t, a
+    return title, artist
 
 
 # ---------- okładki ----------
@@ -125,6 +137,7 @@ def itunes(term):
     res = json.loads(get("https://itunes.apple.com/search?" + q))["results"]
     time.sleep(3)  # limit API: ok. 20 zapytań na minutę
     return [{"title": r["trackName"], "artist": r["artistName"], "src": "iTunes",
+             "album": r.get("collectionName"),
              "art": r["artworkUrl100"].replace("100x100bb", "300x300bb")} for r in res]
 
 
@@ -133,6 +146,7 @@ def deezer(term):
     res = json.loads(get("https://api.deezer.com/search?" + q)).get("data", [])
     time.sleep(0.3)
     return [{"title": r["title"], "artist": r["artist"]["name"], "src": "Deezer",
+             "album": r["album"].get("title"),
              "art": r["album"].get("cover_big") or r["album"].get("cover_medium")}
             for r in res if r.get("album")]
 
@@ -183,10 +197,12 @@ def build_entry(path):
         try:
             tags = EasyID3(path)
             title = tags.get("title", [title])[0]
-            artist = tags.get("artist", [artist])[0]
+            # kilku wykonawców w tagu (ID3v2.4) -> "A, B, C"
+            artist = ", ".join(a for a in tags.get("artist", []) if a) or artist
             album = tags.get("album", [album])[0]
         except Exception:
             pass
+    title, artist = split_name(title, artist)
     return {"file": path.replace("\\", "/"), "title": title, "artist": artist,
             "album": album, "added": int(time.time())}
 
@@ -223,6 +239,11 @@ for e in songs:
         if "title" in ov and e.get("title") == stem(e["file"]):
             e["title"] = ov["title"]
 
+# nadal bez wykonawcy, a nazwa pliku to "Wykonawca - Tytuł": rozdziel
+for e in songs:
+    if e.get("artist", "Unknown") in ("", "Unknown") and e.get("title") == stem(e["file"]):
+        e["title"], e["artist"] = split_name(e["title"], e.get("artist", "Unknown"))
+
 # adresy okładek bez ?v= (nazwy plików); brakujące pliki odpadają
 for e in songs:
     if e.get("cover"):
@@ -246,33 +267,38 @@ for e in songs:
         if c:
             e["cover"] = c
 
-# okładki: potem z internetu
+# okładki i albumy: potem z internetu
 report = []
 if ONLINE:
     for e in songs:
         title, artist = guess(e)
         ov = artists.get(e["file"])
         has = bool(e.get("cover"))
+        need_album = e.get("album", "") in GENERIC_ALBUM
         key = f'{DONE_VER}|{e["file"]}|{artist}|{title}'
         if key in done:
             continue
-        if has and not ov:
-            continue  # okładka jest, a wykonawca nie był korygowany
+        if has and not ov and not need_album:
+            continue  # okładka i album są, a wykonawca nie był korygowany
         if ONLY_KNOWN_ARTIST and not artist:
             continue
         try:
             r = find(title, artist)
             out = f"{COVERS_DIR}/{stem(e['file'])}.jpg"
             if r:
-                save_cover_image(get(r["art"]), out)
-                e["cover"] = out
-                report.append(f"OK       {e['file']}  ->  {r['artist']} - {r['title']}  [{r['src']}]")
+                if not has or ov:  # istniejącej okładki (np. z tagów) nie nadpisuj
+                    save_cover_image(get(r["art"]), out)
+                    e["cover"] = out
+                if need_album and r.get("album"):
+                    e["album"] = r["album"]
+                report.append(f"OK       {e['file']}  ->  {r['artist']} - {r['title']}"
+                              f"  [{r['src']}]  album: {e['album']}")
             elif has and ov and ov.get("reset_cover"):
                 os.remove(e["cover"])
                 e.pop("cover", None)
                 report.append(f"USUNIĘTO {e['file']}  (stara okładka była błędna, nowej nie znaleziono)")
             elif has:
-                report.append(f"ZOSTAWIONO {e['file']}  (nie znaleziono nowej, zostaje stara)")
+                report.append(f"ZOSTAWIONO {e['file']}  (nie znaleziono dopasowania w sieci)")
             else:
                 report.append(f"BRAK     {e['file']}")
             done.add(key)
@@ -298,5 +324,11 @@ if report:  # pusty raport nie nadpisuje poprzedniego
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write("\n".join(report) + "\n")
 
+unknown = [e["file"] for e in out if e.get("artist", "Unknown") in ("", "Unknown")]
+if unknown:
+    print("\nBez wykonawcy (uzupełnij tagi albo artists.json):")
+    for f in unknown:
+        print("  ", f)
+
 print(f"Utwory: {len(out)}, z okładką: {sum('cover' in e for e in out)}, "
-      f"z czasem trwania: {sum('dur' in e for e in out)}")
+      f"z czasem trwania: {sum('dur' in e for e in out)}, bez wykonawcy: {len(unknown)}")
