@@ -1,98 +1,98 @@
 BRAK     songs/ogcali.mp3
 BRAK     songs/3k.mp3
-OK       songs/general.mp3  ->  Malik Montana - Generał  [Deezer]
+OK       songs/general.mp3  ->  Malik Montana - Generał  [Deezer]  album: Generał
 BRAK     songs/wszystkojedno.mp3
-OK       songs/5influ.mp3  ->  Zeamsone - 5 INFLUENCEREK  [Deezer]
-OK       songs/multisport.mp3  ->  Kaz Bałagane - Multisport  [Deezer]
-OK       songs/nicea.mp3  ->  PRO8L3M - Nicea  [Deezer]
-OK       songs/payme.mp3  ->  javier - PAY ME  [Deezer]
-OK       songs/112.mp3  ->  PLM - 112  [iTunes]
-OK       songs/BANDO.mp3  ->  Sentino - BANDO  [Deezer]
-OK       songs/Bratan.mp3  ->  Malik Montana - Bratan  [Deezer]
-OK       songs/Czarno Biały Świat.mp3  ->  Malik Montana - Czarno Biały Świat  [Deezer]
-OK       songs/DELI SUPREME.mp3  ->  MJ Deli - DELI SUPREME  [Deezer]
-OK       songs/Elon Musk.mp3  ->  PLM - Elon Musk  [Deezer]
-OK       songs/GLOBAL.mp3  ->  Pusher, Oska030, Baba Hassan & DeeVoe - GLOBAL  [iTunes]
-OK       songs/How.mp3  ->  Białas & Lanek - How  [iTunes]
-OK       songs/Hrabia.mp3  ->  PLM - Hrabia  [Deezer]
-OK       songs/Ibiza.mp3  ->  Blacha 2115 - Ibiza  [Deezer]
-OK       songs/JONY - DOSIPUNCH (prod. BAHsick).mp3  ->  Jony & BAHsick - DOSIPUNCH  [iTunes]
-OK       songs/LACOSTE.mp3  ->  Kony & Franky091 - Lacoste  [iTunes]
-OK       songs/LATER.mp3  ->  Baby V - LATER  [Deezer]
-OK       songs/Labirynt.mp3  ->  Waima - Labirynt  [iTunes]
-OK       songs/Louis V.mp3  ->  Pusher & Baba Hassan - Louis V (feat. Oska030)  [iTunes]
-OK       songs/MOLLY.mp3  ->  PRO8L3M - Molly  [iTunes]
-OK       songs/MON AMI.mp3  ->  Таня Меженцева - Mon Ami  [iTunes]
-OK       songs/Mam Cię.mp3  ->  Paluch, Miroff & Poly - Mam Cię  [iTunes]
-OK       songs/NIE MOGĘ SPAĆ.mp3  ->  SVM!R - NIE MOGĘ SPAĆ  [Deezer]
+OK       songs/5influ.mp3  ->  Zeamsone - 5 INFLUENCEREK  [Deezer]  album: 5 INFLUENCEREK
+OK       songs/multisport.mp3  ->  Kaz Bałagane - Multisport  [Deezer]  album: Multisport
+OK       songs/nicea.mp3  ->  PRO8L3M - Nicea  [Deezer]  album: PROXL3M
+OK       songs/payme.mp3  ->  javier - PAY ME  [Deezer]  album: PAY ME
+OK       songs/112.mp3  ->  PLM - 112  [iTunes]  album: 112 - Single
+OK       songs/BANDO.mp3  ->  Sentino - BANDO  [Deezer]  album: BANDO
+OK       songs/Bratan.mp3  ->  Malik Montana - Bratan  [Deezer]  album: Bratan
+OK       songs/Czarno Biały Świat.mp3  ->  Malik Montana - Czarno Biały Świat  [Deezer]  album: Adwokat Diabla
+OK       songs/DELI SUPREME.mp3  ->  MJ Deli - DELI SUPREME  [Deezer]  album: DELI SUPREME
+OK       songs/Elon Musk.mp3  ->  PLM - Elon Musk  [Deezer]  album: Elon Musk
+OK       songs/GLOBAL.mp3  ->  Pusher, Oska030, Baba Hassan & DeeVoe - GLOBAL  [iTunes]  album: GLOBAL - Single
+OK       songs/How.mp3  ->  Białas & Lanek - How  [iTunes]  album: How - Single
+OK       songs/Hrabia.mp3  ->  PLM - Hrabia  [Deezer]  album: Hrabia
+OK       songs/Ibiza.mp3  ->  Blacha 2115 - Ibiza  [Deezer]  album: Ibiza
+OK       songs/JONY - DOSIPUNCH (prod. BAHsick).mp3  ->  Jony & BAHsick - DOSIPUNCH  [iTunes]  album: DOSIPUNCH - Single
+OK       songs/LACOSTE.mp3  ->  Kony & Franky091 - Lacoste  [iTunes]  album: Vandal
+OK       songs/LATER.mp3  ->  Baby V - LATER  [Deezer]  album: LATER
+OK       songs/Labirynt.mp3  ->  Waima - Labirynt  [iTunes]  album: Labirynt - Single
+OK       songs/Louis V.mp3  ->  Pusher & Baba Hassan - Louis V (feat. Oska030)  [iTunes]  album: tylko do przodu
+OK       songs/MOLLY.mp3  ->  PRO8L3M - Molly  [iTunes]  album: PRO8L3M
+OK       songs/MON AMI.mp3  ->  Таня Меженцева - Mon Ami  [iTunes]  album: Mon Ami - Single
+OK       songs/Mam Cię.mp3  ->  Paluch, Miroff & Poly - Mam Cię  [iTunes]  album: Mam Cię - Single
+OK       songs/NIE MOGĘ SPAĆ.mp3  ->  SVM!R - NIE MOGĘ SPAĆ  [Deezer]  album: NIE MOGĘ SPAĆ
 BRAK     songs/OULALALA.mp3
-OK       songs/Orbit.mp3  ->  Majki - Orbit  [Deezer]
-OK       songs/Pach Pach.mp3  ->  Majki - Pach Pach  [Deezer]
-OK       songs/Perypetie.mp3  ->  CatchUp & Magiera - Perypetie  [iTunes]
-OK       songs/Pressure Makes Diamonds.mp3  ->  Malik Montana - Pressure Makes Diamonds  [Deezer]
-OK       songs/Rutyna.mp3  ->  Deemz - Rutyna  [Deezer]
-OK       songs/Skaczę w tłum.mp3  ->  SB Maffija - Skaczę w tłum  [Deezer]
-ZOSTAWIONO songs/Szampan.mp3  (nie znaleziono nowej, zostaje stara)
-OK       songs/VKIE - MY KONTRA ONI (BEZ WSTĘPU).mp3  ->  vkie - MY KONTRA ONI  [Deezer]
-OK       songs/W PLANACH.mp3  ->  Rusina - W PLANACH  [Deezer]
-OK       songs/bez pretensji.mp3  ->  PLM - bez pretensji  [iTunes]
-OK       songs/biznes.mp3  ->  Sobel - Biznes  [Deezer]
-OK       songs/myśli pułapki.mp3  ->  Rusina - myśli pułapki  [Deezer]
-OK       songs/no i git.mp3  ->  Frycivk, OG Olgierd & Fryta Beatz - no i git  [iTunes]
-OK       songs/puff puff.mp3  ->  chillwagon - puff puff  [Deezer]
-OK       songs/sok.mp3  ->  PLM - sok  [iTunes]
-OK       songs/200.mp3  ->  PLM - 200  [iTunes]
-OK       songs/6 zer.mp3  ->  Taco Hemingway - 6 zer  [Deezer]
-OK       songs/Adieu.mp3  ->  Majki - Adieu  [Deezer]
-OK       songs/BUMBUM.mp3  ->  Sentino & Koneser - BUMBUM  [iTunes]
-OK       songs/Biały i młody.mp3  ->  Bedoes 2115 & Kubi Producent - Biały i młody  [iTunes]
-OK       songs/CALIFORNIA LOVE.mp3  ->  White 2115 - CALIFORNIA LOVE  [Deezer]
-OK       songs/Dni powszednie.mp3  ->  skumaj, Vkie, 2latefor & macspazzed - Dni powszednie  [iTunes]
-OK       songs/Do Fury (diri diri dam dam).mp3  ->  Faster - Do Fury (diri diri dam dam) [Extended]  [iTunes]
-OK       songs/FLEGMA.mp3  ->  vkie - FLEGMA  [Deezer]
-OK       songs/FRASCATI.mp3  ->  Taco Hemingway & Zeppy Zep - FRASCATI (feat. Livka)  [iTunes]
-OK       songs/FRISBEE.mp3  ->  Sentino - FRISBEE  [Deezer]
-OK       songs/GO!.mp3  ->  Rusina - GO!  [Deezer]
-OK       songs/Gang Albanii - Napad na bank.mp3  ->  Gang Albanii - Napad na bank  [iTunes]
-OK       songs/Gelato.mp3  ->  Taco Hemingway - Gelato  [iTunes]
-OK       songs/IDI AMIN.mp3  ->  Sentino, Alberto & Koneser - IDI AMIN  [iTunes]
+OK       songs/Orbit.mp3  ->  Majki - Orbit  [Deezer]  album: Nie dla wszystkich
+OK       songs/Pach Pach.mp3  ->  Majki - Pach Pach  [Deezer]  album: Nie dla wszystkich
+OK       songs/Perypetie.mp3  ->  CatchUp & Magiera - Perypetie  [iTunes]  album: Perypetie
+OK       songs/Pressure Makes Diamonds.mp3  ->  Malik Montana - Pressure Makes Diamonds  [Deezer]  album: Adwokat Diabla
+OK       songs/Rutyna.mp3  ->  Deemz - Rutyna  [Deezer]  album: Rutyna
+OK       songs/Skaczę w tłum.mp3  ->  SB Maffija - Skaczę w tłum  [Deezer]  album: Hotel Maffija (Deluxe)
+ZOSTAWIONO songs/Szampan.mp3  (nie znaleziono dopasowania w sieci)
+OK       songs/VKIE - MY KONTRA ONI (BEZ WSTĘPU).mp3  ->  vkie - MY KONTRA ONI  [Deezer]  album: DŻUNGLA
+OK       songs/W PLANACH.mp3  ->  Rusina - W PLANACH  [Deezer]  album: ENERGIA WYGRYWANIA
+OK       songs/bez pretensji.mp3  ->  PLM - bez pretensji  [iTunes]  album: bez pretensji - Single
+OK       songs/biznes.mp3  ->  Sobel - Biznes  [Deezer]  album: KONTRAST
+OK       songs/myśli pułapki.mp3  ->  Rusina - myśli pułapki  [Deezer]  album: ostatnie dni przeklętych dni
+OK       songs/no i git.mp3  ->  Frycivk, OG Olgierd & Fryta Beatz - no i git  [iTunes]  album: no i git - Single
+OK       songs/puff puff.mp3  ->  chillwagon - puff puff  [Deezer]  album: puff puff
+OK       songs/sok.mp3  ->  PLM - sok  [iTunes]  album: sok - Single
+OK       songs/200.mp3  ->  PLM - 200  [iTunes]  album: 200 - Single
+OK       songs/6 zer.mp3  ->  Taco Hemingway - 6 zer  [Deezer]  album: Umowa o dzieło
+OK       songs/Adieu.mp3  ->  Majki - Adieu  [Deezer]  album: Nie dla wszystkich
+OK       songs/BUMBUM.mp3  ->  Sentino & Koneser - BUMBUM  [iTunes]  album: La Cultura Vol. 1
+OK       songs/Biały i młody.mp3  ->  Bedoes 2115 & Kubi Producent - Biały i młody  [iTunes]  album: Biały i młody - Single
+OK       songs/CALIFORNIA LOVE.mp3  ->  White 2115 - CALIFORNIA LOVE  [Deezer]  album: CALIFORNIA LOVE
+OK       songs/Dni powszednie.mp3  ->  skumaj, Vkie, 2latefor & macspazzed - Dni powszednie  [iTunes]  album: AS1 MIXTAPE
+OK       songs/Do Fury (diri diri dam dam).mp3  ->  Faster - Do Fury (diri diri dam dam) [Extended]  [iTunes]  album: Do Fury (Diri diri dam dam) - Single
+OK       songs/FLEGMA.mp3  ->  vkie - FLEGMA  [Deezer]  album: BARBARA
+OK       songs/FRASCATI.mp3  ->  Taco Hemingway & Zeppy Zep - FRASCATI (feat. Livka)  [iTunes]  album: LATARNIE WSZĘDZIE DAWNO ZGASŁY
+OK       songs/FRISBEE.mp3  ->  Sentino - FRISBEE  [Deezer]  album: Zabójstwo Liryczne 5
+OK       songs/GO!.mp3  ->  Rusina - GO!  [Deezer]  album: GO!
+OK       songs/Gang Albanii - Napad na bank.mp3  ->  Gang Albanii - Napad na bank  [iTunes]  album: Królowie życia
+OK       songs/Gelato.mp3  ->  Taco Hemingway - Gelato  [iTunes]  album: Gelato  Makarena Freestyle - Single
+OK       songs/IDI AMIN.mp3  ->  Sentino, Alberto & Koneser - IDI AMIN  [iTunes]  album: La Cultura Vol. 1
 BRAK     songs/Kinny Zimmer - Jadę Nocą Na Mazurach feat. Szpaku.mp3
-OK       songs/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.mp3  ->  Kizo - HOTEL PARADISE  [Deezer]
-OK       songs/Królowie życia.mp3  ->  Gang Albanii - Królowie życia  [iTunes]
-OK       songs/Księżyc.mp3  ->  Kacper HTA & Gibbs - Księżyc  [iTunes]
-OK       songs/LEGEND.mp3  ->  Sentino - LEGEND  [iTunes]
-OK       songs/chillwagon.mp3  ->  Chillwagon - chillwagon  [iTunes]
-OK       songs/jumper.mp3  ->  chillwagon - jumper  [Deezer]
-OK       songs/MIELI.mp3  ->  Malik Montana - MIELI  [Deezer]
-OK       songs/Menago (feat. Otsochodzi).mp3  ->  PlanBe - Menago (feat. Otsochodzi)  [iTunes]
-OK       songs/Na jedna karte.mp3  ->  Malik Montana - Na jedna karte  [Deezer]
-OK       songs/Na serio.mp3  ->  Białas & Lanek - Na serio (feat. Bedoes 2115)  [iTunes]
-OK       songs/Narcyz.mp3  ->  Kaz Bałagane - Narcyz  [iTunes]
-OK       songs/Niewidzialny.mp3  ->  Gibbs - Niewidzialny  [iTunes]
-OK       songs/Nowe Bloki.mp3  ->  M.O.S.A.D. & Sentino - Nowe Bloki  [iTunes]
-OK       songs/ORIGINAL.mp3  ->  Kronkel Dom - ORIGINAL  [Deezer]
-OK       songs/OSTATNI RAZ.mp3  ->  Sentino, BNP & Kaz Bałagane - OSTATNI RAZ  [iTunes]
-OK       songs/Ona ma.mp3  ->  Brylant & Popek - Ona ma  [iTunes]
-OK       songs/PENTHOUSE 2.mp3  ->  Sentino, Koneser & BNP - PENTHOUSE 2  [iTunes]
-OK       songs/PLM - powieki (prod. PLM).mp3  ->  PLM - powieki  [iTunes]
-OK       songs/Patrzą na mnie.mp3  ->  Kronkel Dom - Patrzą na mnie  [Deezer]
-OK       songs/Ponad Prawem.mp3  ->  ATHC - Ponad Prawem  [Deezer]
-OK       songs/Promienie Słońca.mp3  ->  Young Igi - Promienie Słońca  [iTunes]
-OK       songs/Robię Dym.mp3  ->  Teka - Robię Dym (feat. Sentino)  [iTunes]
-OK       songs/Sicario.mp3  ->  Sentino - Sicario  [Deezer]
-OK       songs/TO NIE MIŁOŚĆ.mp3  ->  Rusina - TO NIE MIŁOŚĆ  [Deezer]
-OK       songs/Toast Toast.mp3  ->  Szczyl - Toast Toast (feat. Agatka Mierzwa)  [iTunes]
-OK       songs/Traficante.mp3  ->  DJ Remo & Sentino - Traficante  [iTunes]
-OK       songs/Trójkąty i Kwadraty.mp3  ->  Dawid Podsiadło - Trójkąty i Kwadraty  [iTunes]
-OK       songs/Wac Toja - Perfekt (prod. SecretRank).mp3  ->  Wac Toja - Perfekt  [iTunes]
-OK       songs/Wasabi.mp3  ->  Deemz - Wasabi  [Deezer]
-OK       songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3  ->  Taco Hemingway & Rumak - ZAKOCHAŁEM SIĘ POD APTEKĄ (feat. Livka)  [iTunes]
-OK       songs/ZEMSTA.mp3  ->  Rusina - ZEMSTA  [Deezer]
-OK       songs/Zabiorę Cię Tam.mp3  ->  Fukaj & Vito Bambino - Zabiore Cię Tam  [iTunes]
-OK       songs/Zapomnieć.mp3  ->  MiłyPan - Zapomnieć  [iTunes]
-OK       songs/Zapytaj O Mnie.mp3  ->  Sentino - Zapytaj O Mnie  [Deezer]
-OK       songs/Zielona szkoła.mp3  ->  SB Maffija - Zielona szkoła  [Deezer]
-OK       songs/lustro.mp3  ->  PLM - lustro  [iTunes]
-OK       songs/mori.mp3  ->  Dawid Podsiadło - mori  [iTunes]
-OK       songs/pierwszy dzień zimy.mp3  ->  Miszel - pierwszy dzień zimy  [Deezer]
-OK       songs/skubidubidubidu.mp3  ->  Majki - skubidubidubidu (feat. Seni) [Majki Remix]  [iTunes]
+OK       songs/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.mp3  ->  Kizo - HOTEL PARADISE  [Deezer]  album: HOTEL PARADISE
+OK       songs/Królowie życia.mp3  ->  Gang Albanii - Królowie życia  [iTunes]  album: Królowie życia
+OK       songs/Księżyc.mp3  ->  Kacper HTA & Gibbs - Księżyc  [iTunes]  album: Iluzja
+OK       songs/LEGEND.mp3  ->  Sentino - LEGEND  [iTunes]  album: DOMINACJA GENETYCZNA ALVAREZA PAŁUCKIEGO
+OK       songs/chillwagon.mp3  ->  Chillwagon - chillwagon  [iTunes]  album: chillwagon
+OK       songs/jumper.mp3  ->  chillwagon - jumper  [Deezer]  album: jumper
+OK       songs/MIELI.mp3  ->  Malik Montana - MIELI  [Deezer]  album: Tijara
+OK       songs/Menago (feat. Otsochodzi).mp3  ->  PlanBe - Menago (feat. Otsochodzi)  [iTunes]  album: Menago (feat. Otsochodzi) - Single
+OK       songs/Na jedna karte.mp3  ->  Malik Montana - Na jedna karte  [Deezer]  album: Na jedna karte
+OK       songs/Na serio.mp3  ->  Białas & Lanek - Na serio (feat. Bedoes 2115)  [iTunes]  album: POLON
+OK       songs/Narcyz.mp3  ->  Kaz Bałagane - Narcyz  [iTunes]  album: Narkopop
+OK       songs/Niewidzialny.mp3  ->  Gibbs - Niewidzialny  [iTunes]  album: Czarno na białym
+OK       songs/Nowe Bloki.mp3  ->  M.O.S.A.D. & Sentino - Nowe Bloki  [iTunes]  album: Nowe Bloki - Single
+OK       songs/ORIGINAL.mp3  ->  Kronkel Dom - ORIGINAL  [Deezer]  album: LAMIF EP
+OK       songs/OSTATNI RAZ.mp3  ->  Sentino, BNP & Kaz Bałagane - OSTATNI RAZ  [iTunes]  album: Zabójstwo Liryczne 5
+OK       songs/Ona ma.mp3  ->  Brylant & Popek - Ona ma  [iTunes]  album: Ona ma - Single
+OK       songs/PENTHOUSE 2.mp3  ->  Sentino, Koneser & BNP - PENTHOUSE 2  [iTunes]  album: PENTHOUSE 2 - Single
+OK       songs/PLM - powieki (prod. PLM).mp3  ->  PLM - powieki  [iTunes]  album: powieki - Single
+OK       songs/Patrzą na mnie.mp3  ->  Kronkel Dom - Patrzą na mnie  [Deezer]  album: Guten Tag
+OK       songs/Ponad Prawem.mp3  ->  ATHC - Ponad Prawem  [Deezer]  album: ATHC MIX
+OK       songs/Promienie Słońca.mp3  ->  Young Igi - Promienie Słońca  [iTunes]  album: Promienie Słońca - Single
+OK       songs/Robię Dym.mp3  ->  Teka - Robię Dym (feat. Sentino)  [iTunes]  album: III
+OK       songs/Sicario.mp3  ->  Sentino - Sicario  [Deezer]  album: Czary Mary
+OK       songs/TO NIE MIŁOŚĆ.mp3  ->  Rusina - TO NIE MIŁOŚĆ  [Deezer]  album: ENERGIA WYGRYWANIA
+OK       songs/Toast Toast.mp3  ->  Szczyl - Toast Toast (feat. Agatka Mierzwa)  [iTunes]  album: Toast Toast - Single
+OK       songs/Traficante.mp3  ->  DJ Remo & Sentino - Traficante  [iTunes]  album: Traficante - Single
+OK       songs/Trójkąty i Kwadraty.mp3  ->  Dawid Podsiadło - Trójkąty i Kwadraty  [iTunes]  album: Comfort and Happiness (10th Anniversary Edition)
+OK       songs/Wac Toja - Perfekt (prod. SecretRank).mp3  ->  Wac Toja - Perfekt  [iTunes]  album: High Quality
+OK       songs/Wasabi.mp3  ->  Deemz - Wasabi  [Deezer]  album: SAUCE
+OK       songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3  ->  Taco Hemingway & Rumak - ZAKOCHAŁEM SIĘ POD APTEKĄ (feat. Livka)  [iTunes]  album: LATARNIE WSZĘDZIE DAWNO ZGASŁY
+OK       songs/ZEMSTA.mp3  ->  Rusina - ZEMSTA  [Deezer]  album: ZEMSTA
+OK       songs/Zabiorę Cię Tam.mp3  ->  Fukaj & Vito Bambino - Zabiore Cię Tam  [iTunes]  album: Zabiore Cię Tam - Single
+OK       songs/Zapomnieć.mp3  ->  MiłyPan - Zapomnieć  [iTunes]  album: Zapomnieć - Single
+OK       songs/Zapytaj O Mnie.mp3  ->  Sentino - Zapytaj O Mnie  [Deezer]  album: Zabójstwo Liryczne 3
+OK       songs/Zielona szkoła.mp3  ->  SB Maffija - Zielona szkoła  [Deezer]  album: Zielona szkoła
+OK       songs/lustro.mp3  ->  PLM - lustro  [iTunes]  album: lustro - Single
+OK       songs/mori.mp3  ->  Dawid Podsiadło - mori  [iTunes]  album: Lata Dwudzieste
+OK       songs/pierwszy dzień zimy.mp3  ->  Miszel - pierwszy dzień zimy  [Deezer]  album: NO CASE
+OK       songs/skubidubidubidu.mp3  ->  Majki - skubidubidubidu (feat. Seni) [Majki Remix]  [iTunes]  album: skubidubidubidu (feat. Seni) [Majki Remix] - Single

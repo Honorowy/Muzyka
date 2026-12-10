@@ -17,7 +17,7 @@
     "file": "songs/general.mp3",
     "title": "General",
     "artist": "Malik",
-    "album": "Album",
+    "album": "Generał",
     "dur": 163,
     "cover": "covers/general.jpg?v=ed871242"
   },
@@ -32,7 +32,7 @@
     "file": "songs/5influ.mp3",
     "title": "5 influencerek",
     "artist": "Zeamsone",
-    "album": "Album",
+    "album": "5 INFLUENCEREK",
     "dur": 163,
     "cover": "covers/5influ.jpg?v=f6121c45"
   },
@@ -40,7 +40,7 @@
     "file": "songs/multisport.mp3",
     "title": "Multisport",
     "artist": "Kaz",
-    "album": "Album",
+    "album": "Multisport",
     "dur": 180,
     "cover": "covers/multisport.jpg?v=28b34877"
   },
@@ -48,7 +48,7 @@
     "file": "songs/nicea.mp3",
     "title": "Nicea",
     "artist": "PRO8L3M",
-    "album": "Album",
+    "album": "PROXL3M",
     "dur": 219,
     "cover": "covers/nicea.jpg?v=7e132773"
   },
@@ -56,7 +56,7 @@
     "file": "songs/payme.mp3",
     "title": "Pay me",
     "artist": "Javier",
-    "album": "Album",
+    "album": "PAY ME",
     "dur": 138,
     "cover": "covers/payme.jpg?v=f7dd22fc"
   },
@@ -64,39 +64,39 @@
     "file": "songs/112.mp3",
     "title": "112",
     "artist": "PLM",
-    "album": "Album",
+    "album": "112 - Single",
     "dur": 134,
-    "cover": "covers/112.jpg?v=b052e192"
+    "cover": "covers/112.jpg?v=0a30839d"
   },
   {
     "file": "songs/BANDO.mp3",
     "title": "BANDO",
     "artist": "Sentino",
-    "album": "Album",
+    "album": "BANDO",
     "dur": 152,
-    "cover": "covers/BANDO.jpg?v=a31d55de"
+    "cover": "covers/BANDO.jpg?v=20b18d1c"
   },
   {
     "file": "songs/Bratan.mp3",
     "title": "Bratan",
     "artist": "Malik",
-    "album": "Album",
+    "album": "Bratan",
     "dur": 170,
-    "cover": "covers/Bratan.jpg?v=a1865e11"
+    "cover": "covers/Bratan.jpg?v=478c41a0"
   },
   {
     "file": "songs/Czarno Biały Świat.mp3",
     "title": "Czarno Biały Świat",
     "artist": "Malik",
-    "album": "Album",
+    "album": "Adwokat Diabla",
     "dur": 137,
-    "cover": "covers/Czarno Biały Świat.jpg?v=cb1e0af6"
+    "cover": "covers/Czarno Biały Świat.jpg?v=a70af125"
   },
   {
     "file": "songs/DELI SUPREME.mp3",
     "title": "DELI SUPREME",
     "artist": "MJ Deli",
-    "album": "Album",
+    "album": "DELI SUPREME",
     "dur": 152,
     "cover": "covers/DELI SUPREME.jpg?v=3b3aa824"
   },
@@ -104,33 +104,33 @@
     "file": "songs/Elon Musk.mp3",
     "title": "Elon Musk",
     "artist": "PLM",
-    "album": "Album",
+    "album": "Elon Musk",
     "dur": 140,
-    "cover": "covers/Elon Musk.jpg?v=a8d14fbe"
+    "cover": "covers/Elon Musk.jpg?v=800136f3"
   },
   {
     "file": "songs/GLOBAL.mp3",
     "title": "GLOBAL",
     "artist": "Pusher, Oska030, Baba Hassan & DeeVoe",
-    "album": "Album",
+    "album": "GLOBAL - Single",
     "dur": 108,
-    "cover": "covers/GLOBAL.jpg?v=1ef3ed1c"
+    "cover": "covers/GLOBAL.jpg?v=2af6a030"
   },
   {
     "file": "songs/How.mp3",
     "title": "How",
     "artist": "Białas & Lanek",
-    "album": "Album",
+    "album": "How - Single",
     "dur": 157,
-    "cover": "covers/How.jpg?v=9e6aed6d"
+    "cover": "covers/How.jpg?v=9a47fa10"
   },
   {
     "file": "songs/Hrabia.mp3",
     "title": "Hrabia",
     "artist": "PLM",
-    "album": "Album",
+    "album": "Hrabia",
     "dur": 153,
-    "cover": "covers/Hrabia.jpg?v=97ac1864"
+    "cover": "covers/Hrabia.jpg?v=d5119d98"
   },
   {
     "file": "songs/I To Jest Fakt.mp3",
@@ -143,9 +143,9 @@
     "file": "songs/Ibiza.mp3",
     "title": "Ibiza",
     "artist": "Blacha 2115",
-    "album": "Album",
+    "album": "Ibiza",
     "dur": 127,
-    "cover": "covers/Ibiza.jpg?v=78e0866b"
+    "cover": "covers/Ibiza.jpg?v=b34ad8f6"
   },
   {
     "file": "songs/JAKOŚ JESTEM.mp3",
@@ -158,73 +158,73 @@
     "file": "songs/JONY - DOSIPUNCH (prod. BAHsick).mp3",
     "title": "DOSIPUNCH (prod. BAHsick)",
     "artist": "JONY",
-    "album": "Album",
+    "album": "DOSIPUNCH - Single",
     "dur": 128,
-    "cover": "covers/JONY - DOSIPUNCH (prod. BAHsick).jpg?v=a1daf37d"
+    "cover": "covers/JONY - DOSIPUNCH (prod. BAHsick).jpg?v=dba4cb88"
   },
   {
     "file": "songs/LACOSTE.mp3",
     "title": "LACOSTE",
     "artist": "Kony & Franky091",
-    "album": "Album",
+    "album": "Vandal",
     "dur": 149,
-    "cover": "covers/LACOSTE.jpg?v=ee0ea705"
+    "cover": "covers/LACOSTE.jpg?v=b436b041"
   },
   {
     "file": "songs/LATER.mp3",
     "title": "LATER",
     "artist": "Baby V",
-    "album": "Album",
+    "album": "LATER",
     "dur": 151,
-    "cover": "covers/LATER.jpg?v=c446b71f"
+    "cover": "covers/LATER.jpg?v=3fb71eae"
   },
   {
     "file": "songs/Labirynt.mp3",
     "title": "Labirynt",
     "artist": "Waima",
-    "album": "Album",
+    "album": "Labirynt - Single",
     "dur": 147,
-    "cover": "covers/Labirynt.jpg?v=1f5f3b03"
+    "cover": "covers/Labirynt.jpg?v=a205ca5f"
   },
   {
     "file": "songs/Louis V.mp3",
     "title": "Louis V",
     "artist": "Pusher & Baba Hassan",
-    "album": "Album",
+    "album": "tylko do przodu",
     "dur": 137,
-    "cover": "covers/Louis V.jpg?v=05ebafe2"
+    "cover": "covers/Louis V.jpg?v=b3ddd976"
   },
   {
     "file": "songs/MOLLY.mp3",
     "title": "MOLLY",
     "artist": "PRO8L3M",
-    "album": "Album",
+    "album": "PRO8L3M",
     "dur": 144,
-    "cover": "covers/MOLLY.jpg?v=b8d7c56e"
+    "cover": "covers/MOLLY.jpg?v=e7e2f277"
   },
   {
     "file": "songs/MON AMI.mp3",
     "title": "MON AMI",
     "artist": "Kronkel Dom",
-    "album": "Album",
+    "album": "Mon Ami - Single",
     "dur": 156,
-    "cover": "covers/MON AMI.jpg?v=a2199d99"
+    "cover": "covers/MON AMI.jpg?v=03753146"
   },
   {
     "file": "songs/Mam Cię.mp3",
     "title": "Mam Cię",
     "artist": "Paluch, Miroff & Poly",
-    "album": "Album",
+    "album": "Mam Cię - Single",
     "dur": 142,
-    "cover": "covers/Mam Cię.jpg?v=ff8deb3a"
+    "cover": "covers/Mam Cię.jpg?v=525c5aef"
   },
   {
     "file": "songs/NIE MOGĘ SPAĆ.mp3",
     "title": "NIE MOGĘ SPAĆ",
     "artist": "SVM!R",
-    "album": "Album",
+    "album": "NIE MOGĘ SPAĆ",
     "dur": 120,
-    "cover": "covers/NIE MOGĘ SPAĆ.jpg?v=551155ce"
+    "cover": "covers/NIE MOGĘ SPAĆ.jpg?v=f3e4aaa3"
   },
   {
     "file": "songs/OULALALA.mp3",
@@ -244,49 +244,49 @@
     "file": "songs/Orbit.mp3",
     "title": "Orbit",
     "artist": "Majki",
-    "album": "Album",
+    "album": "Nie dla wszystkich",
     "dur": 123,
-    "cover": "covers/Orbit.jpg?v=9a0ac79c"
+    "cover": "covers/Orbit.jpg?v=489d0cf2"
   },
   {
     "file": "songs/Pach Pach.mp3",
     "title": "Pach Pach",
     "artist": "Majki, Major SPZ",
-    "album": "Album",
+    "album": "Nie dla wszystkich",
     "dur": 116,
-    "cover": "covers/Pach Pach.jpg?v=9a0ac79c"
+    "cover": "covers/Pach Pach.jpg?v=489d0cf2"
   },
   {
     "file": "songs/Perypetie.mp3",
     "title": "Perypetie",
     "artist": "CatchUp & Magiera",
-    "album": "Album",
+    "album": "Perypetie",
     "dur": 150,
-    "cover": "covers/Perypetie.jpg?v=6aa8ca73"
+    "cover": "covers/Perypetie.jpg?v=04332dc0"
   },
   {
     "file": "songs/Pressure Makes Diamonds.mp3",
     "title": "Pressure Makes Diamonds",
     "artist": "Malik",
-    "album": "Album",
+    "album": "Adwokat Diabla",
     "dur": 157,
-    "cover": "covers/Pressure Makes Diamonds.jpg?v=cb1e0af6"
+    "cover": "covers/Pressure Makes Diamonds.jpg?v=a70af125"
   },
   {
     "file": "songs/Rutyna.mp3",
     "title": "Rutyna",
     "artist": "Deemz, Sobel, OKI",
-    "album": "Album",
+    "album": "Rutyna",
     "dur": 147,
-    "cover": "covers/Rutyna.jpg?v=e31d4807"
+    "cover": "covers/Rutyna.jpg?v=b2a31395"
   },
   {
     "file": "songs/Skaczę w tłum.mp3",
     "title": "Skaczę w tłum",
     "artist": "SB Maffija",
-    "album": "Album",
+    "album": "Hotel Maffija (Deluxe)",
     "dur": 129,
-    "cover": "covers/Skaczę w tłum.jpg?v=fe4bf9b4"
+    "cover": "covers/Skaczę w tłum.jpg?v=9aedd5a0"
   },
   {
     "file": "songs/Stuku Puku (feat. Suzan, Daniel Koszczuk, Kwolczi).mp3",
@@ -307,105 +307,105 @@
     "file": "songs/VKIE - MY KONTRA ONI (BEZ WSTĘPU).mp3",
     "title": "MY KONTRA ONI (BEZ WSTĘPU)",
     "artist": "VKIE",
-    "album": "Album",
+    "album": "DŻUNGLA",
     "dur": 114,
-    "cover": "covers/VKIE - MY KONTRA ONI (BEZ WSTĘPU).jpg?v=8a8b8ea4"
+    "cover": "covers/VKIE - MY KONTRA ONI (BEZ WSTĘPU).jpg?v=ddae38cd"
   },
   {
     "file": "songs/W PLANACH.mp3",
     "title": "W PLANACH",
     "artist": "Rusina",
-    "album": "Album",
+    "album": "ENERGIA WYGRYWANIA",
     "dur": 117,
-    "cover": "covers/W PLANACH.jpg?v=5ce28b7d"
+    "cover": "covers/W PLANACH.jpg?v=3718e7a1"
   },
   {
     "file": "songs/bez pretensji.mp3",
     "title": "bez pretensji",
     "artist": "PLM",
-    "album": "Album",
+    "album": "bez pretensji - Single",
     "dur": 151,
-    "cover": "covers/bez pretensji.jpg?v=46c2a0b7"
+    "cover": "covers/bez pretensji.jpg?v=36aa2abb"
   },
   {
     "file": "songs/biznes.mp3",
     "title": "biznes",
     "artist": "Sobel",
-    "album": "Album",
+    "album": "KONTRAST",
     "dur": 146,
-    "cover": "covers/biznes.jpg?v=eff282f6"
+    "cover": "covers/biznes.jpg?v=30347b4a"
   },
   {
     "file": "songs/myśli pułapki.mp3",
     "title": "myśli pułapki",
     "artist": "Rusina",
-    "album": "Album",
+    "album": "ostatnie dni przeklętych dni",
     "dur": 148,
-    "cover": "covers/myśli pułapki.jpg?v=f6f89759"
+    "cover": "covers/myśli pułapki.jpg?v=9c2b2007"
   },
   {
     "file": "songs/no i git.mp3",
     "title": "no i git",
     "artist": "Frycivk, OG Olgierd & Fryta Beatz",
-    "album": "Album",
+    "album": "no i git - Single",
     "dur": 153,
-    "cover": "covers/no i git.jpg?v=52c97419"
+    "cover": "covers/no i git.jpg?v=c488d2bd"
   },
   {
     "file": "songs/puff puff.mp3",
     "title": "puff puff",
     "artist": "Chillwagon",
-    "album": "Album",
+    "album": "puff puff",
     "dur": 159,
-    "cover": "covers/puff puff.jpg?v=1e275dcd"
+    "cover": "covers/puff puff.jpg?v=1769824f"
   },
   {
     "file": "songs/sok.mp3",
     "title": "sok",
     "artist": "PLM",
-    "album": "Album",
+    "album": "sok - Single",
     "dur": 151,
-    "cover": "covers/sok.jpg?v=1ed1ffef"
+    "cover": "covers/sok.jpg?v=6efd4766"
   },
   {
     "file": "songs/200.mp3",
     "title": "200",
     "artist": "PLM",
-    "album": "Album",
+    "album": "200 - Single",
     "dur": 171,
-    "cover": "covers/200.jpg?v=0b337180"
+    "cover": "covers/200.jpg?v=ac321489"
   },
   {
     "file": "songs/6 zer.mp3",
     "title": "6 zer",
     "artist": "Taco Hemingway",
-    "album": "Album",
+    "album": "Umowa o dzieło",
     "dur": 237,
-    "cover": "covers/6 zer.jpg?v=746bf365"
+    "cover": "covers/6 zer.jpg?v=a855b86e"
   },
   {
     "file": "songs/Adieu.mp3",
     "title": "Adieu",
     "artist": "Majki, Major SPZ",
-    "album": "Album",
+    "album": "Nie dla wszystkich",
     "dur": 166,
-    "cover": "covers/Adieu.jpg?v=d5474f51"
+    "cover": "covers/Adieu.jpg?v=489d0cf2"
   },
   {
     "file": "songs/BUMBUM.mp3",
     "title": "BUMBUM",
     "artist": "Sentino & Koneser",
-    "album": "Album",
+    "album": "La Cultura Vol. 1",
     "dur": 152,
-    "cover": "covers/BUMBUM.jpg?v=5187a613"
+    "cover": "covers/BUMBUM.jpg?v=2902b75c"
   },
   {
     "file": "songs/Biały i młody.mp3",
     "title": "Biały i młody",
     "artist": "Bedoes 2115 & Kubi Producent",
-    "album": "Album",
+    "album": "Biały i młody - Single",
     "dur": 235,
-    "cover": "covers/Biały i młody.jpg?v=2431e266"
+    "cover": "covers/Biały i młody.jpg?v=2233fe64"
   },
   {
     "file": "songs/Botoks.mp3",
@@ -419,81 +419,81 @@
     "file": "songs/CALIFORNIA LOVE.mp3",
     "title": "CALIFORNIA LOVE",
     "artist": "White 2115",
-    "album": "Album",
+    "album": "CALIFORNIA LOVE",
     "dur": 214,
-    "cover": "covers/CALIFORNIA LOVE.jpg?v=0813aeea"
+    "cover": "covers/CALIFORNIA LOVE.jpg?v=8b5b29da"
   },
   {
     "file": "songs/Dni powszednie.mp3",
     "title": "Dni powszednie",
     "artist": "skumaj, Vkie, 2latefor & macspazzed",
-    "album": "Album",
+    "album": "AS1 MIXTAPE",
     "dur": 204,
-    "cover": "covers/Dni powszednie.jpg?v=a655ce98"
+    "cover": "covers/Dni powszednie.jpg?v=18cd0627"
   },
   {
     "file": "songs/Do Fury (diri diri dam dam).mp3",
     "title": "Do Fury (diri diri dam dam)",
     "artist": "Faster",
-    "album": "Album",
+    "album": "Do Fury (Diri diri dam dam) - Single",
     "dur": 171,
-    "cover": "covers/Do Fury (diri diri dam dam).jpg?v=5a92ba2e"
+    "cover": "covers/Do Fury (diri diri dam dam).jpg?v=6b18e302"
   },
   {
     "file": "songs/FLEGMA.mp3",
     "title": "FLEGMA",
     "artist": "vkie",
-    "album": "Album",
+    "album": "BARBARA",
     "dur": 197,
-    "cover": "covers/FLEGMA.jpg?v=c88c231e"
+    "cover": "covers/FLEGMA.jpg?v=667e6d95"
   },
   {
     "file": "songs/FRASCATI.mp3",
     "title": "FRASCATI",
     "artist": "Taco Hemingway & Zeppy Zep",
-    "album": "Album",
+    "album": "LATARNIE WSZĘDZIE DAWNO ZGASŁY",
     "dur": 178,
-    "cover": "covers/FRASCATI.jpg?v=45d6b9c1"
+    "cover": "covers/FRASCATI.jpg?v=4b1b3a29"
   },
   {
     "file": "songs/FRISBEE.mp3",
     "title": "FRISBEE",
     "artist": "Sentino",
-    "album": "Album",
+    "album": "Zabójstwo Liryczne 5",
     "dur": 177,
-    "cover": "covers/FRISBEE.jpg?v=e110f5e6"
+    "cover": "covers/FRISBEE.jpg?v=a8e9794e"
   },
   {
     "file": "songs/GO!.mp3",
     "title": "GO!",
     "artist": "Rusina",
-    "album": "Album",
+    "album": "GO!",
     "dur": 209,
-    "cover": "covers/GO!.jpg?v=122fad56"
+    "cover": "covers/GO!.jpg?v=61716729"
   },
   {
     "file": "songs/Gang Albanii - Napad na bank.mp3",
     "title": "Napad na bank",
     "artist": "Gang Albanii",
-    "album": "Album",
+    "album": "Królowie życia",
     "dur": 205,
-    "cover": "covers/Gang Albanii - Napad na bank.jpg?v=c7625f75"
+    "cover": "covers/Gang Albanii - Napad na bank.jpg?v=0b65615f"
   },
   {
     "file": "songs/Gelato.mp3",
     "title": "Gelato",
     "artist": "Taco Hemingway",
-    "album": "Album",
+    "album": "Gelato  Makarena Freestyle - Single",
     "dur": 196,
-    "cover": "covers/Gelato.jpg?v=34de9b1d"
+    "cover": "covers/Gelato.jpg?v=c4beec9c"
   },
   {
     "file": "songs/IDI AMIN.mp3",
     "title": "IDI AMIN",
     "artist": "Sentino, Alberto & Koneser",
-    "album": "Album",
+    "album": "La Cultura Vol. 1",
     "dur": 292,
-    "cover": "covers/IDI AMIN.jpg?v=5187a613"
+    "cover": "covers/IDI AMIN.jpg?v=2902b75c"
   },
   {
     "file": "songs/JAK MAM WSTAĆ？.mp3",
@@ -518,8 +518,8 @@
   },
   {
     "file": "songs/Kinny Zimmer - Jadę Nocą Na Mazurach feat. Szpaku.mp3",
-    "title": "Kinny Zimmer - Jadę Nocą Na Mazurach feat. Szpaku",
-    "artist": "Unknown",
+    "title": "Jadę Nocą Na Mazurach feat. Szpaku",
+    "artist": "Kinny Zimmer",
     "album": "Album",
     "dur": 216
   },
@@ -527,9 +527,9 @@
     "file": "songs/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.mp3",
     "title": "HOTEL PARADISE",
     "artist": "Kizo ft. Avi, Oskar83",
-    "album": "Album",
+    "album": "HOTEL PARADISE",
     "dur": 184,
-    "cover": "covers/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.jpg?v=8daa8c95"
+    "cover": "covers/Kizo ft. Avi, Oskar83 - HOTEL PARADISE.jpg?v=5ff68158"
   },
   {
     "file": "songs/Klasa robotnicza albo przypał (feat. Małolat).mp3",
@@ -542,25 +542,25 @@
     "file": "songs/Królowie życia.mp3",
     "title": "Królowie życia",
     "artist": "Gang Albanii",
-    "album": "Album",
+    "album": "Królowie życia",
     "dur": 188,
-    "cover": "covers/Królowie życia.jpg?v=c7625f75"
+    "cover": "covers/Królowie życia.jpg?v=0b65615f"
   },
   {
     "file": "songs/Księżyc.mp3",
     "title": "Księżyc",
     "artist": "Kacper HTA & Gibbs",
-    "album": "Album",
+    "album": "Iluzja",
     "dur": 209,
-    "cover": "covers/Księżyc.jpg?v=b62d171b"
+    "cover": "covers/Księżyc.jpg?v=ecfe28db"
   },
   {
     "file": "songs/LEGEND.mp3",
     "title": "LEGEND",
     "artist": "Sentino",
-    "album": "Album",
+    "album": "DOMINACJA GENETYCZNA ALVAREZA PAŁUCKIEGO",
     "dur": 199,
-    "cover": "covers/LEGEND.jpg?v=602a1385"
+    "cover": "covers/LEGEND.jpg?v=b0e36bb8"
   },
   {
     "file": "songs/Linijki.mp3",
@@ -573,33 +573,33 @@
     "file": "songs/chillwagon.mp3",
     "title": "chillwagon",
     "artist": "Chillwagon",
-    "album": "Album",
+    "album": "chillwagon",
     "dur": 197,
-    "cover": "covers/chillwagon.jpg?v=7a1d4e21"
+    "cover": "covers/chillwagon.jpg?v=eaf51860"
   },
   {
     "file": "songs/jumper.mp3",
     "title": "jumper",
     "artist": "Chillwagon",
-    "album": "Album",
+    "album": "jumper",
     "dur": 179,
-    "cover": "covers/jumper.jpg?v=fbb1cb38"
+    "cover": "covers/jumper.jpg?v=5a4f506a"
   },
   {
     "file": "songs/MIELI.mp3",
     "title": "MIELI",
     "artist": "Malik",
-    "album": "Album",
+    "album": "Tijara",
     "dur": 181,
-    "cover": "covers/MIELI.jpg?v=e0a60325"
+    "cover": "covers/MIELI.jpg?v=7c9cc47d"
   },
   {
     "file": "songs/Menago (feat. Otsochodzi).mp3",
     "title": "Menago (feat. Otsochodzi)",
     "artist": "PlanBe",
-    "album": "Album",
+    "album": "Menago (feat. Otsochodzi) - Single",
     "dur": 210,
-    "cover": "covers/Menago (feat. Otsochodzi).jpg?v=5cc5ec7a"
+    "cover": "covers/Menago (feat. Otsochodzi).jpg?v=bee5b0eb"
   },
   {
     "file": "songs/NIENAWIDZĘ WARSZAWY.mp3",
@@ -612,57 +612,57 @@
     "file": "songs/Na jedna karte.mp3",
     "title": "Na jedna karte",
     "artist": "Malik Montana",
-    "album": "Album",
+    "album": "Na jedna karte",
     "dur": 165,
-    "cover": "covers/Na jedna karte.jpg?v=959adf0a"
+    "cover": "covers/Na jedna karte.jpg?v=3136b944"
   },
   {
     "file": "songs/Na serio.mp3",
     "title": "Na serio",
     "artist": "Białas & Lanek",
-    "album": "Album",
+    "album": "POLON",
     "dur": 191,
-    "cover": "covers/Na serio.jpg?v=c57b2c8f"
+    "cover": "covers/Na serio.jpg?v=45ebc021"
   },
   {
     "file": "songs/Narcyz.mp3",
     "title": "Narcyz",
     "artist": "Kaz Bałagane",
-    "album": "Album",
+    "album": "Narkopop",
     "dur": 219,
-    "cover": "covers/Narcyz.jpg?v=01ffc841"
+    "cover": "covers/Narcyz.jpg?v=4c160f17"
   },
   {
     "file": "songs/Niewidzialny.mp3",
     "title": "Niewidzialny",
     "artist": "Gibbs",
-    "album": "Album",
+    "album": "Czarno na białym",
     "dur": 184,
-    "cover": "covers/Niewidzialny.jpg?v=bb94d2c6"
+    "cover": "covers/Niewidzialny.jpg?v=85853f96"
   },
   {
     "file": "songs/Nowe Bloki.mp3",
     "title": "Nowe Bloki",
     "artist": "M.O.S.A.D. & Sentino",
-    "album": "Album",
+    "album": "Nowe Bloki - Single",
     "dur": 260,
-    "cover": "covers/Nowe Bloki.jpg?v=e4e18739"
+    "cover": "covers/Nowe Bloki.jpg?v=c8ed9a2e"
   },
   {
     "file": "songs/ORIGINAL.mp3",
     "title": "ORIGINAL",
     "artist": "Kronkel Dom",
-    "album": "Album",
+    "album": "LAMIF EP",
     "dur": 188,
-    "cover": "covers/ORIGINAL.jpg?v=b17930a0"
+    "cover": "covers/ORIGINAL.jpg?v=4fa06c89"
   },
   {
     "file": "songs/OSTATNI RAZ.mp3",
     "title": "OSTATNI RAZ",
     "artist": "Sentino, BNP & Kaz Bałagane",
-    "album": "Album",
+    "album": "Zabójstwo Liryczne 5",
     "dur": 171,
-    "cover": "covers/OSTATNI RAZ.jpg?v=ee684bcb"
+    "cover": "covers/OSTATNI RAZ.jpg?v=bb879d04"
   },
   {
     "file": "songs/Obudziłem się w Bukareszcie.mp3",
@@ -675,33 +675,33 @@
     "file": "songs/Ona ma.mp3",
     "title": "Ona ma",
     "artist": "Brylant, Popek",
-    "album": "Album",
+    "album": "Ona ma - Single",
     "dur": 207,
-    "cover": "covers/Ona ma.jpg?v=14afa5ab"
+    "cover": "covers/Ona ma.jpg?v=7b6fac63"
   },
   {
     "file": "songs/PENTHOUSE 2.mp3",
     "title": "PENTHOUSE 2",
     "artist": "Sentino, Koneser & BNP",
-    "album": "Album",
+    "album": "PENTHOUSE 2 - Single",
     "dur": 199,
-    "cover": "covers/PENTHOUSE 2.jpg?v=bcc72b1f"
+    "cover": "covers/PENTHOUSE 2.jpg?v=618bdaec"
   },
   {
     "file": "songs/PLM - powieki (prod. PLM).mp3",
     "title": "powieki (prod. PLM)",
     "artist": "PLM",
-    "album": "Album",
+    "album": "powieki - Single",
     "dur": 181,
-    "cover": "covers/PLM - powieki (prod. PLM).jpg?v=7ff52d6c"
+    "cover": "covers/PLM - powieki (prod. PLM).jpg?v=99aa3019"
   },
   {
     "file": "songs/Patrzą na mnie.mp3",
     "title": "Patrzą na mnie",
     "artist": "Kronkel Dom",
-    "album": "Album",
+    "album": "Guten Tag",
     "dur": 167,
-    "cover": "covers/Patrzą na mnie.jpg?v=2c2cb4d1"
+    "cover": "covers/Patrzą na mnie.jpg?v=c0c790ee"
   },
   {
     "file": "songs/Początek (feat. Krzysztof Zalewski & Dawid Podisadło & Kortez).mp3",
@@ -714,17 +714,17 @@
     "file": "songs/Ponad Prawem.mp3",
     "title": "Ponad Prawem",
     "artist": "ATHC",
-    "album": "Album",
+    "album": "ATHC MIX",
     "dur": 183,
-    "cover": "covers/Ponad Prawem.jpg?v=8d774ecd"
+    "cover": "covers/Ponad Prawem.jpg?v=2bd2ba73"
   },
   {
     "file": "songs/Promienie Słońca.mp3",
     "title": "Promienie Słońca",
     "artist": "Young Igi",
-    "album": "Album",
+    "album": "Promienie Słońca - Single",
     "dur": 176,
-    "cover": "covers/Promienie Słońca.jpg?v=ba4bf1f6"
+    "cover": "covers/Promienie Słońca.jpg?v=574267a2"
   },
   {
     "file": "songs/RAP.mp3",
@@ -737,49 +737,49 @@
     "file": "songs/Robię Dym.mp3",
     "title": "Robię Dym",
     "artist": "Teka, Sentino",
-    "album": "Album",
+    "album": "III",
     "dur": 282,
-    "cover": "covers/Robię Dym.jpg?v=3b713efc"
+    "cover": "covers/Robię Dym.jpg?v=977e920a"
   },
   {
     "file": "songs/Sicario.mp3",
     "title": "Sicario",
     "artist": "Sentino",
-    "album": "Album",
+    "album": "Czary Mary",
     "dur": 207,
-    "cover": "covers/Sicario.jpg?v=50691b96"
+    "cover": "covers/Sicario.jpg?v=8ad686eb"
   },
   {
     "file": "songs/TO NIE MIŁOŚĆ.mp3",
     "title": "TO NIE MIŁOŚĆ",
     "artist": "Rusina",
-    "album": "Album",
+    "album": "ENERGIA WYGRYWANIA",
     "dur": 200,
-    "cover": "covers/TO NIE MIŁOŚĆ.jpg?v=5ce28b7d"
+    "cover": "covers/TO NIE MIŁOŚĆ.jpg?v=6026e49c"
   },
   {
     "file": "songs/Toast Toast.mp3",
     "title": "Toast Toast",
     "artist": "Szczyl",
-    "album": "Album",
+    "album": "Toast Toast - Single",
     "dur": 240,
-    "cover": "covers/Toast Toast.jpg?v=e1991bfb"
+    "cover": "covers/Toast Toast.jpg?v=c1a76c30"
   },
   {
     "file": "songs/Traficante.mp3",
     "title": "Traficante",
     "artist": "DJ Remo & Sentino",
-    "album": "Album",
+    "album": "Traficante - Single",
     "dur": 184,
-    "cover": "covers/Traficante.jpg?v=1f56eeeb"
+    "cover": "covers/Traficante.jpg?v=66e413c5"
   },
   {
     "file": "songs/Trójkąty i Kwadraty.mp3",
     "title": "Trójkąty i Kwadraty",
     "artist": "Dawid Podsiadło",
-    "album": "Album",
+    "album": "Comfort and Happiness (10th Anniversary Edition)",
     "dur": 243,
-    "cover": "covers/Trójkąty i Kwadraty.jpg?v=2c5ae927"
+    "cover": "covers/Trójkąty i Kwadraty.jpg?v=f6f55da9"
   },
   {
     "file": "songs/WAWA022.mp3",
@@ -792,17 +792,17 @@
     "file": "songs/Wac Toja - Perfekt (prod. SecretRank).mp3",
     "title": "Perfekt (prod. SecretRank)",
     "artist": "Wac Toja",
-    "album": "Album",
+    "album": "High Quality",
     "dur": 223,
-    "cover": "covers/Wac Toja - Perfekt (prod. SecretRank).jpg?v=19b431ca"
+    "cover": "covers/Wac Toja - Perfekt (prod. SecretRank).jpg?v=7cc4145a"
   },
   {
     "file": "songs/Wasabi.mp3",
     "title": "Wasabi",
     "artist": "Deemz",
-    "album": "Album",
+    "album": "SAUCE",
     "dur": 206,
-    "cover": "covers/Wasabi.jpg?v=5eab6e84"
+    "cover": "covers/Wasabi.jpg?v=04d9d1ea"
   },
   {
     "file": "songs/Włóczęga (feat. CatchUp).mp3",
@@ -815,80 +815,80 @@
     "file": "songs/ZAKOCHAŁEM SIĘ POD APTEKĄ.mp3",
     "title": "ZAKOCHAŁEM SIĘ POD APTEKĄ",
     "artist": "Taco Hemingway & Rumak",
-    "album": "Album",
+    "album": "LATARNIE WSZĘDZIE DAWNO ZGASŁY",
     "dur": 267,
-    "cover": "covers/ZAKOCHAŁEM SIĘ POD APTEKĄ.jpg?v=45d6b9c1"
+    "cover": "covers/ZAKOCHAŁEM SIĘ POD APTEKĄ.jpg?v=4b1b3a29"
   },
   {
     "file": "songs/ZEMSTA.mp3",
     "title": "ZEMSTA",
     "artist": "Rusina",
-    "album": "Album",
+    "album": "ZEMSTA",
     "dur": 223,
-    "cover": "covers/ZEMSTA.jpg?v=1c82ae94"
+    "cover": "covers/ZEMSTA.jpg?v=2978f393"
   },
   {
     "file": "songs/Zabiorę Cię Tam.mp3",
     "title": "Zabiorę Cię Tam",
     "artist": "Fukaj & Vito Bambino",
-    "album": "Album",
+    "album": "Zabiore Cię Tam - Single",
     "dur": 213,
-    "cover": "covers/Zabiorę Cię Tam.jpg?v=a18fc949"
+    "cover": "covers/Zabiorę Cię Tam.jpg?v=6a140154"
   },
   {
     "file": "songs/Zapomnieć.mp3",
     "title": "Zapomnieć",
     "artist": "MiłyPan",
-    "album": "Album",
+    "album": "Zapomnieć - Single",
     "dur": 183,
-    "cover": "covers/Zapomnieć.jpg?v=4558a26a"
+    "cover": "covers/Zapomnieć.jpg?v=fdf61128"
   },
   {
     "file": "songs/Zapytaj O Mnie.mp3",
     "title": "Zapytaj O Mnie",
     "artist": "Sentino",
-    "album": "Album",
+    "album": "Zabójstwo Liryczne 3",
     "dur": 166,
-    "cover": "covers/Zapytaj O Mnie.jpg?v=3ccfdc3d"
+    "cover": "covers/Zapytaj O Mnie.jpg?v=63d27fb3"
   },
   {
     "file": "songs/Zielona szkoła.mp3",
     "title": "Zielona szkoła",
     "artist": "SB Maffija",
-    "album": "Album",
+    "album": "Zielona szkoła",
     "dur": 171,
-    "cover": "covers/Zielona szkoła.jpg?v=500978f8"
+    "cover": "covers/Zielona szkoła.jpg?v=d4397269"
   },
   {
     "file": "songs/lustro.mp3",
     "title": "lustro",
     "artist": "PLM",
-    "album": "Album",
+    "album": "lustro - Single",
     "dur": 180,
-    "cover": "covers/lustro.jpg?v=6e2b54ad"
+    "cover": "covers/lustro.jpg?v=f7c97e03"
   },
   {
     "file": "songs/mori.mp3",
     "title": "mori",
     "artist": "Dawid Podsiadło",
-    "album": "Album",
+    "album": "Lata Dwudzieste",
     "dur": 195,
-    "cover": "covers/mori.jpg?v=dbf52cb4"
+    "cover": "covers/mori.jpg?v=b0c373b8"
   },
   {
     "file": "songs/pierwszy dzień zimy.mp3",
     "title": "pierwszy dzień zimy",
     "artist": "Miszel",
-    "album": "Album",
+    "album": "NO CASE",
     "dur": 198,
-    "cover": "covers/pierwszy dzień zimy.jpg?v=c913e262"
+    "cover": "covers/pierwszy dzień zimy.jpg?v=0edd74fe"
   },
   {
     "file": "songs/skubidubidubidu.mp3",
     "title": "skubidubidubidu",
     "artist": "Majki",
-    "album": "Album",
+    "album": "skubidubidubidu (feat. Seni) [Majki Remix] - Single",
     "dur": 174,
-    "cover": "covers/skubidubidubidu.jpg?v=e746b565"
+    "cover": "covers/skubidubidubidu.jpg?v=22fa15a5"
   }
 ]
