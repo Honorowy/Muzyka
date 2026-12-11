@@ -890,5 +890,963 @@
     "album": "skubidubidubidu (feat. Seni) [Majki Remix] - Single",
     "dur": 174,
     "cover": "covers/skubidubidubidu.jpg?v=22fa15a5"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/112.mp3",
+    "title": "112",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 134,
+    "added": 1796940633,
+    "cover": "covers/112.jpg?v=0a30839d"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/200.mp3",
+    "title": "200",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 171,
+    "added": 1796940637,
+    "cover": "covers/200.jpg?v=ac321489"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/3k.mp3",
+    "title": "3k",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 140,
+    "added": 1796940619
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/5influ.mp3",
+    "title": "5influ",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 163,
+    "added": 1796940622,
+    "cover": "covers/5influ.jpg?v=f6121c45"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/6.zer.mp3",
+    "title": "6 zer",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 237,
+    "added": 1796940627
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Adieu.mp3",
+    "title": "Adieu",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 166,
+    "added": 1796940641,
+    "cover": "covers/Adieu.jpg?v=489d0cf2"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BANDO.mp3",
+    "title": "BANDO",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 152,
+    "added": 1796940645,
+    "cover": "covers/BANDO.jpg?v=20b18d1c"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/bez.pretensji.mp3",
+    "title": "bez pretensji",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 151,
+    "added": 1796940648
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Bialy.i.mlody.mp3",
+    "title": "Bialy i mlody",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 235,
+    "added": 1796940653
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/biznes.mp3",
+    "title": "biznes",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 146,
+    "added": 1796940662,
+    "cover": "covers/biznes.jpg?v=30347b4a"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Botoks.mp3",
+    "title": "Botoks",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 157,
+    "added": 1796940668,
+    "cover": "covers/Botoks.jpg?v=dd094ca8"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Bratan.mp3",
+    "title": "Bratan",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 170,
+    "added": 1796940121,
+    "cover": "covers/Bratan.jpg?v=478c41a0"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BUMBUM.mp3",
+    "title": "BUMBUM",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 152,
+    "added": 1796940125,
+    "cover": "covers/BUMBUM.jpg?v=2902b75c"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/CALIFORNIA.LOVE.mp3",
+    "title": "CALIFORNIA LOVE",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 214,
+    "added": 1796940128
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/chillwagon.mp3",
+    "title": "chillwagon",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 197,
+    "added": 1796940133,
+    "cover": "covers/chillwagon.jpg?v=eaf51860"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Czarno.Bialy.Swiat.mp3",
+    "title": "Czarno Bialy Swiat",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 137,
+    "added": 1796940137
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/DELI.SUPREME.mp3",
+    "title": "DELI SUPREME",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 152,
+    "added": 1796940140
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Dni.powszednie.mp3",
+    "title": "Dni powszednie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 204,
+    "added": 1796940144
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Do.Fury.diri.diri.dam.dam.mp3",
+    "title": "Do Fury diri diri dam dam",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 171,
+    "added": 1796940149
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Elon.Musk.mp3",
+    "title": "Elon Musk",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 140,
+    "added": 1796940153
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/FLEGMA.mp3",
+    "title": "FLEGMA",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 197,
+    "added": 1796940156,
+    "cover": "covers/FLEGMA.jpg?v=667e6d95"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/FRASCATI.mp3",
+    "title": "FRASCATI",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 178,
+    "added": 1796940162,
+    "cover": "covers/FRASCATI.jpg?v=4b1b3a29"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/FRISBEE.mp3",
+    "title": "FRISBEE",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 177,
+    "added": 1796940168,
+    "cover": "covers/FRISBEE.jpg?v=a8e9794e"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Gang.Albanii.-.Napad.na.bank.mp3",
+    "title": "Napad na bank",
+    "artist": "Gang Albanii",
+    "album": "Królowie życia",
+    "dur": 205,
+    "added": 1796940174,
+    "cover": "covers/Gang.Albanii.-.Napad.na.bank.jpg?v=0b65615f"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Gelato.mp3",
+    "title": "Gelato",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 196,
+    "added": 1796940179,
+    "cover": "covers/Gelato.jpg?v=c4beec9c"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/general.mp3",
+    "title": "general",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 163,
+    "added": 1796940184,
+    "cover": "covers/general.jpg?v=ed871242"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/GLOBAL.mp3",
+    "title": "GLOBAL",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 108,
+    "added": 1796940188,
+    "cover": "covers/GLOBAL.jpg?v=2af6a030"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/GO.mp3",
+    "title": "GO",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 209,
+    "added": 1796940191
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/How.mp3",
+    "title": "How",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 157,
+    "added": 1796940197,
+    "cover": "covers/How.jpg?v=9a47fa10"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hrabia.mp3",
+    "title": "Hrabia",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 153,
+    "added": 1796940201,
+    "cover": "covers/Hrabia.jpg?v=d5119d98"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/I.To.Jest.Fakt.mp3",
+    "title": "I To Jest Fakt",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 72,
+    "added": 1796940207
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ibiza.mp3",
+    "title": "Ibiza",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 127,
+    "added": 1796940210,
+    "cover": "covers/Ibiza.jpg?v=b34ad8f6"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/IDI.AMIN.mp3",
+    "title": "IDI AMIN",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 292,
+    "added": 1796940214
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JAK.MAM.WSTAC.mp3",
+    "title": "JAK MAM WSTAC",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 176,
+    "added": 1796940223
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JAKOS.JESTEM.mp3",
+    "title": "JAKOS JESTEM",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 164,
+    "added": 1796940226
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JONY.-.DOSIPUNCH.prod.BAHsick.mp3",
+    "title": "DOSIPUNCH prod BAHsick",
+    "artist": "JONY",
+    "album": "Album",
+    "dur": 128,
+    "added": 1796940230
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/jumper.mp3",
+    "title": "jumper",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 179,
+    "added": 1796940233,
+    "cover": "covers/jumper.jpg?v=5a4f506a"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Kinny.Zimmer.-.Jade.Noca.Na.Mazurach.feat.Szpaku.mp3",
+    "title": "Jade Noca Na Mazurach feat Szpaku",
+    "artist": "Kinny Zimmer",
+    "album": "Album",
+    "dur": 216,
+    "added": 1796940238
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Kizo.ft.Avi.Oskar83.-.HOTEL.PARADISE.mp3",
+    "title": "HOTEL PARADISE",
+    "artist": "Kizo ft Avi Oskar83",
+    "album": "HOTEL PARADISE",
+    "dur": 184,
+    "added": 1796940244,
+    "cover": "covers/Kizo.ft.Avi.Oskar83.-.HOTEL.PARADISE.jpg?v=5ff68158"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Klasa.robotnicza.albo.przypal.feat.Malolat.mp3",
+    "title": "Klasa robotnicza albo przypal feat Malolat",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 223,
+    "added": 1796940251
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/KRA.KRA.feat.Koneser.Pikers.mp3",
+    "title": "KRA KRA feat Koneser Pikers",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 245,
+    "added": 1796940258
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/KRESKOWKA.mp3",
+    "title": "KRESKOWKA",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 190,
+    "added": 1796940264
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Krolowie.zycia.mp3",
+    "title": "Krolowie zycia",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 188,
+    "added": 1796940269
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ksiezyc.mp3",
+    "title": "Ksiezyc",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 209,
+    "added": 1796940274
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Labirynt.mp3",
+    "title": "Labirynt",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 147,
+    "added": 1796940280,
+    "cover": "covers/Labirynt.jpg?v=a205ca5f"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LACOSTE.mp3",
+    "title": "LACOSTE",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 149,
+    "added": 1796940283,
+    "cover": "covers/LACOSTE.jpg?v=b436b041"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LATER.mp3",
+    "title": "LATER",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 151,
+    "added": 1796940287,
+    "cover": "covers/LATER.jpg?v=3fb71eae"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LEGEND.mp3",
+    "title": "LEGEND",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 199,
+    "added": 1796940291,
+    "cover": "covers/LEGEND.jpg?v=b0e36bb8"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Linijki.mp3",
+    "title": "Linijki",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 192,
+    "added": 1796940295
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Louis.V.mp3",
+    "title": "Louis V",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 137,
+    "added": 1796940300
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/lustro.mp3",
+    "title": "lustro",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 180,
+    "added": 1796940304,
+    "cover": "covers/lustro.jpg?v=f7c97e03"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Mam.Cie.mp3",
+    "title": "Mam Cie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 142,
+    "added": 1796940308
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Menago.feat.Otsochodzi.mp3",
+    "title": "Menago feat Otsochodzi",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 210,
+    "added": 1796940311
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MIELI.mp3",
+    "title": "MIELI",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 181,
+    "added": 1796940316,
+    "cover": "covers/MIELI.jpg?v=7c9cc47d"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MOLLY.mp3",
+    "title": "MOLLY",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 144,
+    "added": 1796940321,
+    "cover": "covers/MOLLY.jpg?v=e7e2f277"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MON.AMI.mp3",
+    "title": "MON AMI",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 156,
+    "added": 1796940325
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/mori.mp3",
+    "title": "mori",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 195,
+    "added": 1796940330,
+    "cover": "covers/mori.jpg?v=b0c373b8"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/multisport.mp3",
+    "title": "multisport",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 180,
+    "added": 1796940335,
+    "cover": "covers/multisport.jpg?v=28b34877"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/mysli.pulapki.mp3",
+    "title": "mysli pulapki",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 148,
+    "added": 1796940340
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Na.jedna.karte.mp3",
+    "title": "Na jedna karte",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 165,
+    "added": 1796940345
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Na.serio.mp3",
+    "title": "Na serio",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 191,
+    "added": 1796940351
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Narcyz.mp3",
+    "title": "Narcyz",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 219,
+    "added": 1796940359,
+    "cover": "covers/Narcyz.jpg?v=4c160f17"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/nicea.mp3",
+    "title": "nicea",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 219,
+    "added": 1796940369,
+    "cover": "covers/nicea.jpg?v=7e132773"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NIE.MOGE.SPAC.mp3",
+    "title": "NIE MOGE SPAC",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 120,
+    "added": 1796940377
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NIENAWIDZE.WARSZAWY.mp3",
+    "title": "NIENAWIDZE WARSZAWY",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 186,
+    "added": 1796940382
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Niewidzialny.mp3",
+    "title": "Niewidzialny",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 184,
+    "added": 1796940390,
+    "cover": "covers/Niewidzialny.jpg?v=85853f96"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/no.i.git.mp3",
+    "title": "no i git",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 153,
+    "added": 1796940391
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Nowe.Bloki.mp3",
+    "title": "Nowe Bloki",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 260,
+    "added": 1796940393
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Obudzilem.sie.w.Bukareszcie.mp3",
+    "title": "Obudzilem sie w Bukareszcie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 160,
+    "added": 1796940394
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ogcali.mp3",
+    "title": "ogcali",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 159,
+    "added": 1796940395
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ona.ma.mp3",
+    "title": "Ona ma",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 207,
+    "added": 1796940397
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ona.Nalezy.Do.Podworek.mp3",
+    "title": "Ona Nalezy Do Podworek",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 150,
+    "added": 1796940398
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Orbit.mp3",
+    "title": "Orbit",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 123,
+    "added": 1796940400,
+    "cover": "covers/Orbit.jpg?v=489d0cf2"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ORIGINAL.mp3",
+    "title": "ORIGINAL",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 188,
+    "added": 1796940401,
+    "cover": "covers/ORIGINAL.jpg?v=4fa06c89"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/OSTATNI.RAZ.mp3",
+    "title": "OSTATNI RAZ",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 171,
+    "added": 1796940403
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/OULALALA.mp3",
+    "title": "OULALALA",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 144,
+    "added": 1796940406
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Pach.Pach.mp3",
+    "title": "Pach Pach",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 116,
+    "added": 1796940410
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Patrza.na.mnie.mp3",
+    "title": "Patrza na mnie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 167,
+    "added": 1796940412
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/payme.mp3",
+    "title": "payme",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 138,
+    "added": 1796940416,
+    "cover": "covers/payme.jpg?v=f7dd22fc"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PENTHOUSE.2.mp3",
+    "title": "PENTHOUSE 2",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 199,
+    "added": 1796940419
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Perypetie.mp3",
+    "title": "Perypetie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 150,
+    "added": 1796940427,
+    "cover": "covers/Perypetie.jpg?v=04332dc0"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/pierwszy.dzien.zimy.mp3",
+    "title": "pierwszy dzien zimy",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 198,
+    "added": 1796940431
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PLM.-.powieki.prod.PLM.mp3",
+    "title": "powieki prod PLM",
+    "artist": "PLM",
+    "album": "Album",
+    "dur": 181,
+    "added": 1796940438
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Poczatek.feat.Krzysztof.Zalewski.Dawid.Podisadlo.Kortez.mp3",
+    "title": "Poczatek feat Krzysztof Zalewski Dawid Podisadlo Kortez",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 236,
+    "added": 1796940445
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ponad.Prawem.mp3",
+    "title": "Ponad Prawem",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 183,
+    "added": 1796940451
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Pressure.Makes.Diamonds.mp3",
+    "title": "Pressure Makes Diamonds",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 157,
+    "added": 1796940457
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Promienie.Slonca.mp3",
+    "title": "Promienie Slonca",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 176,
+    "added": 1796940461
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/puff.puff.mp3",
+    "title": "puff puff",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 159,
+    "added": 1796940466
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/RAP.mp3",
+    "title": "RAP",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 156,
+    "added": 1796940471
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Robie.Dym.mp3",
+    "title": "Robie Dym",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 282,
+    "added": 1796940477
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Rutyna.mp3",
+    "title": "Rutyna",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 147,
+    "added": 1796940486,
+    "cover": "covers/Rutyna.jpg?v=b2a31395"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Sicario.mp3",
+    "title": "Sicario",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 207,
+    "added": 1796940491,
+    "cover": "covers/Sicario.jpg?v=8ad686eb"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Skacze.w.tlum.mp3",
+    "title": "Skacze w tlum",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 129,
+    "added": 1796940497
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/skubidubidubidu.mp3",
+    "title": "skubidubidubidu",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 174,
+    "added": 1796940502,
+    "cover": "covers/skubidubidubidu.jpg?v=22fa15a5"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/sok.mp3",
+    "title": "sok",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 151,
+    "added": 1796940509,
+    "cover": "covers/sok.jpg?v=6efd4766"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Stuku.Puku.feat.Suzan.Daniel.Koszczuk.Kwolczi.mp3",
+    "title": "Stuku Puku feat Suzan Daniel Koszczuk Kwolczi",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 168,
+    "added": 1796940516
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Szampan.mp3",
+    "title": "Szampan",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 157,
+    "added": 1796940523,
+    "cover": "covers/Szampan.jpg?v=5504ea28"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/TO.NIE.MILOSC.mp3",
+    "title": "TO NIE MILOSC",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 200,
+    "added": 1796940530
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Toast.Toast.mp3",
+    "title": "Toast Toast",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 240,
+    "added": 1796940536
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Traficante.mp3",
+    "title": "Traficante",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 184,
+    "added": 1796940542,
+    "cover": "covers/Traficante.jpg?v=66e413c5"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Trojkaty.i.Kwadraty.mp3",
+    "title": "Trojkaty i Kwadraty",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 243,
+    "added": 1796940548
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/VKIE.-.MY.KONTRA.ONI.BEZ.WSTEPU.mp3",
+    "title": "MY KONTRA ONI BEZ WSTEPU",
+    "artist": "VKIE",
+    "album": "Album",
+    "dur": 114,
+    "added": 1796940554
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/W.PLANACH.mp3",
+    "title": "W PLANACH",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 117,
+    "added": 1796940557
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Wac.Toja.-.Perfekt.prod.SecretRank.mp3",
+    "title": "Perfekt prod SecretRank",
+    "artist": "Wac Toja",
+    "album": "Album",
+    "dur": 223,
+    "added": 1796940561
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Wasabi.mp3",
+    "title": "Wasabi",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 206,
+    "added": 1796940566,
+    "cover": "covers/Wasabi.jpg?v=04d9d1ea"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/WAWA022.mp3",
+    "title": "WAWA022",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 228,
+    "added": 1796940570
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Wloczega.feat.CatchUp.mp3",
+    "title": "Wloczega feat CatchUp",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 169,
+    "added": 1796940575
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/wszystkojedno.mp3",
+    "title": "wszystkojedno",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 167,
+    "added": 1796940579
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Zabiore.Cie.Tam.mp3",
+    "title": "Zabiore Cie Tam",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 213,
+    "added": 1796940582
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ZAKOCHALEM.SIE.POD.APTEKA.mp3",
+    "title": "ZAKOCHALEM SIE POD APTEKA",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 267,
+    "added": 1796940590
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Zapomniec.mp3",
+    "title": "Zapomniec",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 183,
+    "added": 1796940599
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Zapytaj.O.Mnie.mp3",
+    "title": "Zapytaj O Mnie",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 166,
+    "added": 1796940604
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ZEMSTA.mp3",
+    "title": "ZEMSTA",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 223,
+    "added": 1796940608,
+    "cover": "covers/ZEMSTA.jpg?v=2978f393"
+  },
+  {
+    "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Zielona.szkola.mp3",
+    "title": "Zielona szkola",
+    "artist": "Unknown",
+    "album": "Album",
+    "dur": 171,
+    "added": 1796940614
   }
 ]
