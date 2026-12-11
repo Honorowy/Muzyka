@@ -153,6 +153,13 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
+def loose(s):
+    """Klucz do łączenia tego samego utworu: bez polskich znaków, spacji, kropek, nawiasów."""
+    s = s.replace("ł", "l").replace("Ł", "L")
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
 def main_artist(a):
     return re.split(r",|&|/|\s+(?:feat|ft)\.?\s", a, maxsplit=1, flags=re.I)[0].strip()
 
@@ -283,12 +290,13 @@ def override(e):
 # zachowaj istniejące wpisy (z Twoimi poprawkami), usuń te bez pliku
 songs = [e for f, e in existing.items() if alive(f)]
 known = {e["file"] for e in songs}
+asset_keys = {loose(entry_name(a["url"])) for a in assets}
 
 # nowe pliki z folderu songs/ (stary sposób)
 if os.path.isdir(SONGS_DIR):
     for fname in sorted(os.listdir(SONGS_DIR)):
         path = f"{SONGS_DIR}/{fname}"
-        if fname.lower().endswith(EXTS) and path not in known:
+        if fname.lower().endswith(EXTS) and path not in known and loose(stem(fname)) not in asset_keys:
             songs.append(build_entry(path))
             print("Nowy utwór:", path)
 
@@ -306,6 +314,31 @@ for a in assets:
         continue
     songs.append(build_entry(p, a["url"], parse_time(a.get("added"))))
     print("Nowy utwór (wydanie):", a["name"])
+
+# migracja: ten sam utwór jest w songs/ i w wydaniu -> zostaje wpis z wydania,
+# ale z tytułem, wykonawcą, albumem i okładką ze starego wpisu (stary znika)
+by_key = {loose(entry_name(e["file"])): e for e in songs if is_url(e["file"])}
+drop = set()
+for e in songs:
+    if is_url(e["file"]):
+        continue
+    u = by_key.get(loose(entry_name(e["file"])))
+    if u is None:
+        continue
+    if e.get("title"):
+        u["title"] = e["title"]
+    if e.get("artist", "Unknown") not in ("", "Unknown"):
+        u["artist"] = e["artist"]
+    if e.get("album", "") not in GENERIC_ALBUM:
+        u["album"] = e["album"]
+    if e.get("cover"):
+        u["cover"] = e["cover"]
+    if e.get("dur") and not u.get("dur"):
+        u["dur"] = e["dur"]
+    drop.add(id(e))
+if drop:
+    print(f"Połączono z wydaniem (usunięto duplikaty): {len(drop)}")
+songs = [e for e in songs if id(e) not in drop]
 
 # wykonawcy z artists.json (tylko tam, gdzie jest jeszcze "Unknown")
 for e in songs:
