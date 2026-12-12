@@ -91,8 +91,8 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Botoks.mp3",
     "title": "Botoks",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Białas",
+    "album": "Botoks",
     "dur": 157,
     "added": 1796940668,
     "cover": "covers/Botoks.jpg?v=dd094ca8"
@@ -271,10 +271,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/I.To.Jest.Fakt.mp3",
     "title": "I To Jest Fakt",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "OKI",
+    "album": "PRODUKT47",
     "dur": 72,
-    "added": 1796940207
+    "added": 1796940207,
+    "cover": "covers/I.To.Jest.Fakt.jpg?v=a5c79aad"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ibiza.mp3",
@@ -296,19 +297,21 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JAK.MAM.WSTAC.mp3",
-    "title": "JAK MAM WSTAĆ？",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "JAK MAM WSTAĆ?",
+    "artist": "vkie",
+    "album": "BARBARA",
     "dur": 176,
-    "added": 1796940223
+    "added": 1796940223,
+    "cover": "covers/JAK.MAM.WSTAC.jpg?v=667e6d95"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JAKOS.JESTEM.mp3",
-    "title": "JAKOŚ JESTEM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Jakoś jestem",
+    "artist": "Kolin47",
+    "album": "Jakoś jestem - Single",
     "dur": 164,
-    "added": 1796940226
+    "added": 1796940226,
+    "cover": "covers/JAKOS.JESTEM.jpg?v=8218490c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JONY.-.DOSIPUNCH.prod.BAHsick.mp3",
@@ -348,10 +351,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Klasa.robotnicza.albo.przypal.feat.Malolat.mp3",
     "title": "Klasa robotnicza albo przypał (feat. Małolat)",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Kaz Bałagane",
+    "album": "Źródło",
     "dur": 223,
-    "added": 1796940251
+    "added": 1796940251,
+    "cover": "covers/Klasa.robotnicza.albo.przypal.feat.Malolat.jpg?v=c712447e"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/KRA.KRA.feat.Koneser.Pikers.mp3",
@@ -364,10 +368,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/KRESKOWKA.mp3",
     "title": "KRESKÓWKA",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Rusina",
+    "album": "KRESKÓWKA",
     "dur": 190,
-    "added": 1796940264
+    "added": 1796940264,
+    "cover": "covers/KRESKOWKA.jpg?v=d8e7ce49"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Krolowie.zycia.mp3",
@@ -426,10 +431,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Linijki.mp3",
     "title": "Linijki",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Kaz Bałagane",
+    "album": "Radio Gruz",
     "dur": 192,
-    "added": 1796940295
+    "added": 1796940295,
+    "cover": "covers/Linijki.jpg?v=f397da04"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Louis.V.mp3",
@@ -569,10 +575,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NIENAWIDZE.WARSZAWY.mp3",
     "title": "NIENAWIDZĘ WARSZAWY",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Otsochodzi",
+    "album": "RIOTT",
     "dur": 186,
-    "added": 1796940382
+    "added": 1796940382,
+    "cover": "covers/NIENAWIDZE.WARSZAWY.jpg?v=dd1b3681"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Niewidzialny.mp3",
@@ -603,11 +610,12 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Obudzilem.sie.w.Bukareszcie.mp3",
-    "title": "Obudziłem się w Bukareszcie",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Obudziłem się w Bukareszcie (Def Jam World Tour)",
+    "artist": "Yung Adisz",
+    "album": "Obudziłem się w Bukareszcie (Def Jam World Tour)",
     "dur": 160,
-    "added": 1796940394
+    "added": 1796940394,
+    "cover": "covers/Obudzilem.sie.w.Bukareszcie.jpg?v=76112436"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ogcali.mp3",
@@ -629,10 +637,11 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ona.Nalezy.Do.Podworek.mp3",
     "title": "Ona Należy Do Podwórek",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Kaz Bałagane",
+    "album": "Digital Scale Music",
     "dur": 150,
-    "added": 1796940398
+    "added": 1796940398,
+    "cover": "covers/Ona.Nalezy.Do.Podworek.jpg?v=b742036f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Orbit.mp3",
@@ -734,11 +743,12 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Poczatek.feat.Krzysztof.Zalewski.Dawid.Podisadlo.Kortez.mp3",
-    "title": "Początek (feat. Krzysztof Zalewski & Dawid Podisadło & Kortez)",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Początek (feat. Dawid Podsiadło, Kortez & Krzysztof Zalewski)",
+    "artist": "Męskie Granie Orkiestra",
+    "album": "Początek (feat. Dawid Podsiadło, Kortez & Krzysztof Zalewski) - Single",
     "dur": 236,
-    "added": 1796940445
+    "added": 1796940445,
+    "cover": "covers/Poczatek.feat.Krzysztof.Zalewski.Dawid.Podisadlo.Kortez.jpg?v=1f6a5081"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ponad.Prawem.mp3",
@@ -840,11 +850,12 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Stuku.Puku.feat.Suzan.Daniel.Koszczuk.Kwolczi.mp3",
-    "title": "Stuku Puku (feat. Suzan, Daniel Koszczuk, Kwolczi)",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Stuku Puku",
+    "artist": "NEWGEN",
+    "album": "Stuku Puku",
     "dur": 168,
-    "added": 1796940516
+    "added": 1796940516,
+    "cover": "covers/Stuku.Puku.feat.Suzan.Daniel.Koszczuk.Kwolczi.jpg?v=2288ec6f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Szampan.mp3",
@@ -930,18 +941,20 @@
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/WAWA022.mp3",
     "title": "WAWA022",
-    "artist": "Unknown",
-    "album": "Album",
+    "artist": "Sentino",
+    "album": "WAWA022",
     "dur": 228,
-    "added": 1796940570
+    "added": 1796940570,
+    "cover": "covers/WAWA022.jpg?v=07af4c9d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Wloczega.feat.CatchUp.mp3",
-    "title": "Włóczęga (feat. CatchUp)",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Włóczęga",
+    "artist": "Kaz Bałagane",
+    "album": "Cock.0z Mixtape",
     "dur": 169,
-    "added": 1796940575
+    "added": 1796940575,
+    "cover": "covers/Wloczega.feat.CatchUp.jpg?v=e60f639f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/wszystkojedno.mp3",
@@ -1007,23 +1020,25 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/10.Freaky.Girls._uDadBkO78ZA_.mp3",
-    "title": "10 Freaky Girls uDadBkO78ZA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "10 Freaky Girls (Instrumental)",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROES WEAR CAPES (Deluxe)",
     "dur": 208,
-    "added": 1797026734
+    "added": 1797026734,
+    "cover": "covers/10.Freaky.Girls._uDadBkO78ZA_.jpg?v=8a2b00fb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/20.Min._2BTXcKZYax8_.mp3",
-    "title": "20 Min 2BTXcKZYax8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "20 Min (8-Bit Computer Game Version)",
+    "artist": "8-Bit Arcade",
+    "album": "By Request, Vol. 222",
     "dur": 221,
-    "added": 1797026737
+    "added": 1797026737,
+    "cover": "covers/20.Min._2BTXcKZYax8_.jpg?v=451c1fbb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/24K.Ohne.Tabak._iIUOGjppPKw_.mp3",
-    "title": "24K Ohne Tabak iIUOGjppPKw",
+    "title": "24K Ohne Tabak",
     "artist": "Unknown",
     "album": "Album",
     "dur": 103,
@@ -1031,55 +1046,61 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/4X4._pDKJqNL6Ip0_.mp3",
-    "title": "4X4 pDKJqNL6Ip0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "4X4",
+    "artist": "Travis Scott",
+    "album": "4X4 - Single",
     "dur": 191,
-    "added": 1797026742
+    "added": 1797026742,
+    "cover": "covers/4X4._pDKJqNL6Ip0_.jpg?v=edb2fcb8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/500lbs._5no_t57727A_.mp3",
-    "title": "500lbs 5no t57727A",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "500lbs",
+    "artist": "Lil Tecca",
+    "album": "500lbs - Single",
     "dur": 144,
-    "added": 1797026744
+    "added": 1797026744,
+    "cover": "covers/500lbs._5no_t57727A_.jpg?v=bf1b2820"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/679.feat.Monty._POcsjXyUXRg_.mp3",
-    "title": "679 feat Monty POcsjXyUXRg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "679 (feat. Monty)",
+    "artist": "Fetty Wap",
+    "album": "Fetty Wap (Deluxe Edition)",
     "dur": 187,
-    "added": 1797026747
+    "added": 1797026747,
+    "cover": "covers/679.feat.Monty._POcsjXyUXRg_.jpg?v=a9a02b48"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Again._CQK66T8w4eI_.mp3",
-    "title": "Again CQK66T8w4eI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Again",
+    "artist": "Fetty Wap",
+    "album": "Again",
     "dur": 312,
-    "added": 1797026750
+    "added": 1797026750,
+    "cover": "covers/Again._CQK66T8w4eI_.jpg?v=d2bf7da9"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/All.Girls.Are.The.Same._h2H5hgpRm-Q_.mp3",
-    "title": "All Girls Are The Same h2H5hgpRm-Q",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "All Girls Are The Same",
+    "artist": "Juice WRLD",
+    "album": "Goodbye & Good Riddance (Anniversary)",
     "dur": 166,
-    "added": 1797026752
+    "added": 1797026752,
+    "cover": "covers/All.Girls.Are.The.Same._h2H5hgpRm-Q_.jpg?v=237a7a4c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ALL.THE.LOVE.feat.Andre.Troutman._WFPidj_t828_.mp3",
-    "title": "ALL THE LOVE feat Andre Troutman WFPidj t828",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "ALL THE LOVE",
+    "artist": "Kanye West & Andre Troutman",
+    "album": "BULLY",
     "dur": 229,
-    "added": 1797026755
+    "added": 1797026755,
+    "cover": "covers/ALL.THE.LOVE.feat.Andre.Troutman._WFPidj_t828_.jpg?v=fcdf0f2d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/All.The.Stars.From.Black.Panther.The.Album._9jdLnFYQh4s_.mp3",
-    "title": "All The Stars From Black Panther The Album 9jdLnFYQh4s",
+    "title": "All The Stars From Black Panther The Album",
     "artist": "Unknown",
     "album": "Album",
     "dur": 236,
@@ -1087,127 +1108,142 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Alles.nach.Plan._ONpU_W1_Qeo_.mp3",
-    "title": "Alles nach Plan ONpU W1 Qeo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Alles nach Plan",
+    "artist": "Adrenalyn",
+    "album": "Salz & Tequila!",
     "dur": 178,
-    "added": 1797026760
+    "added": 1797026760,
+    "cover": "covers/Alles.nach.Plan._ONpU_W1_Qeo_.jpg?v=b931438d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ambition.For.Cash._Wl2In8FvQhE_.mp3",
-    "title": "Ambition For Cash Wl2In8FvQhE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Ambition for Cash",
+    "artist": "Key Glock",
+    "album": "Ambition for Cash - Single",
     "dur": 144,
-    "added": 1797026763
+    "added": 1797026763,
+    "cover": "covers/Ambition.For.Cash._Wl2In8FvQhE_.jpg?v=2a494f8c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Angeklagt._QzNcxxIhXiA_.mp3",
-    "title": "Angeklagt QzNcxxIhXiA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Angeklagt",
+    "artist": "Bonez MC",
+    "album": "Hollywood Uncut",
     "dur": 169,
-    "added": 1797026766
+    "added": 1797026766,
+    "cover": "covers/Angeklagt._QzNcxxIhXiA_.jpg?v=4324da5d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Armed.Dangerous._vAMFKCSkeAI_.mp3",
-    "title": "Armed Dangerous vAMFKCSkeAI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Armed Dangerous (feat. Darc Reign)",
+    "artist": "Epic Toy Sound",
+    "album": "Armed Dangerous (feat. Darc Reign) - Single",
     "dur": 123,
-    "added": 1797026769
+    "added": 1797026769,
+    "cover": "covers/Armed.Dangerous._vAMFKCSkeAI_.jpg?v=695e902e"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ASTROTHUNDER._nZo1pPyNExo_.mp3",
-    "title": "ASTROTHUNDER nZo1pPyNExo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "ASTROTHUNDER",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 143,
-    "added": 1797026771
+    "added": 1797026771,
+    "cover": "covers/ASTROTHUNDER._nZo1pPyNExo_.jpg?v=3a07ab8f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ballin._Y7RMppGSS_Q_.mp3",
-    "title": "Ballin Y7RMppGSS Q",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Ballin'",
+    "artist": "Kehlani",
+    "album": "While We Wait 2",
     "dur": 180,
-    "added": 1797026773
+    "added": 1797026773,
+    "cover": "covers/Ballin._Y7RMppGSS_Q_.jpg?v=19ce483a"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BANDIT._d8pX-suVdjI_.mp3",
-    "title": "BANDIT d8pX-suVdjI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BANDIT",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
     "dur": 148,
-    "added": 1797026776
+    "added": 1797026776,
+    "cover": "covers/BANDIT._d8pX-suVdjI_.jpg?v=e99cab2b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Bandit._yzh6uX9fY0A_.mp3",
-    "title": "Bandit yzh6uX9fY0A",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Bandit",
+    "artist": "Juice WRLD & YoungBoy Never Broke Again",
+    "album": "Bandit - Single",
     "dur": 189,
-    "added": 1797026778
+    "added": 1797026778,
+    "cover": "covers/Bandit._yzh6uX9fY0A_.jpg?v=66f94f28"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BARBIE.YO._HTs4TqaHvnY_.mp3",
-    "title": "BARBIE YO HTs4TqaHvnY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BARBIE! YO!",
+    "artist": "RUFUZ",
+    "album": "BARBIE! YO!",
     "dur": 148,
-    "added": 1797026781
+    "added": 1797026781,
+    "cover": "covers/BARBIE.YO._HTs4TqaHvnY_.jpg?v=ab4cb119"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Bazooka._jalk8ZxpQag_.mp3",
-    "title": "Bazooka jalk8ZxpQag",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Bazooka",
+    "artist": "Miami XO",
+    "album": "Bazooka - Single",
     "dur": 108,
-    "added": 1797026783
+    "added": 1797026783,
+    "cover": "covers/Bazooka._jalk8ZxpQag_.jpg?v=b2945b70"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BIG.BOY.MAYBACH._IrLNqH1OBfg_.mp3",
-    "title": "BIG BOY MAYBACH IrLNqH1OBfg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BIG BOY MAYBACH",
+    "artist": "reezy",
+    "album": "BIG BOY MAYBACH",
     "dur": 152,
-    "added": 1797026786
+    "added": 1797026786,
+    "cover": "covers/BIG.BOY.MAYBACH._IrLNqH1OBfg_.jpg?v=8854bf9b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BILLY._IpaqEkhNi4k_.mp3",
-    "title": "BILLY IpaqEkhNi4k",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Billy",
+    "artist": "Bad Religion",
+    "album": "No Control",
     "dur": 113,
-    "added": 1797026788
+    "added": 1797026788,
+    "cover": "covers/BILLY._IpaqEkhNi4k_.jpg?v=c95bfa84"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Black.and.Yellow.feat.Juicy.J.Snoop.Dogg.T-Pain._G-Mix_._qSirXCvQHt4_.mp3",
-    "title": "Black and Yellow feat Juicy J Snoop Dogg T-Pain G-Mix qSirXCvQHt4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Black and Yellow (feat. Juicy J, Snoop Dogg & T-Pain) [G-Mix]",
+    "artist": "Wiz Khalifa",
+    "album": "Black and Yellow - Single",
     "dur": 276,
-    "added": 1797026790
+    "added": 1797026790,
+    "cover": "covers/Black.and.Yellow.feat.Juicy.J.Snoop.Dogg.T-Pain._G-Mix_._qSirXCvQHt4_.jpg?v=251dd9db"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Black.Beatles._P5ZBISo2CaE_.mp3",
-    "title": "Black Beatles P5ZBISo2CaE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Black Beatles (feat. Gucci Mane)",
+    "artist": "Rae Sremmurd",
+    "album": "SremmLife 2 (Deluxe)",
     "dur": 292,
-    "added": 1797026793
+    "added": 1797026793,
+    "cover": "covers/Black.Beatles._P5ZBISo2CaE_.jpg?v=04ad89a1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BLAQ.ON.BLAQ._DTostcGNKOE_.mp3",
-    "title": "BLAQ ON BLAQ DTostcGNKOE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BLAQ ON BLAQ (feat. Luciano)",
+    "artist": "HoodBlaq",
+    "album": "BLAQ ON BLAQ (feat. Luciano)",
     "dur": 222,
-    "added": 1797026795
+    "added": 1797026795,
+    "cover": "covers/BLAQ.ON.BLAQ._DTostcGNKOE_.jpg?v=9b1327e5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BLUT._trwbcns9ZRc_.mp3",
-    "title": "BLUT trwbcns9ZRc",
+    "title": "BLUT",
     "artist": "Unknown",
     "album": "Album",
     "dur": 165,
@@ -1215,7 +1251,7 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Break.The.Rules.Hardstyle.Slowed._rcb1tfakV0M_.mp3",
-    "title": "Break The Rules Hardstyle Slowed rcb1tfakV0M",
+    "title": "Break The Rules Hardstyle Slowed",
     "artist": "Unknown",
     "album": "Album",
     "dur": 201,
@@ -1223,7 +1259,7 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Breathe._Official.Audio_._oXS8DxRYvbU_.mp3",
-    "title": "Breathe Official Audio oXS8DxRYvbU",
+    "title": "Breathe Official Audio",
     "artist": "Unknown",
     "album": "Album",
     "dur": 170,
@@ -1231,55 +1267,61 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BUSINESS.STRAIGHT._Fgxl3Mjm11k_.mp3",
-    "title": "BUSINESS STRAIGHT Fgxl3Mjm11k",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BUSINESS STRAIGHT",
+    "artist": "BILLA JOE",
+    "album": "BUSINESS STRAIGHT",
     "dur": 125,
-    "added": 1797026806
+    "added": 1797026806,
+    "cover": "covers/BUSINESS.STRAIGHT._Fgxl3Mjm11k_.jpg?v=cf442696"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/BUTTERFLY.EFFECT._k2pwvr8p4vM_.mp3",
-    "title": "BUTTERFLY EFFECT k2pwvr8p4vM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "BUTTERFLY EFFECT",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 191,
-    "added": 1797026808
+    "added": 1797026808,
+    "cover": "covers/BUTTERFLY.EFFECT._k2pwvr8p4vM_.jpg?v=1969ea98"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/CAN.T.SAY._4Lk6xbu-W2w_.mp3",
-    "title": "CAN T SAY 4Lk6xbu-W2w",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "CAN'T SAY",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 198,
-    "added": 1797026811
+    "added": 1797026811,
+    "cover": "covers/CAN.T.SAY._4Lk6xbu-W2w_.jpg?v=3a07ab8f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Can.t.Tell.Me.Nothing._hqvcww4ydh8_.mp3",
-    "title": "Can t Tell Me Nothing hqvcww4ydh8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Can't Tell Me Nothing",
+    "artist": "Kanye West",
+    "album": "Graduation",
     "dur": 272,
-    "added": 1797026813
+    "added": 1797026813,
+    "cover": "covers/Can.t.Tell.Me.Nothing._hqvcww4ydh8_.jpg?v=5ae0ea37"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Cardigan._KqtjS677Gbw_.mp3",
-    "title": "Cardigan KqtjS677Gbw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Cardigan",
+    "artist": "Don Toliver",
+    "album": "Heaven Or Hell",
     "dur": 159,
-    "added": 1797026816
+    "added": 1797026816,
+    "cover": "covers/Cardigan._KqtjS677Gbw_.jpg?v=8f1e8b8f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/CIRCUS.MAXIMUS._4JAwSDUQd2g_.mp3",
-    "title": "CIRCUS MAXIMUS 4JAwSDUQd2g",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "CIRCUS MAXIMUS (feat. The Weeknd & Swae Lee)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 259,
-    "added": 1797026826
+    "added": 1797026826,
+    "cover": "covers/CIRCUS.MAXIMUS._4JAwSDUQd2g_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/DELRESTO.ECHOES._lFY4ZN0Xn4U_.mp3",
-    "title": "DELRESTO ECHOES lFY4ZN0Xn4U",
+    "title": "DELRESTO ECHOES",
     "artist": "Unknown",
     "album": "Album",
     "dur": 274,
@@ -1287,103 +1329,115 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Dior._Tf1rIO6kPfQ_.mp3",
-    "title": "Dior Tf1rIO6kPfQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Dior",
+    "artist": "Pop Smoke",
+    "album": "Meet The Woo",
     "dur": 216,
-    "added": 1797026835
+    "added": 1797026835,
+    "cover": "covers/Dior._Tf1rIO6kPfQ_.jpg?v=e8347626"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/DO.IT.AGAIN.feat.2Rare._hGELHdNQv7A_.mp3",
-    "title": "DO IT AGAIN feat 2Rare hGELHdNQv7A",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "DO IT AGAIN (feat. 2Rare)",
+    "artist": "NLE Choppa",
+    "album": "DO IT AGAIN (feat. 2Rare) - Single",
     "dur": 213,
-    "added": 1797026838
+    "added": 1797026838,
+    "cover": "covers/DO.IT.AGAIN.feat.2Rare._hGELHdNQv7A_.jpg?v=3dc870e5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Doja._Txnqzr_DZYg_.mp3",
-    "title": "Doja Txnqzr DZYg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Doja",
+    "artist": "Central Cee",
+    "album": "Doja",
     "dur": 97,
-    "added": 1797026841
+    "added": 1797026841,
+    "cover": "covers/Doja._Txnqzr_DZYg_.jpg?v=050515bf"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/DON.T.KILL.THE.PARTY.feat.Quavo.Juicy.J._hbiA6hWI6rg_.mp3",
-    "title": "DON T KILL THE PARTY feat Quavo Juicy J hbiA6hWI6rg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "DON'T KILL THE PARTY (feat. Quavo & Juicy J)",
+    "artist": "Ty Dolla $ign",
+    "album": "TYCOON",
     "dur": 133,
-    "added": 1797026843
+    "added": 1797026843,
+    "cover": "covers/DON.T.KILL.THE.PARTY.feat.Quavo.Juicy.J._hbiA6hWI6rg_.jpg?v=e5332ee8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Drip.Too.Hard._Q5kyjmrCeFo_.mp3",
-    "title": "Drip Too Hard Q5kyjmrCeFo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Drip Too Hard (Remix)",
+    "artist": "Ifechi Music",
+    "album": "Drip Too Hard (Remix) - Single",
     "dur": 146,
-    "added": 1797026845
+    "added": 1797026845,
+    "cover": "covers/Drip.Too.Hard._Q5kyjmrCeFo_.jpg?v=88d94652"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/EVERY.CHANCE.I.GET._vXjAiRuZoPU_.mp3",
-    "title": "EVERY CHANCE I GET vXjAiRuZoPU",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "EVERY CHANCE I GET (feat. Lil Baby & Lil Durk)",
+    "artist": "DJ Khaled",
+    "album": "KHALED KHALED",
     "dur": 237,
-    "added": 1797026847
+    "added": 1797026847,
+    "cover": "covers/EVERY.CHANCE.I.GET._vXjAiRuZoPU_.jpg?v=09c10655"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Everyday._6xyNjZzrMq0_.mp3",
-    "title": "Everyday 6xyNjZzrMq0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Everyday (feat. Rod Stewart, Miguel & Mark Ronson)",
+    "artist": "A$AP Rocky",
+    "album": "Keep Calm & Chillout",
     "dur": 261,
-    "added": 1797026849
+    "added": 1797026849,
+    "cover": "covers/Everyday._6xyNjZzrMq0_.jpg?v=f4f49909"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/EVIL.J0RDAN._4xtwjLqdaj0_.mp3",
-    "title": "EVIL J0RDAN 4xtwjLqdaj0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "EVIL J0RDAN",
+    "artist": "DJ Shitiz",
+    "album": "EVIL J0RDAN - Single",
     "dur": 184,
-    "added": 1797026852
+    "added": 1797026852,
+    "cover": "covers/EVIL.J0RDAN._4xtwjLqdaj0_.jpg?v=67153d7f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Extasy._5G0QlmhFheo_.mp3",
-    "title": "Extasy 5G0QlmhFheo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Extasy",
+    "artist": "187 Strassenbande",
+    "album": "Extasy",
     "dur": 174,
-    "added": 1797026856
+    "added": 1797026856,
+    "cover": "covers/Extasy._5G0QlmhFheo_.jpg?v=2b96eec7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/F.kin.Problems._QdKIrntD6jg_.mp3",
-    "title": "F kin Problems QdKIrntD6jg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "F**kin Problems",
+    "artist": "C2H",
+    "album": "Hip-Hop Hitz",
     "dur": 234,
-    "added": 1797026889
+    "added": 1797026889,
+    "cover": "covers/F.kin.Problems._QdKIrntD6jg_.jpg?v=c831b29c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Fair.Trade._C0PTIqB4RI0_.mp3",
-    "title": "Fair Trade C0PTIqB4RI0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Fair Trade (feat. Travis Scott)",
+    "artist": "Drake",
+    "album": "Certified Lover Boy",
     "dur": 291,
-    "added": 1797026859
+    "added": 1797026859,
+    "cover": "covers/Fair.Trade._C0PTIqB4RI0_.jpg?v=a1a09c90"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Fall.Back._NriRAUL8D3o_.mp3",
-    "title": "Fall Back NriRAUL8D3o",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Fall Back",
+    "artist": "Lithe",
+    "album": "Fall Back / Selfish Game - Single",
     "dur": 130,
-    "added": 1797026862
+    "added": 1797026862,
+    "cover": "covers/Fall.Back._NriRAUL8D3o_.jpg?v=b482b785"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Falling.Down.Bonus.Track._DmhdcDQt7Dk_.mp3",
-    "title": "Falling Down Bonus Track DmhdcDQt7Dk",
+    "title": "Falling Down Bonus Track",
     "artist": "Unknown",
     "album": "Album",
     "dur": 196,
@@ -1391,135 +1445,151 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/family.ties._YqAt8-QiBcI_.mp3",
-    "title": "family ties YqAt8-QiBcI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "family ties",
+    "artist": "Baby Keem & Kendrick Lamar",
+    "album": "family ties - Single",
     "dur": 252,
-    "added": 1797026866
+    "added": 1797026866,
+    "cover": "covers/family.ties._YqAt8-QiBcI_.jpg?v=5254a22c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/FATHER.feat.Travis.Scott._Xgor92K1r0s_.mp3",
-    "title": "FATHER feat Travis Scott Xgor92K1r0s",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Father",
+    "artist": "Clinton Shorter",
+    "album": "The Expanse – Season 1 (Original Television Soundtrack)",
     "dur": 169,
-    "added": 1797026869
+    "added": 1797026869,
+    "cover": "covers/FATHER.feat.Travis.Scott._Xgor92K1r0s_.jpg?v=16be88dc"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Father.Stretch.My.Hands.Pt.1._wuO4_P_8p-Q_.mp3",
-    "title": "Father Stretch My Hands Pt 1 wuO4 P 8p-Q",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Father Stretch My Hands, Pt. 1",
+    "artist": "Kanye West",
+    "album": "The Life of Pablo",
     "dur": 136,
-    "added": 1797026871
+    "added": 1797026871,
+    "cover": "covers/Father.Stretch.My.Hands.Pt.1._wuO4_P_8p-Q_.jpg?v=1aa58d68"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/FE.N._2nR1zrNzgcY_.mp3",
-    "title": "FE N 2nR1zrNzgcY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "FE!N (feat. Playboi Carti)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 192,
-    "added": 1797026873
+    "added": 1797026873,
+    "cover": "covers/FE.N._2nR1zrNzgcY_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Fight.Night._O5erR2xNPik_.mp3",
-    "title": "Fight Night O5erR2xNPik",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Fight Night",
+    "artist": "TEKKEN Project & Bandai Namco Game Music",
+    "album": "Tekken 7 (Original Soundtrack Vol.2)",
     "dur": 216,
-    "added": 1797026876
+    "added": 1797026876,
+    "cover": "covers/Fight.Night._O5erR2xNPik_.jpg?v=8deec086"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Flashing.Lights._cxKs2b5lRsA_.mp3",
-    "title": "Flashing Lights cxKs2b5lRsA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Flashing Lights",
+    "artist": "Kanye West",
+    "album": "Graduation",
     "dur": 238,
-    "added": 1797026879
+    "added": 1797026879,
+    "cover": "covers/Flashing.Lights._cxKs2b5lRsA_.jpg?v=5ae0ea37"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Forever.Ever.feat.Young.Thug.Reese.LAFLARE._XYb1mdGu5aQ_.mp3",
-    "title": "Forever Ever feat Young Thug Reese LAFLARE XYb1mdGu5aQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Forever Ever (feat. Young Thug & Reese LAFLARE)",
+    "artist": "Trippie Redd",
+    "album": "LIFE'S A TRIP",
     "dur": 238,
-    "added": 1797026882
+    "added": 1797026882,
+    "cover": "covers/Forever.Ever.feat.Young.Thug.Reese.LAFLARE._XYb1mdGu5aQ_.jpg?v=a8145453"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Freestyle._mcB_TNU_apI_.mp3",
-    "title": "Freestyle mcB TNU apI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Freestyle",
+    "artist": "Beny Jr",
+    "album": "LowFlyer (Deluxe Edition)",
     "dur": 162,
-    "added": 1797026884
+    "added": 1797026884,
+    "cover": "covers/Freestyle._mcB_TNU_apI_.jpg?v=61a9e2da"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Fuck.Love._8aaoYbPXOPs_.mp3",
-    "title": "Fuck Love 8aaoYbPXOPs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Fuck Love (Piano Arrangement)",
+    "artist": "The Theorist",
+    "album": "Piano Covers, Vol. 10",
     "dur": 147,
-    "added": 1797026887
+    "added": 1797026887,
+    "cover": "covers/Fuck.Love._8aaoYbPXOPs_.jpg?v=72d9fcdb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/G.Wagon._S243057iBok_.mp3",
-    "title": "G Wagon S243057iBok",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "G Wagon (feat. Urban Kinng)",
+    "artist": "G. Money",
+    "album": "G Wagon (feat. Urban Kinng) - Single",
     "dur": 153,
-    "added": 1797026891
+    "added": 1797026891,
+    "cover": "covers/G.Wagon._S243057iBok_.jpg?v=64a9ef17"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Gangstas._zammg1Q3eM8_.mp3",
-    "title": "Gangstas zammg1Q3eM8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Gangstas",
+    "artist": "Pop Smoke",
+    "album": "Shoot For The Stars Aim For The Moon",
     "dur": 160,
-    "added": 1797026894
+    "added": 1797026894,
+    "cover": "covers/Gangstas._zammg1Q3eM8_.jpg?v=4d3109d8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Glock.In.My.Lap._m9Fbp02qBcw_.mp3",
-    "title": "Glock In My Lap m9Fbp02qBcw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Glock in My Lap",
+    "artist": "21 Savage & Metro Boomin",
+    "album": "SAVAGE MODE II",
     "dur": 194,
-    "added": 1797026896
+    "added": 1797026896,
+    "cover": "covers/Glock.In.My.Lap._m9Fbp02qBcw_.jpg?v=932deb33"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/GOD.S.COUNTRY._V5aG6wBnzXs_.mp3",
-    "title": "GOD S COUNTRY V5aG6wBnzXs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "GOD'S COUNTRY",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 128,
-    "added": 1797026899
+    "added": 1797026899,
+    "cover": "covers/GOD.S.COUNTRY._V5aG6wBnzXs_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/God.s.Plan._FrsOnNxIrg8_.mp3",
-    "title": "God s Plan FrsOnNxIrg8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "God's Plan",
+    "artist": "Drake",
+    "album": "Scorpion",
     "dur": 199,
-    "added": 1797026902
+    "added": 1797026902,
+    "cover": "covers/God.s.Plan._FrsOnNxIrg8_.jpg?v=62b95979"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/GOOBA._r1O9SBPGcuM_.mp3",
-    "title": "GOOBA r1O9SBPGcuM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "GOOBA",
+    "artist": "6ix9ine",
+    "album": "TattleTales",
     "dur": 132,
-    "added": 1797026905
+    "added": 1797026905,
+    "cover": "covers/GOOBA._r1O9SBPGcuM_.jpg?v=93e377d7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hail.Mary.__jGCL0CkXow_.mp3",
-    "title": "Hail Mary jGCL0CkXow",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Hail Mary",
+    "artist": "2Pac",
+    "album": "Greatest Hits",
     "dur": 312,
-    "added": 1797026908
+    "added": 1797026908,
+    "cover": "covers/Hail.Mary.__jGCL0CkXow_.jpg?v=dba7b3f1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Headlines.Explicit.Version._0db5QhK9buw_.mp3",
-    "title": "Headlines Explicit Version 0db5QhK9buw",
+    "title": "Headlines Explicit Version",
     "artist": "Unknown",
     "album": "Album",
     "dur": 236,
@@ -1527,39 +1597,43 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Heartless._s40BTpfAELs_.mp3",
-    "title": "Heartless s40BTpfAELs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Heartless",
+    "artist": "Kanye West",
+    "album": "808s & Heartbreak",
     "dur": 211,
-    "added": 1797026913
+    "added": 1797026913,
+    "cover": "covers/Heartless._s40BTpfAELs_.jpg?v=23dc0cc8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/HIGHEST.IN.THE.ROOM._Gs5WlUzk_Ec_.mp3",
-    "title": "HIGHEST IN THE ROOM Gs5WlUzk Ec",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Highest in the Room",
+    "artist": "DSharp",
+    "album": "Covered in D. Volume 2 - Single",
     "dur": 176,
-    "added": 1797026915
+    "added": 1797026915,
+    "cover": "covers/HIGHEST.IN.THE.ROOM._Gs5WlUzk_Ec_.jpg?v=4ff0b521"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hit.Em.Up._xXkV6xbxMT8_.mp3",
-    "title": "Hit Em Up xXkV6xbxMT8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Hit Em Up",
+    "artist": "Rubber People",
+    "album": "Hit Em Up - Single",
     "dur": 316,
-    "added": 1797026918
+    "added": 1797026918,
+    "cover": "covers/Hit.Em.Up._xXkV6xbxMT8_.jpg?v=733896e5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Homecoming._mfbDkE3sh3g_.mp3",
-    "title": "Homecoming mfbDkE3sh3g",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Homecoming",
+    "artist": "Gavin Greenaway, The Lyndhurst Orchestra & Hans Zimmer",
+    "album": "Gladiator: 20th Anniversary Edition",
     "dur": 214,
-    "added": 1797026921
+    "added": 1797026921,
+    "cover": "covers/Homecoming._mfbDkE3sh3g_.jpg?v=00fff922"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/hoodtrap._qXwa7WAHYZo_.mp3",
-    "title": "hoodtrap qXwa7WAHYZo",
+    "title": "hoodtrap",
     "artist": "Unknown",
     "album": "Album",
     "dur": 155,
@@ -1567,15 +1641,16 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hope._KyAcMpQUY5s_.mp3",
-    "title": "Hope KyAcMpQUY5s",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "HOPE (Nightcore)",
+    "artist": "Leoseven & Obaka",
+    "album": "HOPE - EP",
     "dur": 111,
-    "added": 1797026924
+    "added": 1797026924,
+    "cover": "covers/Hope._KyAcMpQUY5s_.jpg?v=039107ed"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hot.Remix.feat.Gunna.and.Travis.Scott._BHep3SgCplM_.mp3",
-    "title": "Hot Remix feat Gunna and Travis Scott BHep3SgCplM",
+    "title": "Hot Remix feat Gunna and Travis Scott",
     "artist": "Unknown",
     "album": "Album",
     "dur": 280,
@@ -1583,207 +1658,232 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/HOUSTONFORNICATION._R-7BWkAf2vM_.mp3",
-    "title": "HOUSTONFORNICATION R-7BWkAf2vM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Houstonfornication",
+    "artist": "Sweet Little Band",
+    "album": "Babies Go Travis Scott",
     "dur": 218,
-    "added": 1797026929
+    "added": 1797026929,
+    "cover": "covers/HOUSTONFORNICATION._R-7BWkAf2vM_.jpg?v=6481366e"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Hurts.Me._Fk8hE65wV2c_.mp3",
-    "title": "Hurts Me Fk8hE65wV2c",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Hurts Me (feat. Yoko Gold)",
+    "artist": "Tory Lanez & Trippie Redd",
+    "album": "Hurts Me (feat. Yoko Gold) - Single",
     "dur": 141,
-    "added": 1797026931
+    "added": 1797026931,
+    "cover": "covers/Hurts.Me._Fk8hE65wV2c_.jpg?v=d0353d64"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/HYAENA._qS6ozdhzSVQ_.mp3",
-    "title": "HYAENA qS6ozdhzSVQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "HYAENA",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 222,
-    "added": 1797026933
+    "added": 1797026933,
+    "cover": "covers/HYAENA._qS6ozdhzSVQ_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/I.KNOW._l-Z8PWbAveU_.mp3",
-    "title": "I KNOW l-Z8PWbAveU",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "I KNOW ?",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 212,
-    "added": 1797026936
+    "added": 1797026936,
+    "cover": "covers/I.KNOW._l-Z8PWbAveU_.jpg?v=cd60fd94"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Jim.Beam.Voddi._uqaMfwrMvh0_.mp3",
-    "title": "Jim Beam Voddi uqaMfwrMvh0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Jim Beam & Voddi (Instrumental)",
+    "artist": "AK AUSSERKONTROLLE",
+    "album": "A.S.S.N.",
     "dur": 214,
-    "added": 1797026939
+    "added": 1797026939,
+    "cover": "covers/Jim.Beam.Voddi._uqaMfwrMvh0_.jpg?v=df20126a"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Jimmy.Cooks._UQNebFZnEQQ_.mp3",
-    "title": "Jimmy Cooks UQNebFZnEQQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Jimmy Cooks (feat. 21 Savage)",
+    "artist": "Drake",
+    "album": "Honestly, Nevermind",
     "dur": 218,
-    "added": 1797026941
+    "added": 1797026941,
+    "cover": "covers/Jimmy.Cooks._UQNebFZnEQQ_.jpg?v=cd22e2d7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Jugg.feat.Monty._bHlZ78Zuy6g_.mp3",
-    "title": "Jugg feat Monty bHlZ78Zuy6g",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Jugg (feat. Monty)",
+    "artist": "Fetty Wap",
+    "album": "Fetty Wap (Deluxe Edition)",
     "dur": 200,
-    "added": 1797026944
+    "added": 1797026944,
+    "cover": "covers/Jugg.feat.Monty._bHlZ78Zuy6g_.jpg?v=a9a02b48"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/JUNGE.BALLER._uxnln4Cl4JU_.mp3",
-    "title": "JUNGE BALLER uxnln4Cl4JU",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "JUNGE BALLER",
+    "artist": "6PM Records",
+    "album": "JUNGE BALLER",
     "dur": 131,
-    "added": 1797026947
+    "added": 1797026947,
+    "cover": "covers/JUNGE.BALLER._uxnln4Cl4JU_.jpg?v=f546326d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/K-POP._ukiaSGya_CA_.mp3",
-    "title": "K-POP ukiaSGya CA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "K-POP",
+    "artist": "Travis Scott, Bad Bunny & The Weeknd",
+    "album": "K-POP - Single",
     "dur": 185,
-    "added": 1797026950
+    "added": 1797026950,
+    "cover": "covers/K-POP._ukiaSGya_CA_.jpg?v=f9c622b8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Kokain._jTWHqM_vs_g_.mp3",
-    "title": "Kokain jTWHqM vs g",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Kokain (Instrumental)",
+    "artist": "RAF Camora & Bonez MC",
+    "album": "Palmen aus Plastik 2 (Instrumentals)",
     "dur": 209,
-    "added": 1797026952
+    "added": 1797026952,
+    "cover": "covers/Kokain._jTWHqM_vs_g_.jpg?v=59770343"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Kontrollieren.feat.Bonez.MC.Gzuz.Maxwell._d-MSfLt8w2c_.mp3",
-    "title": "Kontrollieren feat Bonez MC Gzuz Maxwell d-MSfLt8w2c",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Kontrollieren (Instrumental)",
+    "artist": "RAF Camora",
+    "album": "Anthrazit (Instrumentals)",
     "dur": 201,
-    "added": 1797026954
+    "added": 1797026954,
+    "cover": "covers/Kontrollieren.feat.Bonez.MC.Gzuz.Maxwell._d-MSfLt8w2c_.jpg?v=b84b89c8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LACAZETTE.x.JAZEEK.-.CDY._lf3_DTv1Iy8_.mp3",
-    "title": "CDY lf3 DTv1Iy8",
+    "title": "CDY",
     "artist": "LACAZETTE x JAZEEK",
-    "album": "Album",
+    "album": "CDY",
     "dur": 139,
-    "added": 1797026957
+    "added": 1797026957,
+    "cover": "covers/LACAZETTE.x.JAZEEK.-.CDY._lf3_DTv1Iy8_.jpg?v=1fa1db45"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Lean.Wit.Me._tbKuEhpadDI_.mp3",
-    "title": "Lean Wit Me tbKuEhpadDI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Lean Wit Me",
+    "artist": "Juice WRLD",
+    "album": "Goodbye & Good Riddance (Anniversary)",
     "dur": 176,
-    "added": 1797026959
+    "added": 1797026959,
+    "cover": "covers/Lean.Wit.Me._tbKuEhpadDI_.jpg?v=237a7a4c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LIEBE.feat.Nina.Chuba._23MR2wvt3n4_.mp3",
-    "title": "LIEBE feat Nina Chuba 23MR2wvt3n4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Liebe (Single Cut)",
+    "artist": "Ayla",
+    "album": "Liebe - EP",
     "dur": 193,
-    "added": 1797026961
+    "added": 1797026961,
+    "cover": "covers/LIEBE.feat.Nina.Chuba._23MR2wvt3n4_.jpg?v=60ef218b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Life.Is.Good._lN_00XnCLgk_.mp3",
-    "title": "Life Is Good lN 00XnCLgk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Life Is Good (feat. Drake)",
+    "artist": "Future",
+    "album": "High Off Life",
     "dur": 238,
-    "added": 1797026964
+    "added": 1797026964,
+    "cover": "covers/Life.Is.Good._lN_00XnCLgk_.jpg?v=09d1c278"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Like.That._Rr1Cdli5nE8_.mp3",
-    "title": "Like That Rr1Cdli5nE8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Like That",
+    "artist": "Future, Metro Boomin & Kendrick Lamar",
+    "album": "WE DON'T TRUST YOU",
     "dur": 268,
-    "added": 1797026967
+    "added": 1797026967,
+    "cover": "covers/Like.That._Rr1Cdli5nE8_.jpg?v=36d203b4"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Like.We.Wrote._bcK3Hq7-uVQ_.mp3",
-    "title": "Like We Wrote bcK3Hq7-uVQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Like We Wrote",
+    "artist": "Lithe",
+    "album": "Like We Wrote",
     "dur": 119,
-    "added": 1797026970
+    "added": 1797026970,
+    "cover": "covers/Like.We.Wrote._bcK3Hq7-uVQ_.jpg?v=1a34dd21"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/LOOOVE._LpmC9WbZXI4_.mp3",
-    "title": "LOOOVE LpmC9WbZXI4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "LOOOVE (feat. Kid Cudi)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 227,
-    "added": 1797026973
+    "added": 1797026973,
+    "cover": "covers/LOOOVE._LpmC9WbZXI4_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Love.Me._NajmHZ6kcUg_.mp3",
-    "title": "Love Me NajmHZ6kcUg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Love Me",
+    "artist": "Lil Wayne",
+    "album": "I Am Not A Human Being II",
     "dur": 255,
-    "added": 1797026975
+    "added": 1797026975,
+    "cover": "covers/Love.Me._NajmHZ6kcUg_.jpg?v=4e5f410c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Love.Sosa._OrYjTUbyLZ4_.mp3",
-    "title": "Love Sosa OrYjTUbyLZ4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Love Sosa",
+    "artist": "Mix Factor",
+    "album": "R&B Hit Mix - 2013, Vol. 6",
     "dur": 246,
-    "added": 1797026978
+    "added": 1797026978,
+    "cover": "covers/Love.Sosa._OrYjTUbyLZ4_.jpg?v=d9627ed1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Low.Life._j3OzH8URrng_.mp3",
-    "title": "Low Life j3OzH8URrng",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Low Life (feat. The Weeknd)",
+    "artist": "Future",
+    "album": "EVOL",
     "dur": 314,
-    "added": 1797026981
+    "added": 1797026981,
+    "cover": "covers/Low.Life._j3OzH8URrng_.jpg?v=f4cc0c55"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Lucid.Dreams._hHtv2XMZlKs_.mp3",
-    "title": "Lucid Dreams hHtv2XMZlKs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Lucid Dreams",
+    "artist": "Juice WRLD",
+    "album": "Goodbye & Good Riddance (5 Year Anniversary Edition)",
     "dur": 240,
-    "added": 1797026983
+    "added": 1797026983,
+    "cover": "covers/Lucid.Dreams._hHtv2XMZlKs_.jpg?v=2e0f1e13"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/luther._zlYSOF5-QJY_.mp3",
-    "title": "luther zlYSOF5-QJY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "luther",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 178,
-    "added": 1797026985
+    "added": 1797026985,
+    "cover": "covers/luther._zlYSOF5-QJY_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Magnolia._sMrruvN56HA_.mp3",
-    "title": "Magnolia sMrruvN56HA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Magnolia",
+    "artist": "Calmwave",
+    "album": "Magnolia - Single",
     "dur": 182,
-    "added": 1797026988
+    "added": 1797026988,
+    "cover": "covers/Magnolia._sMrruvN56HA_.jpg?v=9df4d438"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/man.at.the.garden._T9Sw9s_VMSI_.mp3",
-    "title": "man at the garden T9Sw9s VMSI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "man at the garden",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 233,
-    "added": 1797026991
+    "added": 1797026991,
+    "cover": "covers/man.at.the.garden._T9Sw9s_VMSI_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MANCHESTER._o928DE8xliM_.mp3",
-    "title": "MANCHESTER o928DE8xliM",
+    "title": "MANCHESTER",
     "artist": "Unknown",
     "album": "Album",
     "dur": 133,
@@ -1791,255 +1891,286 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MELTDOWN._qOwogdsFvbY_.mp3",
-    "title": "MELTDOWN qOwogdsFvbY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "MELTDOWN (feat. Drake)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 246,
-    "added": 1797027000
+    "added": 1797027000,
+    "cover": "covers/MELTDOWN._qOwogdsFvbY_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Mittelmeer._G0Kzsc6tlOw_.mp3",
-    "title": "Mittelmeer G0Kzsc6tlOw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Mittelmeer",
+    "artist": "Pashanim",
+    "album": "Mittelmeer - Single",
     "dur": 179,
-    "added": 1797027003
+    "added": 1797027003,
+    "cover": "covers/Mittelmeer._G0Kzsc6tlOw_.jpg?v=b485c9ff"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MMM.HMM.feat.Sexyy.Red._TzzMJnVk-nc_.mp3",
-    "title": "MMM HMM feat Sexyy Red TzzMJnVk-nc",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "MMM HMM (feat. Sexyy Red)",
+    "artist": "Lancey Foux",
+    "album": "MMM HMM (feat. Sexyy Red)",
     "dur": 158,
-    "added": 1797027005
+    "added": 1797027005,
+    "cover": "covers/MMM.HMM.feat.Sexyy.Red._TzzMJnVk-nc_.jpg?v=e25843dc"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MODERN.JAM._DEN41y8EcTQ_.mp3",
-    "title": "MODERN JAM DEN41y8EcTQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "MODERN JAM (feat. Teezo Touchdown)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 255,
-    "added": 1797027008
+    "added": 1797027008,
+    "cover": "covers/MODERN.JAM._DEN41y8EcTQ_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Mood._UNOtbkQxECI_.mp3",
-    "title": "Mood UNOtbkQxECI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Mood (feat. iann dior)",
+    "artist": "24kGoldn",
+    "album": "El Dorado",
     "dur": 141,
-    "added": 1797027010
+    "added": 1797027010,
+    "cover": "covers/Mood._UNOtbkQxECI_.jpg?v=3fde8ffa"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Moonlight._ic9KOmxNrDc_.mp3",
-    "title": "Moonlight ic9KOmxNrDc",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Moonlight",
+    "artist": "Embee",
+    "album": "Moonlight - Single",
     "dur": 135,
-    "added": 1797027013
+    "added": 1797027013,
+    "cover": "covers/Moonlight._ic9KOmxNrDc_.jpg?v=abafbb33"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MotorSport._NpsNGIjxAd8_.mp3",
-    "title": "MotorSport NpsNGIjxAd8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "MotorSport",
+    "artist": "Migos, Nicki Minaj & Cardi B",
+    "album": "Culture II",
     "dur": 303,
-    "added": 1797027016
+    "added": 1797027016,
+    "cover": "covers/MotorSport._NpsNGIjxAd8_.jpg?v=40a1f2c5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Move.it._JffmcbnC4Fo_.mp3",
-    "title": "Move it JffmcbnC4Fo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Move It (with Luciana)",
+    "artist": "TELYKAST",
+    "album": "Move It (with Luciana) - Single",
     "dur": 136,
-    "added": 1797027018
+    "added": 1797027018,
+    "cover": "covers/Move.it._JffmcbnC4Fo_.jpg?v=f27062ee"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/MY.EYES._yhohHPdPczQ_.mp3",
-    "title": "MY EYES yhohHPdPczQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "MY EYES",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 251,
-    "added": 1797027027
+    "added": 1797027027,
+    "cover": "covers/MY.EYES._yhohHPdPczQ_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Need.It._qBMpxP8KjqM_.mp3",
-    "title": "Need It qBMpxP8KjqM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Need It (feat. YoungBoy Never Broke Again)",
+    "artist": "Migos",
+    "album": "Need It (feat. YoungBoy Never Broke Again) - Single",
     "dur": 196,
-    "added": 1797027029
+    "added": 1797027029,
+    "cover": "covers/Need.It._qBMpxP8KjqM_.jpg?v=679c4ac5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NEW.DROP._N1cL8kc-YQg_.mp3",
-    "title": "NEW DROP N1cL8kc-YQg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "NEW DROP",
+    "artist": "Don Toliver",
+    "album": "HARDSTONE PSYCHO",
     "dur": 217,
-    "added": 1797027032
+    "added": 1797027032,
+    "cover": "covers/NEW.DROP._N1cL8kc-YQg_.jpg?v=e99cab2b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/New.Photos._YuUYtCjYqN8_.mp3",
-    "title": "New Photos YuUYtCjYqN8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "New Photos",
+    "artist": "manyice",
+    "album": "4Motion - EP",
     "dur": 98,
-    "added": 1797027034
+    "added": 1797027034,
+    "cover": "covers/New.Photos._YuUYtCjYqN8_.jpg?v=f4efdf6f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Nightcrawler._rNr6X0_vmWM_.mp3",
-    "title": "Nightcrawler rNr6X0 vmWM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Nightcrawler",
+    "artist": "Fai & Jacques B",
+    "album": "Nightcrawler - Single",
     "dur": 322,
-    "added": 1797027037
+    "added": 1797027037,
+    "cover": "covers/Nightcrawler._rNr6X0_vmWM_.jpg?v=55be128b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NO.BYSTANDERS._IjZso16Glss_.mp3",
-    "title": "NO BYSTANDERS IjZso16Glss",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "No Bystanders",
+    "artist": "CJL Music",
+    "album": "Isolated and Incubated",
     "dur": 218,
-    "added": 1797027042
+    "added": 1797027042,
+    "cover": "covers/NO.BYSTANDERS._IjZso16Glss_.jpg?v=29d9da4a"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/No.Pole._KIXP--0-Tac_.mp3",
-    "title": "No Pole KIXP--0-Tac",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "No Pole",
+    "artist": "G Humble",
+    "album": "No Pole - Single",
     "dur": 188,
-    "added": 1797027045
+    "added": 1797027045,
+    "cover": "covers/No.Pole._KIXP--0-Tac_.jpg?v=e967a9ba"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/No.Role.Modelz._8HBcV0MtAQg_.mp3",
-    "title": "No Role Modelz 8HBcV0MtAQg",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "No Role Modelz",
+    "artist": "J. Cole",
+    "album": "2014 Forest Hills Drive",
     "dur": 293,
-    "added": 1797027048
+    "added": 1797027048,
+    "cover": "covers/No.Role.Modelz._8HBcV0MtAQg_.jpg?v=3e885935"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Nonstop._XNpGNykVZ6U_.mp3",
-    "title": "Nonstop XNpGNykVZ6U",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Nonstop",
+    "artist": "Drake",
+    "album": "Scorpion",
     "dur": 239,
-    "added": 1797027051
+    "added": 1797027051,
+    "cover": "covers/Nonstop._XNpGNykVZ6U_.jpg?v=62b95979"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Not.Like.Us._phLb_SoPBlA_.mp3",
-    "title": "Not Like Us phLb SoPBlA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Not Like Us",
+    "artist": "Kendrick Lamar",
+    "album": "Not Like Us - Single",
     "dur": 274,
-    "added": 1797027053
+    "added": 1797027053,
+    "cover": "covers/Not.Like.Us._phLb_SoPBlA_.jpg?v=af810770"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NOW.OR.NEVER._Nqg2rORz_lo_.mp3",
-    "title": "NOW OR NEVER Nqg2rORz lo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "NOW OR NEVER",
+    "artist": "Tkandz & CXSPER",
+    "album": "NOW OR NEVER - Single",
     "dur": 123,
-    "added": 1797027056
+    "added": 1797027056,
+    "cover": "covers/NOW.OR.NEVER._Nqg2rORz_lo_.jpg?v=da2eeb57"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/NUMB._CkFYV9S0YDo_.mp3",
-    "title": "NUMB CkFYV9S0YDo",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "NUMB",
+    "artist": "XXXTENTACION",
+    "album": "?",
     "dur": 186,
-    "added": 1797027058
+    "added": 1797027058,
+    "cover": "covers/NUMB._CkFYV9S0YDo_.jpg?v=6735bfc5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Oh.Lale._pm8a7TRxFUk_.mp3",
-    "title": "Oh Lale pm8a7TRxFUk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Oh Lale",
+    "artist": "Schubi AKpella",
+    "album": "Oh Lale",
     "dur": 175,
-    "added": 1797027060
+    "added": 1797027060,
+    "cover": "covers/Oh.Lale._pm8a7TRxFUk_.jpg?v=362856f7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ONE.CALL._Uw60mneDetE_.mp3",
-    "title": "ONE CALL Uw60mneDetE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "ONE CALL",
+    "artist": "Rich Amiri",
+    "album": "ONE CALL",
     "dur": 121,
-    "added": 1797027062
+    "added": 1797027062,
+    "cover": "covers/ONE.CALL._Uw60mneDetE_.jpg?v=ad95f4ca"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/OUT.WEST._ss5msvokUkY_.mp3",
-    "title": "OUT WEST ss5msvokUkY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "out west",
+    "artist": "dujour",
+    "album": "out west - Single",
     "dur": 158,
-    "added": 1797027064
+    "added": 1797027064,
+    "cover": "covers/OUT.WEST._ss5msvokUkY_.jpg?v=05b90704"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/OUTZIDE._P3-E2YrUdgE_.mp3",
-    "title": "OUTZIDE P3-E2YrUdgE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Outzide",
+    "artist": "Mack Roman",
+    "album": "Zummer Bars",
     "dur": 161,
-    "added": 1797027067
+    "added": 1797027067,
+    "cover": "covers/OUTZIDE._P3-E2YrUdgE_.jpg?v=964da4fa"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Overdue._5bUOV7wYjbk_.mp3",
-    "title": "Overdue 5bUOV7wYjbk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Overdue",
+    "artist": "Cody Johnson",
+    "album": "Leather Deluxe Edition",
     "dur": 166,
-    "added": 1797027069
+    "added": 1797027069,
+    "cover": "covers/Overdue._5bUOV7wYjbk_.jpg?v=d80285fb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Overseas._WEgz_cQyO_M_.mp3",
-    "title": "Overseas WEgz cQyO M",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Overseas",
+    "artist": "MOE Beats & SHYY BEATS",
+    "album": "Overseas - Single",
     "dur": 222,
-    "added": 1797027071
+    "added": 1797027071,
+    "cover": "covers/Overseas._WEgz_cQyO_M_.jpg?v=41d10d17"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Palmen.aus.Plastik._KtVgWbfPJrI_.mp3",
-    "title": "Palmen aus Plastik KtVgWbfPJrI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Palmen aus Plastik",
+    "artist": "HotDoG",
+    "album": "Palmen aus Plastik - Single",
     "dur": 185,
-    "added": 1797027074
+    "added": 1797027074,
+    "cover": "covers/Palmen.aus.Plastik._KtVgWbfPJrI_.jpg?v=63600c8d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PARASAIL._uJsZMweonnA_.mp3",
-    "title": "PARASAIL uJsZMweonnA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "PARASAIL (feat. Yung Lean & Dave Chappelle)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 155,
-    "added": 1797027076
+    "added": 1797027076,
+    "cover": "covers/PARASAIL._uJsZMweonnA_.jpg?v=622ba91a"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PASS.AUF._9ucJlr48qYc_.mp3",
-    "title": "PASS AUF 9ucJlr48qYc",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Pass auf",
+    "artist": "Panah & Mougleta",
+    "album": "Pass auf - Single",
     "dur": 206,
-    "added": 1797027078
+    "added": 1797027078,
+    "cover": "covers/PASS.AUF._9ucJlr48qYc_.jpg?v=7ec40c1a"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PIRATE.FR.T.L._Sqd2jmDnlsA_.mp3",
-    "title": "PIRATE FR T L Sqd2jmDnlsA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "PIRATE FR€€$T¥L£",
+    "artist": "Bonez MC",
+    "album": "PIRATE FR€€$T¥L£",
     "dur": 124,
-    "added": 1797027081
+    "added": 1797027081,
+    "cover": "covers/PIRATE.FR.T.L._Sqd2jmDnlsA_.jpg?v=3f8c08c0"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Poetic.Justice._TbqmJ5K6iNI_.mp3",
-    "title": "Poetic Justice TbqmJ5K6iNI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Poetic Justice (feat. Drake)",
+    "artist": "Kendrick Lamar",
+    "album": "good kid, m.A.A.d city (Deluxe Version)",
     "dur": 300,
-    "added": 1797027084
+    "added": 1797027084,
+    "cover": "covers/Poetic.Justice._TbqmJ5K6iNI_.jpg?v=52e7df83"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Popular.From.The.Idol.Vol.1.Music.from.the.HBO.Original.Series._KMZYqDKsKIc_.mp3",
-    "title": "Popular From The Idol Vol 1 Music from the HBO Original Series KMZYqDKsKIc",
+    "title": "Popular From The Idol Vol 1 Music from the HBO Original Series",
     "artist": "Unknown",
     "album": "Album",
     "dur": 215,
@@ -2047,191 +2178,214 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Private.Landing.feat.Justin.Bieber.Future._8KUA2xVT5cM_.mp3",
-    "title": "Private Landing feat Justin Bieber Future 8KUA2xVT5cM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Private Landing (feat. Justin Bieber & Future)",
+    "artist": "Don Toliver",
+    "album": "Love Sick",
     "dur": 238,
-    "added": 1797027089
+    "added": 1797027089,
+    "cover": "covers/Private.Landing.feat.Justin.Bieber.Future._8KUA2xVT5cM_.jpg?v=5b1d3e91"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PSA._50qK7xznjlI_.mp3",
-    "title": "PSA 50qK7xznjlI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "PSA",
+    "artist": "Kay Flock",
+    "album": "The D.O.A. Tape (Care Package)",
     "dur": 114,
-    "added": 1797027093
+    "added": 1797027093,
+    "cover": "covers/PSA._50qK7xznjlI_.jpg?v=3b48f02c"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/PUFFIN.ON.ZOOTIEZ._ifWLMHrlSOA_.mp3",
-    "title": "PUFFIN ON ZOOTIEZ ifWLMHrlSOA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "PUFFIN ON ZOOTIEZ",
+    "artist": "Future",
+    "album": "I NEVER LIKED YOU",
     "dur": 173,
-    "added": 1797027095
+    "added": 1797027095,
+    "cover": "covers/PUFFIN.ON.ZOOTIEZ._ifWLMHrlSOA_.jpg?v=7a223724"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Pure.Water._7NusnMyTEGc_.mp3",
-    "title": "Pure Water 7NusnMyTEGc",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Pure Water",
+    "artist": "Mindfullness Meditation World",
+    "album": "Aquatic Meditation: Relaxing Music with Water Sound",
     "dur": 193,
-    "added": 1797027098
+    "added": 1797027098,
+    "cover": "covers/Pure.Water._7NusnMyTEGc_.jpg?v=b030cda8"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/R.I.P.SCREW._2-ZPWON1bbs_.mp3",
-    "title": "R I P SCREW 2-ZPWON1bbs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "R.I.P. SCREW",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 186,
-    "added": 1797027101
+    "added": 1797027101,
+    "cover": "covers/R.I.P.SCREW._2-ZPWON1bbs_.jpg?v=267284af"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Rapstar._775IPRj5BcQ_.mp3",
-    "title": "Rapstar 775IPRj5BcQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Rapstar",
+    "artist": "Amir Ribar",
+    "album": "Khakestar Roshan",
     "dur": 186,
-    "added": 1797027103
+    "added": 1797027103,
+    "cover": "covers/Rapstar._775IPRj5BcQ_.jpg?v=54f5e0c6"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/redrum._OCY9vN4QzqY_.mp3",
-    "title": "redrum OCY9vN4QzqY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "redrum",
+    "artist": "21 Savage",
+    "album": "american dream",
     "dur": 271,
-    "added": 1797027105
+    "added": 1797027105,
+    "cover": "covers/redrum._OCY9vN4QzqY_.jpg?v=e14cc33f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/reincarnated._rGqcIf-RFt4_.mp3",
-    "title": "reincarnated rGqcIf-RFt4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "reincarnated",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 276,
-    "added": 1797027108
+    "added": 1797027108,
+    "cover": "covers/reincarnated._rGqcIf-RFt4_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Revenge._3CJsqGa1ltM_.mp3",
-    "title": "Revenge 3CJsqGa1ltM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Revenge (Super Slowed 8D)",
+    "artist": "1HXSX & wnorg17",
+    "album": "REVENGE REMIXES - Single",
     "dur": 120,
-    "added": 1797027111
+    "added": 1797027111,
+    "cover": "covers/Revenge._3CJsqGa1ltM_.jpg?v=cf2f0ef1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Ric.Flair.Drip._QufTQDgSOTE_.mp3",
-    "title": "Ric Flair Drip QufTQDgSOTE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Ric Flair Drip",
+    "artist": "The Nova Lux",
+    "album": "Behond The Blue",
     "dur": 173,
-    "added": 1797027114
+    "added": 1797027114,
+    "cover": "covers/Ric.Flair.Drip._QufTQDgSOTE_.jpg?v=49b83457"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Robbery._yokFi-oDwws_.mp3",
-    "title": "Robbery yokFi-oDwws",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Robbery",
+    "artist": "Juice WRLD",
+    "album": "Death Race For Love (Bonus Track Version)",
     "dur": 240,
-    "added": 1797027116
+    "added": 1797027116,
+    "cover": "covers/Robbery._yokFi-oDwws_.jpg?v=0bde2c71"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ROCKSTAR._h0w5g0p9RsM_.mp3",
-    "title": "ROCKSTAR h0w5g0p9RsM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "ROCKSTAR (feat. Roddy Ricch)",
+    "artist": "DaBaby",
+    "album": "BLAME IT ON BABY",
     "dur": 182,
-    "added": 1797027118
+    "added": 1797027118,
+    "cover": "covers/ROCKSTAR._h0w5g0p9RsM_.jpg?v=43e9a0b5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Runaway._VhEoCOWUtcU_.mp3",
-    "title": "Runaway VhEoCOWUtcU",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Runaway",
+    "artist": "Kanye West",
+    "album": "My Beautiful Dark Twisted Fantasy",
     "dur": 548,
-    "added": 1797027121
+    "added": 1797027121,
+    "cover": "covers/Runaway._VhEoCOWUtcU_.jpg?v=58963289"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Runnin._LunG13WXTPk_.mp3",
-    "title": "Runnin LunG13WXTPk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Runnin",
+    "artist": "21 Savage & Metro Boomin",
+    "album": "SAVAGE MODE II",
     "dur": 196,
-    "added": 1797027124
+    "added": 1797027124,
+    "cover": "covers/Runnin._LunG13WXTPk_.jpg?v=932deb33"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/SAD._yQFBKx6eq8s_.mp3",
-    "title": "SAD yQFBKx6eq8s",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sad",
+    "artist": "Alexander 23",
+    "album": "I'm Sorry I Love You",
     "dur": 167,
-    "added": 1797027127
+    "added": 1797027127,
+    "cover": "covers/SAD._yQFBKx6eq8s_.jpg?v=a6663a2f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Safari._-UHHJxtkVeA_.mp3",
-    "title": "Safari -UHHJxtkVeA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Safari",
+    "artist": "John Barry, Joel McNeely & Royal Scottish National Orchestra",
+    "album": "Out of Africa",
     "dur": 159,
-    "added": 1797027130
+    "added": 1797027130,
+    "cover": "covers/Safari._-UHHJxtkVeA_.jpg?v=5d02f8b9"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/sdp.interlude._vVXCtDXgfz0_.mp3",
-    "title": "sdp interlude vVXCtDXgfz0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "sdp interlude",
+    "artist": "Travis Scott",
+    "album": "Birds In The Trap Sing McKnight",
     "dur": 192,
-    "added": 1797027132
+    "added": 1797027132,
+    "cover": "covers/sdp.interlude._vVXCtDXgfz0_.jpg?v=0277d161"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/She.Will._LWMAO6VAfrI_.mp3",
-    "title": "She Will LWMAO6VAfrI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "She Will",
+    "artist": "Lil Wayne & Drake",
+    "album": "Tha Carter IV",
     "dur": 306,
-    "added": 1797027134
+    "added": 1797027134,
+    "cover": "covers/She.Will._LWMAO6VAfrI_.jpg?v=4d2f19bb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/SICKO.MODE._NQbkGDoD7B0_.mp3",
-    "title": "SICKO MODE NQbkGDoD7B0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sicko Mode (feat. K.K. Slider)",
+    "artist": "Overspace & GameChops",
+    "album": "Sicko Mode (feat. K.K. Slider) - Single",
     "dur": 313,
-    "added": 1797027137
+    "added": 1797027137,
+    "cover": "covers/SICKO.MODE._NQbkGDoD7B0_.jpg?v=af8e8ada"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/SIRENS._cW4cpK5XYVs_.mp3",
-    "title": "SIRENS cW4cpK5XYVs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sirens",
+    "artist": "Dallerium & FARLEY",
+    "album": "Sirens - Single",
     "dur": 204,
-    "added": 1797027140
+    "added": 1797027140,
+    "cover": "covers/SIRENS._cW4cpK5XYVs_.jpg?v=961a1bd3"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/SKITZO._e74FMh7wEy4_.mp3",
-    "title": "SKITZO e74FMh7wEy4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "SKITZO (feat. Young Thug)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 367,
-    "added": 1797027143
+    "added": 1797027143,
+    "cover": "covers/SKITZO._e74FMh7wEy4_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Sky._6l_8PMBgymE_.mp3",
-    "title": "Sky 6l 8PMBgymE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sky",
+    "artist": "DJ Manian",
+    "album": "Sky - Single",
     "dur": 193,
-    "added": 1797027147
+    "added": 1797027147,
+    "cover": "covers/Sky._6l_8PMBgymE_.jpg?v=50ed2abe"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Sloppy.Toppy._kVxbWamdyyE_.mp3",
-    "title": "Sloppy Toppy kVxbWamdyyE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sloppy Toppy (feat. Migos & Peewee Longway)",
+    "artist": "Travis Scott",
+    "album": "DAYS BEFORE RODEO",
     "dur": 274,
-    "added": 1797027149
+    "added": 1797027149,
+    "cover": "covers/Sloppy.Toppy._kVxbWamdyyE_.jpg?v=9abbcea6"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/soak.city.do.it._uZkh7jP0mog_.mp3",
-    "title": "soak city do it uZkh7jP0mog",
+    "title": "soak city do it",
     "artist": "Unknown",
     "album": "Album",
     "dur": 114,
@@ -2239,55 +2393,61 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Solo._2fJvkdNx4Ag_.mp3",
-    "title": "Solo 2fJvkdNx4Ag",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Solo",
+    "artist": "Future",
+    "album": "HNDRXX",
     "dur": 266,
-    "added": 1797027153
+    "added": 1797027153,
+    "cover": "covers/Solo._2fJvkdNx4Ag_.jpg?v=5db4218d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Space.Cadet._z65Flj8PBq8_.mp3",
-    "title": "Space Cadet z65Flj8PBq8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Space Cadet (Instrumental)",
+    "artist": "Metro Boomin",
+    "album": "NOT ALL HEROES WEAR CAPES (Deluxe)",
     "dur": 203,
-    "added": 1797027156
+    "added": 1797027156,
+    "cover": "covers/Space.Cadet._z65Flj8PBq8_.jpg?v=8a2b00fb"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/squabble.up._U0KTVVMvcc4_.mp3",
-    "title": "squabble up U0KTVVMvcc4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "squabble up",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 158,
-    "added": 1797027159
+    "added": 1797027159,
+    "cover": "covers/squabble.up._U0KTVVMvcc4_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/STARGAZING._9i8etMz0BdE_.mp3",
-    "title": "STARGAZING 9i8etMz0BdE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "STARGAZING",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 271,
-    "added": 1797027161
+    "added": 1797027161,
+    "cover": "covers/STARGAZING._9i8etMz0BdE_.jpg?v=3a07ab8f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Stay.Schemin._Ygb8BRdl2kI_.mp3",
-    "title": "Stay Schemin Ygb8BRdl2kI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Stay Schemin' (feat. Drake & French Montana)",
+    "artist": "Rick Ross",
+    "album": "Stay Schemin' (feat. Drake & French Montana) - Single",
     "dur": 268,
-    "added": 1797027166
+    "added": 1797027166,
+    "cover": "covers/Stay.Schemin._Ygb8BRdl2kI_.jpg?v=7e59abe1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Sternenhimmel._Ligxzy9PAb8_.mp3",
-    "title": "Sternenhimmel Ligxzy9PAb8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Sternenhimmel",
+    "artist": "LX",
+    "album": "Obststand 3",
     "dur": 176,
-    "added": 1797027168
+    "added": 1797027168,
+    "cover": "covers/Sternenhimmel._Ligxzy9PAb8_.jpg?v=bf45b03f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Superhero.Heroes.Villains._074r1TFfo0M_.mp3",
-    "title": "Superhero Heroes Villains 074r1TFfo0M",
+    "title": "Superhero Heroes Villains",
     "artist": "Unknown",
     "album": "Album",
     "dur": 183,
@@ -2295,7 +2455,7 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Swimming.Pools.Drank._T_OWvLDIyno_.mp3",
-    "title": "Swimming Pools Drank T OWvLDIyno",
+    "title": "Swimming Pools Drank",
     "artist": "Unknown",
     "album": "Album",
     "dur": 248,
@@ -2303,111 +2463,124 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/TELEKINESIS._zIuZhdJVWIs_.mp3",
-    "title": "TELEKINESIS zIuZhdJVWIs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "TELEKINESIS (feat. SZA & Future)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 354,
-    "added": 1797027176
+    "added": 1797027176,
+    "cover": "covers/TELEKINESIS._zIuZhdJVWIs_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/THANK.GOD._kPpm2p_xQ40_.mp3",
-    "title": "THANK GOD kPpm2p xQ40",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "THANK GOD",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 185,
-    "added": 1797027179
+    "added": 1797027179,
+    "cover": "covers/THANK.GOD._kPpm2p_xQ40_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/The.Way.I.Are._iM6iO8TD3tM_.mp3",
-    "title": "The Way I Are iM6iO8TD3tM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "The Way I Are (feat. Keri Hilson & D.O.E.)",
+    "artist": "Timbaland",
+    "album": "Shock Value",
     "dur": 179,
-    "added": 1797027182
+    "added": 1797027182,
+    "cover": "covers/The.Way.I.Are._iM6iO8TD3tM_.jpg?v=fe17d857"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/TIL.FURTHER.NOTICE._Fl2BBVSniGA_.mp3",
-    "title": "TIL FURTHER NOTICE Fl2BBVSniGA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "TIL FURTHER NOTICE (feat. James Blake & 21 Savage)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 315,
-    "added": 1797027184
+    "added": 1797027184,
+    "cover": "covers/TIL.FURTHER.NOTICE._Fl2BBVSniGA_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Timeless._a4O-abCXsfA_.mp3",
-    "title": "Timeless a4O-abCXsfA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Timeless",
+    "artist": "The Weeknd & Playboi Carti",
+    "album": "Timeless - Single",
     "dur": 256,
-    "added": 1797027187
+    "added": 1797027187,
+    "cover": "covers/Timeless._a4O-abCXsfA_.jpg?v=de570634"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/TOES._gwDhi7JtIWE_.mp3",
-    "title": "TOES gwDhi7JtIWE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "TOES (feat. Lil Baby & Moneybagg Yo)",
+    "artist": "DaBaby",
+    "album": "KIRK",
     "dur": 136,
-    "added": 1797027190
+    "added": 1797027190,
+    "cover": "covers/TOES._gwDhi7JtIWE_.jpg?v=12968cf2"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Too.Many.Nights._CmSRd6S9Gx4_.mp3",
-    "title": "Too Many Nights CmSRd6S9Gx4",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Too Many Nights (feat. Don Toliver)",
+    "artist": "Metro Boomin & Future",
+    "album": "HEROES & VILLAINS",
     "dur": 200,
-    "added": 1797027192
+    "added": 1797027192,
+    "cover": "covers/Too.Many.Nights._CmSRd6S9Gx4_.jpg?v=2ce2f6ef"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Took.Her.To.The.O._Ki1jaDLX0xA_.mp3",
-    "title": "Took Her To The O Ki1jaDLX0xA",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Took Her to the O (Originally Performed by King Von) [Instrumental]",
+    "artist": "3 Dope Brothas",
+    "album": "Took Her to the O (Originally Performed by King Von) [Instrumental] - Single",
     "dur": 196,
-    "added": 1797027195
+    "added": 1797027195,
+    "cover": "covers/Took.Her.To.The.O._Ki1jaDLX0xA_.jpg?v=35deacfa"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Toosie.Slide._eqMj9DTQcAQ_.mp3",
-    "title": "Toosie Slide eqMj9DTQcAQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Toosie Slide",
+    "artist": "Drake",
+    "album": "Dark Lane Demo Tapes",
     "dur": 247,
-    "added": 1797027197
+    "added": 1797027197,
+    "cover": "covers/Toosie.Slide._eqMj9DTQcAQ_.jpg?v=408f26ca"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/TOPIA.TWINS._qCwf0lrlVXc_.mp3",
-    "title": "TOPIA TWINS qCwf0lrlVXc",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "TOPIA TWINS (feat. Rob49 & 21 Savage)",
+    "artist": "Travis Scott",
+    "album": "UTOPIA",
     "dur": 223,
-    "added": 1797027200
+    "added": 1797027200,
+    "cover": "covers/TOPIA.TWINS._qCwf0lrlVXc_.jpg?v=8549fde7"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Trap.Queen._ZjODWsHFo5Y_.mp3",
-    "title": "Trap Queen ZjODWsHFo5Y",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Trap Queen",
+    "artist": "Fetty Wap",
+    "album": "Fetty Wap (Deluxe Edition)",
     "dur": 222,
-    "added": 1797027203
+    "added": 1797027203,
+    "cover": "covers/Trap.Queen._ZjODWsHFo5Y_.jpg?v=a9a02b48"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/tv.off._Rh3bJKkEhk8_.mp3",
-    "title": "tv off Rh3bJKkEhk8",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "tv off (feat. Lefty Gunplay)",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 221,
-    "added": 1797027206
+    "added": 1797027206,
+    "cover": "covers/tv.off._Rh3bJKkEhk8_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Type.Shit._Vo04gkyloWM_.mp3",
-    "title": "Type Shit Vo04gkyloWM",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Type Shit",
+    "artist": "Future, Metro Boomin, Travis Scott & Playboi Carti",
+    "album": "WE DON'T TRUST YOU",
     "dur": 228,
-    "added": 1797027208
+    "added": 1797027208,
+    "cover": "covers/Type.Shit._Vo04gkyloWM_.jpg?v=36d203b4"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Up.Down.Do.This.All.Day._EnF3eRCXeAw_.mp3",
-    "title": "Up Down Do This All Day EnF3eRCXeAw",
+    "title": "Up Down Do This All Day",
     "artist": "Unknown",
     "album": "Album",
     "dur": 231,
@@ -2415,87 +2588,97 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/VALENTINO._sT-Mvqf4Ytw_.mp3",
-    "title": "VALENTINO sT-Mvqf4Ytw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "VALENTINO",
+    "artist": "24kGoldn",
+    "album": "VALENTINO - Single",
     "dur": 179,
-    "added": 1797027213
+    "added": 1797027213,
+    "cover": "covers/VALENTINO._sT-Mvqf4Ytw_.jpg?v=77e81f63"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/VIBEZ._e1jO8foyOCs_.mp3",
-    "title": "VIBEZ e1jO8foyOCs",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "VIBEZ",
+    "artist": "DaBaby",
+    "album": "KIRK",
     "dur": 145,
-    "added": 1797027215
+    "added": 1797027215,
+    "cover": "covers/VIBEZ._e1jO8foyOCs_.jpg?v=12968cf2"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Vollmond._a5bWFgK7nJw_.mp3",
-    "title": "Vollmond a5bWFgK7nJw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Vollmond",
+    "artist": "diyarue",
+    "album": "Vollmond - Single",
     "dur": 148,
-    "added": 1797027217
+    "added": 1797027217,
+    "cover": "covers/Vollmond._a5bWFgK7nJw_.jpg?v=a2bcc17b"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/wacced.out.murals._O0Id0olaeFw_.mp3",
-    "title": "wacced out murals O0Id0olaeFw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "wacced out murals",
+    "artist": "Kendrick Lamar",
+    "album": "GNX",
     "dur": 317,
-    "added": 1797027220
+    "added": 1797027220,
+    "cover": "covers/wacced.out.murals._O0Id0olaeFw_.jpg?v=f3085af1"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/WAKE.UP._4Iuo_edrgC0_.mp3",
-    "title": "WAKE UP 4Iuo edrgC0",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Wake Up! (feat. Kaleta)",
+    "artist": "Purple Disco Machine & Bosq",
+    "album": "Wake Up! (feat. Kaleta) - Single",
     "dur": 232,
-    "added": 1797027222
+    "added": 1797027222,
+    "cover": "covers/WAKE.UP._4Iuo_edrgC0_.jpg?v=7e15d619"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Walk.Em.Down.feat.Roddy.Ricch._VK1Xx8CIuIw_.mp3",
-    "title": "Walk Em Down feat Roddy Ricch VK1Xx8CIuIw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Walk Em Down (feat. Roddy Ricch)",
+    "artist": "NLE Choppa",
+    "album": "Walk Em Down (feat. Roddy Ricch) - Single",
     "dur": 173,
-    "added": 1797027225
+    "added": 1797027225,
+    "cover": "covers/Walk.Em.Down.feat.Roddy.Ricch._VK1Xx8CIuIw_.jpg?v=ee1157ad"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Walou.Diploma._AcnQObQL1LY_.mp3",
-    "title": "Walou Diploma AcnQObQL1LY",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Walou Diploma",
+    "artist": "Bobby Vandamme",
+    "album": "Walou Diploma",
     "dur": 154,
-    "added": 1797027227
+    "added": 1797027227,
+    "cover": "covers/Walou.Diploma._AcnQObQL1LY_.jpg?v=fc166aa6"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/What.You.Saying._pwVEpinyTTQ_.mp3",
-    "title": "What You Saying pwVEpinyTTQ",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "What You Saying",
+    "artist": "Lil Uzi Vert",
+    "album": "What You Saying - Single",
     "dur": 132,
-    "added": 1797027230
+    "added": 1797027230,
+    "cover": "covers/What.You.Saying._pwVEpinyTTQ_.jpg?v=e0a0ffa3"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Whats.Poppin.feat.DaBaby.Tory.Lanez.Lil.Wayne._Remix_._Bonus.Track_._O5zgF9JECGE_.mp3",
-    "title": "Whats Poppin feat DaBaby Tory Lanez Lil Wayne Remix Bonus Track O5zgF9JECGE",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Whats Poppin (Remix) [feat. DaBaby, Tory Lanez & Lil Wayne] [Bonus Track]",
+    "artist": "Jack Harlow",
+    "album": "Thats What They All Say",
     "dur": 228,
-    "added": 1797027232
+    "added": 1797027232,
+    "cover": "covers/Whats.Poppin.feat.DaBaby.Tory.Lanez.Lil.Wayne._Remix_._Bonus.Track_._O5zgF9JECGE_.jpg?v=5eb66cf2"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Who.You.Foolin._irYrdrEyHmw_.mp3",
-    "title": "Who You Foolin irYrdrEyHmw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Who You Foolin",
+    "artist": "Gunna",
+    "album": "Drip or Drown 2",
     "dur": 152,
-    "added": 1797027235
+    "added": 1797027235,
+    "cover": "covers/Who.You.Foolin._irYrdrEyHmw_.jpg?v=3305927f"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/why.i.love.you.-.slowed.%2B.reverb._Ipy3QMYgC-w_.mp3",
-    "title": "slowed + reverb Ipy3QMYgC-w",
+    "title": "slowed + reverb",
     "artist": "why i love you",
     "album": "Album",
     "dur": 232,
@@ -2503,7 +2686,7 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/Wish.Trippie.Mix._mBZQkzTa2uA_.mp3",
-    "title": "Wish Trippie Mix mBZQkzTa2uA",
+    "title": "Wish Trippie Mix",
     "artist": "Unknown",
     "album": "Album",
     "dur": 177,
@@ -2511,43 +2694,48 @@
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/WONDERFUL.LIFE._GoeYHFnsKmw_.mp3",
-    "title": "WONDERFUL LIFE GoeYHFnsKmw",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Wonderful Life",
+    "artist": "John Skyfield",
+    "album": "Wonderful Life",
     "dur": 171,
-    "added": 1797027242
+    "added": 1797027242,
+    "cover": "covers/WONDERFUL.LIFE._GoeYHFnsKmw_.jpg?v=88aabdd2"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/WOOPAAA._x93KaVX10lk_.mp3",
-    "title": "WOOPAAA x93KaVX10lk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "WOOPAAA",
+    "artist": "Gorilla Glue",
+    "album": "RUSSIAN TRAP HOUSE",
     "dur": 148,
-    "added": 1797027244
+    "added": 1797027244,
+    "cover": "covers/WOOPAAA._x93KaVX10lk_.jpg?v=56b8845d"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/YOSEMITE._9dm6HKE_7KI_.mp3",
-    "title": "YOSEMITE 9dm6HKE 7KI",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "YOSEMITE",
+    "artist": "Travis Scott",
+    "album": "ASTROWORLD",
     "dur": 150,
-    "added": 1797027247
+    "added": 1797027247,
+    "cover": "covers/YOSEMITE._9dm6HKE_7KI_.jpg?v=1969ea98"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ZEIT.DASS.SICH.WAS.DREHT._NDMF-foYZ3c_.mp3",
-    "title": "ZEIT DASS SICH WAS DREHT NDMF-foYZ3c",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Zeit, dass sich was dreht (Blue Lock)",
+    "artist": "Momoku & Taiiki",
+    "album": "Zeit, dass sich was dreht (Blue Lock) - Single",
     "dur": 154,
-    "added": 1797027250
+    "added": 1797027250,
+    "cover": "covers/ZEIT.DASS.SICH.WAS.DREHT._NDMF-foYZ3c_.jpg?v=85c398a5"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/ZEZE.feat.Travis.Scott.Offset._ghiSpmZu6tk_.mp3",
-    "title": "ZEZE feat Travis Scott Offset ghiSpmZu6tk",
-    "artist": "Unknown",
-    "album": "Album",
+    "title": "Zeze (feat. YungChief)",
+    "artist": "RichVeneno",
+    "album": "Zeze (feat. YungChief) - Single",
     "dur": 229,
-    "added": 1797027252
+    "added": 1797027252,
+    "cover": "covers/ZEZE.feat.Travis.Scott.Offset._ghiSpmZu6tk_.jpg?v=2cc402ed"
   },
   {
     "file": "https://github.com/Honorowy/Muzyka/releases/download/muzyka-1/_7wDkrVU8qlE_.mp3",
