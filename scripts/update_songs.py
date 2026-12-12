@@ -6,7 +6,7 @@ Workflow zapisuje listę plików z wydań do assets.json, a ten skrypt:
   1. dopisuje nowe pliki z wydań (tagi ID3) i usuwa wpisy bez pliku;
      starsze pliki z folderu songs/ nadal działają (stary sposób),
   2. wykonawcę bierze z tagów, a gdy ich brak - z nazwy pliku "Wykonawca - Tytuł.mp3",
-  3. stosuje poprawki wykonawców z artists.json,
+  3. stosuje poprawki z artists.json (artist/title/album) - zawsze wygrywają,
   4. dopisuje czas trwania (`dur`) i datę dodania (`added`),
   5. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
      z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
@@ -50,7 +50,7 @@ ASSETS_JSON = "assets.json"      # lista plików z wydań (robi ją workflow)
 CACHE_DIR = ".asset_cache"       # tu lądują pobrane nowe pliki (nie trafia do repozytorium)
 DONE_JSON = f"{COVERS_DIR}/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 REPORT = "covers_report.txt"
-DONE_VER = "v3"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
+DONE_VER = "v4"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
 ONLY_KNOWN_ARTIST = True  # dopasowanie po samym tytule bywa błędne
 EXTS = (".mp3",)
 KEY_ORDER = ["file", "title", "artist", "album", "dur", "added", "cover"]
@@ -204,7 +204,7 @@ def deezer(term):
     time.sleep(0.3)
     return [{"title": r["title"], "artist": r["artist"]["name"], "src": "Deezer",
              "album": r["album"].get("title"),
-             "dur": r.get("duration") or 0,
+             "dur": r.get("duration") or 0, "rank": r.get("rank") or 0,
              "art": r["album"].get("cover_big") or r["album"].get("cover_medium")}
             for r in res if r.get("album")]
 
@@ -238,29 +238,47 @@ def pick(cands, title, artist):
     return best[1] if best else None
 
 
+# dopiski z YouTube, które nie są częścią tytułu
+NOISE = re.compile(r"\b(?:official\s+(?:music\s+)?(?:audio|video|lyric\s+video)|explicit\s+version|"
+                   r"bonus\s+track|remastered|lyrics?|hd|audio)\b", re.I)
+# wersje, których nie chcemy (covery, instrumentale, przeróbki)
+BAD = re.compile(r"instrumental|karaoke|8[- ]?bit|piano|nightcore|slowed|sped up|speed up|tribute|"
+                 r"originally performed|made famous|lullaby|meditation|arrangement|\b8d\b|chiptune|"
+                 r"gamechops|cover|remix|\blive\b|acoustic|radio edit|workout|study|relax|orchestra", re.I)
+
+
+def strip_noise(t):
+    return re.sub(r"\s+", " ", NOISE.sub(" ", t)).strip()
+
+
 def core(t):
-    """Tytuł bez dopisku feat. i nawiasów, do porównań."""
-    return norm(re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", t, flags=re.I))
+    """Tytuł bez dopisku feat., nawiasów i dopisków z YouTube, do porównań."""
+    t = re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", strip_noise(t), flags=re.I)
+    return norm(t)
 
 
-def find_by_duration(title, dur, tol=4):
-    """Wykonawca nieznany: tytuł musi się zgadzać, a czas trwania różnić o najwyżej `tol` sekund."""
-    clean = re.sub(r"\(.*?\)|\[.*?\]", "", title).strip()
+def find_by_duration(title, dur, tol=3, top=10):
+    """Wykonawca nieznany: tytuł musi się zgadzać, czas trwania różnić o najwyżej `tol` s,
+    a wynik być wśród `top` pierwszych trafień. Covery, instrumentale i przeróbki odpadają."""
+    clean = re.sub(r"\(.*?\)|\[.*?\]", "", strip_noise(title)).strip()
     want = core(title)
     if len(want) < 3:
         return None
     stripped = re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", clean, flags=re.I).strip()
     queries = [clean] + ([stripped] if stripped and stripped != clean else [])
+    file_bad = bool(BAD.search(title))
     for source in (itunes, deezer):
         best = None
         for term in queries:
-            for c in source(term):
+            for i, c in enumerate(source(term)[:top]):
                 if not c["art"] or not c.get("dur") or core(c["title"]) != want:
                     continue
-                d = abs(c["dur"] - dur)
-                if d > tol:
+                if abs(c["dur"] - dur) > tol:
                     continue
-                score = (2 if ALT.search(c["title"]) else 0, d)
+                if not file_bad and BAD.search(f"{c['title']} {c.get('album') or ''} {c['artist']}"):
+                    continue
+                # wyżej w wynikach (a w Deezerze popularniejszy) = lepiej
+                score = (-c.get("rank", 0), i) if source is deezer else (0, i)
                 if best is None or score < best[0]:
                     best = (score, c)
             if best:
@@ -395,13 +413,37 @@ for e in songs:
     if is_url(e["file"]) and (e.get("title"), e.get("artist")) == split_name(legacy_title(e["file"]), "Unknown"):
         e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
 
-# wykonawcy z artists.json (tylko tam, gdzie jest jeszcze "Unknown")
+# jednorazowo: wpisy zgadnięte starszą, mniej dokładną wersją wracają do "bez wykonawcy"
+RESET_MARK = "v4|reset"
+if RESET_MARK not in done:
+    guessed = set()
+    try:
+        with open(REPORT, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("ZGADNIĘTO "):
+                    guessed.add(line[len("ZGADNIĘTO "):].split("  ->")[0].strip())
+    except FileNotFoundError:
+        pass
+    n_reset = 0
+    for e in songs:
+        if entry_name(e["file"]) not in guessed:
+            continue
+        e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
+        e["album"] = "Album"
+        c = e.pop("cover", None)
+        if c and cover_path(c) == f"{COVERS_DIR}/{entry_name(e['file'])}.jpg" and os.path.exists(cover_path(c)):
+            os.remove(cover_path(c))
+        n_reset += 1
+    done.add(RESET_MARK)
+    print(f"Zresetowano wcześniej zgadnięte wpisy: {n_reset}")
+
+# poprawki ręczne z artists.json zawsze wygrywają (także nad zgadniętymi automatycznie)
 for e in songs:
     ov = override(e)
-    if ov and "artist" in ov and e.get("artist", "Unknown") in ("", "Unknown"):
-        e["artist"] = ov["artist"]
-        if "title" in ov and e.get("title") == default_title(e["file"]):
-            e["title"] = ov["title"]
+    if ov:
+        for k in ("artist", "title", "album"):
+            if ov.get(k):
+                e[k] = ov[k]
 
 # nadal bez wykonawcy, a nazwa pliku to "Wykonawca - Tytuł": rozdziel
 for e in songs:
