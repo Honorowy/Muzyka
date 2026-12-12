@@ -6,7 +6,8 @@ Workflow zapisuje listę plików z wydań do assets.json, a ten skrypt:
   1. dopisuje nowe pliki z wydań (tagi ID3) i usuwa wpisy bez pliku;
      starsze pliki z folderu songs/ nadal działają (stary sposób),
   2. wykonawcę bierze z tagów, a gdy ich brak - z nazwy pliku "Wykonawca - Tytuł.mp3",
-  3. stosuje poprawki z artists.json (artist/title/album) - zawsze wygrywają,
+  3. stosuje poprawki z artists.json (artist/title/album) - zawsze wygrywają;
+     skrypt sam dopisuje tam zgadnięte utwory i miejsca do uzupełnienia (nie rusza istniejących wpisów),
   4. dopisuje czas trwania (`dur`) i datę dodania (`added`),
   5. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
      z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
@@ -327,6 +328,9 @@ def duration(path):
 
 existing = {s["file"]: s for s in load_json(SONGS_JSON, [])}
 artists = load_json(ARTISTS_JSON, {})
+if not isinstance(artists, dict):
+    artists = {}
+auto_found = {}  # file -> (artist, title) zgadnięte w tym przebiegu
 done = set(load_json(DONE_JSON, []))
 assets = load_json(ASSETS_JSON, [])
 asset_by_url = {a["url"]: a for a in assets}
@@ -349,10 +353,13 @@ def alive(f):
     return os.path.exists(f)
 
 
+def base_name(file):
+    return urllib.parse.unquote(os.path.basename(urllib.parse.urlparse(file).path))
+
+
 def override(e):
     """Wpis z artists.json: kluczem może być adres/ścieżka z songs.json albo sama nazwa pliku."""
-    base = urllib.parse.unquote(os.path.basename(urllib.parse.urlparse(e["file"]).path))
-    return artists.get(e["file"]) or artists.get(base)
+    return artists.get(e["file"]) or artists.get(base_name(e["file"]))
 
 
 # zachowaj istniejące wpisy (z Twoimi poprawkami), usuń te bez pliku
@@ -490,6 +497,7 @@ if ONLINE:
             if r:
                 old_title = e["title"]
                 e["artist"], e["title"] = r["artist"], r["title"]
+                auto_found[e["file"]] = (e["artist"], e["title"])
                 if e.get("album", "") in GENERIC_ALBUM and r.get("album"):
                     e["album"] = r["album"]
                 if not e.get("cover") and r.get("art"):
@@ -551,6 +559,27 @@ for e in songs:
         e["cover"] = cover_url(e["cover"])
     out.append({k: e[k] for k in KEY_ORDER if k in e} |
                {k: v for k, v in e.items() if k not in KEY_ORDER})
+
+# artists.json: dopisz zgadnięte utwory oraz puste miejsca do uzupełnienia.
+# Istniejących wpisów nie ruszamy - Twoje poprawki są bezpieczne.
+added_ov = 0
+for e in out:
+    key = base_name(e["file"])
+    if key in artists or e["file"] in artists:
+        continue
+    if e["file"] in auto_found:
+        artists[key] = {"artist": e["artist"], "title": e["title"]}
+        # to dopasowanie już sprawdzone - nie szukaj okładki drugi raz
+        done.add(f'{DONE_VER}|{e["file"]}|{e["artist"]}|{e["title"]}')
+        added_ov += 1
+    elif e.get("artist", "Unknown") in ("", "Unknown"):
+        artists[key] = {"artist": "", "title": e["title"]}  # uzupełnij "artist"
+        added_ov += 1
+if added_ov:
+    with open(ARTISTS_JSON, "w", encoding="utf-8") as f:
+        json.dump(artists, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Dopisano do {ARTISTS_JSON}: {added_ov}")
 
 with open(SONGS_JSON, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
