@@ -11,6 +11,8 @@ Workflow zapisuje listę plików z wydań do assets.json, a ten skrypt:
   5. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
      z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
   6. dopisuje do adresu okładki wersję (`covers/x.jpg?v=<hash>`).
+  7. utwory bez wykonawcy rozpoznaje po tytule i czasie trwania (iTunes, Deezer);
+     takie dopasowania trafiają do covers_report.txt jako ZGADNIĘTO - warto je przejrzeć.
 
 Użycie:  python scripts/update_songs.py [--no-online]
 Wymaga:  pip install mutagen pillow
@@ -83,10 +85,25 @@ def entry_name(file):
     return stem(file)
 
 
+# GitHub zamienia w nazwach "[kod]" na "_kod_" (kod z YouTube = 11 znaków) - obcinamy go
+YT_ID = re.compile(r"[._\s]*_[A-Za-z0-9_-]{11}_$")
+
+
+def legacy_title(file):
+    """Tytuł wyliczany starą metodą (z kodem YouTube) - do rozpoznania wpisów, których nikt nie poprawiał."""
+    n = entry_name(file)
+    if is_url(file):
+        n = re.sub(r"\s+", " ", n.replace(".", " ").replace("_", " ")).strip()
+    return n
+
+
 def default_title(file):
     """Tytuł, gdy brak tagów. GitHub zamienia spacje w nazwach plików na kropki - cofamy to."""
     n = entry_name(file)
     if is_url(file):
+        cut = YT_ID.sub("", n)
+        if cut.strip("._ "):
+            n = cut
         n = re.sub(r"\s+", " ", n.replace(".", " ").replace("_", " ")).strip()
     return n
 
@@ -177,6 +194,7 @@ def itunes(term):
     time.sleep(3)  # limit API: ok. 20 zapytań na minutę
     return [{"title": r["trackName"], "artist": r["artistName"], "src": "iTunes",
              "album": r.get("collectionName"),
+             "dur": (r.get("trackTimeMillis") or 0) / 1000,
              "art": r["artworkUrl100"].replace("100x100bb", "300x300bb")} for r in res]
 
 
@@ -186,6 +204,7 @@ def deezer(term):
     time.sleep(0.3)
     return [{"title": r["title"], "artist": r["artist"]["name"], "src": "Deezer",
              "album": r["album"].get("title"),
+             "dur": r.get("duration") or 0,
              "art": r["album"].get("cover_big") or r["album"].get("cover_medium")}
             for r in res if r.get("album")]
 
@@ -217,6 +236,37 @@ def pick(cands, title, artist):
         if best is None or penalty < best[0]:
             best = (penalty, c)
     return best[1] if best else None
+
+
+def core(t):
+    """Tytuł bez dopisku feat. i nawiasów, do porównań."""
+    return norm(re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", t, flags=re.I))
+
+
+def find_by_duration(title, dur, tol=4):
+    """Wykonawca nieznany: tytuł musi się zgadzać, a czas trwania różnić o najwyżej `tol` sekund."""
+    clean = re.sub(r"\(.*?\)|\[.*?\]", "", title).strip()
+    want = core(title)
+    if len(want) < 3:
+        return None
+    stripped = re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", clean, flags=re.I).strip()
+    queries = [clean] + ([stripped] if stripped and stripped != clean else [])
+    for source in (itunes, deezer):
+        best = None
+        for term in queries:
+            for c in source(term):
+                if not c["art"] or not c.get("dur") or core(c["title"]) != want:
+                    continue
+                d = abs(c["dur"] - dur)
+                if d > tol:
+                    continue
+                score = (2 if ALT.search(c["title"]) else 0, d)
+                if best is None or score < best[0]:
+                    best = (score, c)
+            if best:
+                break
+        if best:
+            return best[1]
 
 
 def find(title, artist):
@@ -340,6 +390,11 @@ if drop:
     print(f"Połączono z wydaniem (usunięto duplikaty): {len(drop)}")
 songs = [e for e in songs if id(e) not in drop]
 
+# wpisy z wydań, których nikt nie poprawiał, a mają w tytule kod YouTube: wylicz tytuł od nowa
+for e in songs:
+    if is_url(e["file"]) and (e.get("title"), e.get("artist")) == split_name(legacy_title(e["file"]), "Unknown"):
+        e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
+
 # wykonawcy z artists.json (tylko tam, gdzie jest jeszcze "Unknown")
 for e in songs:
     ov = override(e)
@@ -381,6 +436,35 @@ for e in songs:
 # okładki i albumy: potem z internetu
 report = []
 if ONLINE:
+    # a) bez wykonawcy: rozpoznaj po tytule + czasie trwania
+    for e in songs:
+        if e.get("artist", "Unknown") not in ("", "Unknown") or not e.get("dur"):
+            continue
+        key = f'{DONE_VER}|T|{e["file"]}|{e["title"]}'
+        if key in done:
+            continue
+        try:
+            r = find_by_duration(e["title"], e["dur"])
+            if r:
+                old_title = e["title"]
+                e["artist"], e["title"] = r["artist"], r["title"]
+                if e.get("album", "") in GENERIC_ALBUM and r.get("album"):
+                    e["album"] = r["album"]
+                if not e.get("cover") and r.get("art"):
+                    out = f"{COVERS_DIR}/{entry_name(e['file'])}.jpg"
+                    save_cover_image(get(r["art"]), out)
+                    e["cover"] = out
+                report.append(f"ZGADNIĘTO {entry_name(e['file'])}  ->  {r['artist']} - {r['title']}"
+                              f"  [{r['src']}, różnica czasu {abs(r['dur'] - e['dur']):.0f} s]")
+            else:
+                report.append(f"NIE ROZPOZNANO {entry_name(e['file'])}")
+            done.add(key)
+        except Exception as ex:
+            report.append(f"BŁĄD     {entry_name(e['file'])}  ({ex})")
+            time.sleep(5)
+        print(report[-1])
+
+    # b) znany wykonawca: okładka i album
     for e in songs:
         title, artist = guess(e)
         ov = override(e)
