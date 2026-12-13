@@ -51,7 +51,7 @@ ASSETS_JSON = "assets.json"      # lista plików z wydań (robi ją workflow)
 CACHE_DIR = ".asset_cache"       # tu lądują pobrane nowe pliki (nie trafia do repozytorium)
 DONE_JSON = f"{COVERS_DIR}/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 REPORT = "covers_report.txt"
-DONE_VER = "v4"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
+DONE_VER = "v5"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
 ONLY_KNOWN_ARTIST = True  # dopasowanie po samym tytule bywa błędne
 EXTS = (".mp3",)
 KEY_ORDER = ["file", "title", "artist", "album", "dur", "added", "cover"]
@@ -258,9 +258,10 @@ def core(t):
     return norm(t)
 
 
-def find_by_duration(title, dur, tol=3, top=10):
-    """Wykonawca nieznany: tytuł musi się zgadzać, czas trwania różnić o najwyżej `tol` s,
-    a wynik być wśród `top` pierwszych trafień. Covery, instrumentale i przeróbki odpadają."""
+def find_by_duration(title, dur, tol=3):
+    """Wykonawca nieznany: tytuł musi się zgadzać, a czas trwania różnić o najwyżej `tol` s.
+    Covery, instrumentale i przeróbki odpadają. Z pasujących Deezer daje najpopularniejszy
+    (oryginał, nie cover), a dopiero gdy go brak, szukamy wśród najlepszych trafień iTunes."""
     clean = re.sub(r"\(.*?\)|\[.*?\]", "", strip_noise(title)).strip()
     want = core(title)
     if len(want) < 3:
@@ -268,24 +269,27 @@ def find_by_duration(title, dur, tol=3, top=10):
     stripped = re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", clean, flags=re.I).strip()
     queries = [clean] + ([stripped] if stripped and stripped != clean else [])
     file_bad = bool(BAD.search(title))
-    for source in (itunes, deezer):
-        best = None
-        for term in queries:
-            for i, c in enumerate(source(term)[:top]):
-                if not c["art"] or not c.get("dur") or core(c["title"]) != want:
-                    continue
-                if abs(c["dur"] - dur) > tol:
-                    continue
-                if not file_bad and BAD.search(f"{c['title']} {c.get('album') or ''} {c['artist']}"):
-                    continue
-                # wyżej w wynikach (a w Deezerze popularniejszy) = lepiej
-                score = (-c.get("rank", 0), i) if source is deezer else (0, i)
-                if best is None or score < best[0]:
-                    best = (score, c)
-            if best:
-                break
+
+    def ok(c):
+        if not c["art"] or not c.get("dur") or core(c["title"]) != want:
+            return False
+        if abs(c["dur"] - dur) > tol:
+            return False
+        if not file_bad and BAD.search(f"{c['title']} {c.get('album') or ''} {c['artist']}"):
+            return False
+        return True
+
+    best = None
+    for term in queries:
+        for c in deezer(term):
+            if ok(c) and (best is None or c.get("rank", 0) > best.get("rank", 0)):
+                best = c
         if best:
-            return best[1]
+            return best
+    for term in queries:
+        for c in itunes(term)[:5]:
+            if ok(c):
+                return c
 
 
 def find(title, artist):
@@ -421,7 +425,7 @@ for e in songs:
         e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
 
 # jednorazowo: wpisy zgadnięte starszą, mniej dokładną wersją wracają do "bez wykonawcy"
-RESET_MARK = "v4|reset"
+RESET_MARK = "v5|reset"
 if RESET_MARK not in done:
     guessed = set()
     try:
