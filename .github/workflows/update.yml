@@ -2,10 +2,13 @@ name: Update library
 
 # Utwory MP3 leżą w wydaniach (Releases) - bez limitu 1 GB.
 # Workflow odświeża songs.json i okładki po:
+#  - co 6 godzin (sam wykrywa nowe pliki w wydaniach),
 #  - opublikowaniu / edycji wydania z plikami MP3,
 #  - zmianie skryptów i artists.json,
 #  - ręcznym uruchomieniu (Actions -> Update library -> Run workflow).
 on:
+  schedule:
+    - cron: '23 */6 * * *'   # co 6 godzin sprawdza, czy w wydaniach są nowe pliki
   release:
     types: [published, edited]
   push:
