@@ -7,11 +7,37 @@ struct SongsTab: View {
     @EnvironmentObject var lib: LibraryStore
     @State private var importing = false
     @State private var showSettings = false
+    @State private var mode = 0
+
+    private var shown: [Track] {
+        switch mode {
+        case 1: return lib.newestTracks()
+        case 2: return lib.recentTracks()
+        default: return lib.sorted(lib.tracks, tab: "songs")
+        }
+    }
+
+    private var emptyText: String {
+        switch mode {
+        case 1: return "Brak utworów."
+        case 2: return "Nic jeszcze nie odtwarzałeś."
+        default: return "Biblioteka jest pusta.\nDotknij + i wybierz pliki MP3."
+        }
+    }
 
     var body: some View {
         NavigationStack {
-            TrackList(tracks: lib.sorted(lib.tracks, tab: "songs"), tab: "songs",
-                      emptyText: "Biblioteka jest pusta.\nDotknij + i wybierz pliki MP3.")
+            VStack(spacing: 0) {
+                Picker("Widok", selection: $mode) {
+                    Text("Wszystkie").tag(0)
+                    Text("Dodane").tag(1)
+                    Text("Odtwarzane").tag(2)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                TrackList(tracks: shown, tab: mode == 0 ? "songs" : "recent", emptyText: emptyText)
+            }
                 .navigationTitle("Utwory")
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
@@ -37,6 +63,9 @@ struct SettingsView: View {
     @EnvironmentObject var lib: LibraryStore
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
+    @State private var backupURL: URL?
+    @State private var importing = false
+    @AppStorage("expiryReminder") private var reminder = false
 
     var body: some View {
         NavigationStack {
@@ -47,20 +76,102 @@ struct SettingsView: View {
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                }
-                Section {
                     Button("Przywróć domyślny") { text = Config.defaultBase }
+                }
+
+                Section(header: Text("Odtwarzanie"),
+                        footer: Text("Wyrównanie głośności działa tylko dla utworów pobranych offline.")) {
+                    Toggle("Płynne wyciszanie i wejście utworów", isOn: $lib.fadeOn)
+                    Toggle("Wyrównanie głośności", isOn: $lib.normalize)
+                }
+
+                Section(header: Text("Tryb offline"),
+                        footer: Text("Automatyczne pobieranie zatrzymuje się po osiągnięciu limitu.")) {
+                    Toggle("Pobieraj ulubione automatycznie", isOn: $lib.autoFavs)
+                    Toggle("Zapamiętuj odtworzone utwory", isOn: $lib.autoPlayed)
+                    Stepper(value: $lib.autoLimitMB, in: 500...20000, step: 500) {
+                        Text("Limit: " + String(format: "%.1f", Double(lib.autoLimitMB) / 1000) + " GB")
+                    }
+                }
+
+                Section(header: Text("Podpis aplikacji")) {
+                    if let d = Expiry.date {
+                        Text("Wygasa: " + d.formatted(date: .abbreviated, time: .shortened))
+                        if let n = Expiry.daysLeft() { Text("Pozostało dni: \(max(n, 0))") }
+                        Toggle("Przypomnij dzień przed wygaśnięciem", isOn: $reminder)
+                            .onChange(of: reminder) { on in
+                                if on {
+                                    Expiry.scheduleReminder { ok in
+                                        if !ok { DispatchQueue.main.async { reminder = false } }
+                                    }
+                                }
+                            }
+                    } else {
+                        Text("Nie można odczytać daty podpisu.").foregroundStyle(.secondary)
+                    }
+                }
+
+                Section(header: Text("Kopia zapasowa"),
+                        footer: Text("Zawiera ulubione, playlisty, ręczne poprawki utworów i sortowanie.")) {
+                    Button("Utwórz kopię") { backupURL = lib.makeBackup() }
+                    if let u = backupURL {
+                        ShareLink(item: u) { Label("Zapisz lub udostępnij kopię", systemImage: "square.and.arrow.up") }
+                    }
+                    Button("Przywróć z pliku…") { importing = true }
                 }
             }
             .navigationTitle("Ustawienia")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) { Button("Anuluj") { dismiss() } }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Zapisz") { lib.setBase(text); dismiss() }
+                    Button("Gotowe") {
+                        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if !t.isEmpty, t != Config.base.absoluteString { lib.setBase(t) }
+                        dismiss()
+                    }
                 }
             }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
+                if case .success(let u) = r { lib.restoreBackup(u) }
+            }
             .onAppear { text = Config.base.absoluteString }
+        }
+    }
+}
+
+struct EditTrackView: View {
+    @EnvironmentObject var lib: LibraryStore
+    @Environment(\.dismiss) private var dismiss
+    let track: Track
+    @State private var title = ""
+    @State private var artist = ""
+    @State private var album = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section(footer: Text("Zmiany zapisują się w aplikacji i nie znikną po synchronizacji.")) {
+                    TextField("Tytuł", text: $title)
+                    TextField("Wykonawca", text: $artist)
+                    TextField("Album", text: $album)
+                }
+            }
+            .navigationTitle("Edytuj utwór")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) { Button("Anuluj") { dismiss() } }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Zapisz") {
+                        lib.updateTrack(track.id, title: title, artist: artist, album: album)
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                title = track.title
+                artist = track.artist
+                album = track.album
+            }
         }
     }
 }
@@ -132,6 +243,7 @@ struct ActionBar: View {
                     if have > 0 {
                         pill("Pobrane (\(have))", "checkmark.circle") { lib.askRemoveDownloads(tracks) }
                     }
+                    if tab != "recent" {
                     Menu {
                         ForEach(keys, id: \.self) { k in
                             Button { lib.setSort(tab, k) } label: {
@@ -145,6 +257,7 @@ struct ActionBar: View {
                             .padding(.vertical, 9)
                             .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .foregroundStyle(Color.brand)
+                    }
                     }
                 }
             }
@@ -246,6 +359,7 @@ struct TrackMenu: View {
                 Label("Usuń z playlisty „\(p.name)”", systemImage: "minus.circle")
             }
         }
+        Button { lib.editing = track } label: { Label("Edytuj dane…", systemImage: "pencil") }
         Button(role: .destructive) { lib.askRemove(track) } label: { Label("Usuń z biblioteki", systemImage: "trash") }
     }
 }
@@ -453,11 +567,21 @@ struct SearchTab: View {
     @State private var q = ""
     @State private var remote: [ITunesSong] = []
     @State private var loading = false
+    @State private var scope = 0
+
+    private func haystack(_ t: Track) -> String {
+        switch scope {
+        case 1: return t.title
+        case 2: return t.artist
+        case 3: return t.album
+        default: return t.title + " " + t.artist + " " + t.album
+        }
+    }
 
     var body: some View {
         NavigationStack {
             let s = norm(q.trimmingCharacters(in: .whitespaces))
-            let local = s.isEmpty ? [] : lib.tracks.filter { norm($0.title + " " + $0.artist + " " + $0.album).contains(s) }
+            let local = s.isEmpty ? [] : lib.tracks.filter { fuzzyContains(norm(haystack($0)), s) }
             List {
                 if s.isEmpty {
                     Text("Wpisz tytuł utworu lub wykonawcę, aby wyszukać w bibliotece i w internecie.")
@@ -504,6 +628,12 @@ struct SearchTab: View {
             .listStyle(.plain)
             .navigationTitle("Szukaj")
             .searchable(text: $q, prompt: "Utwory, wykonawcy, albumy")
+            .searchScopes($scope) {
+                Text("Wszystko").tag(0)
+                Text("Tytuł").tag(1)
+                Text("Wykonawca").tag(2)
+                Text("Album").tag(3)
+            }
             .task(id: q) {
                 let t = q.trimmingCharacters(in: .whitespaces)
                 guard t.count >= 2 else { remote = []; loading = false; return }
