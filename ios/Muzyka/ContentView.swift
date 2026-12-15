@@ -59,7 +59,12 @@ struct ContentView: View {
         } message: { c in
             if !c.message.isEmpty { Text(c.message) }
         }
+        .background(Color.clear.sheet(item: $lib.editing) { EditTrackView(track: $0) })
         .task {
+            if let n = Expiry.daysLeft(), n <= 2 {
+                lib.flash("Podpis aplikacji wygasa za \(max(n, 0)) dni. Odnów go w Sideloadly.", 6)
+            }
+            if UserDefaults.standard.bool(forKey: "expiryReminder") { Expiry.scheduleReminder { _ in } }
             await lib.sync()
         }
         .onChange(of: phase) { p in
