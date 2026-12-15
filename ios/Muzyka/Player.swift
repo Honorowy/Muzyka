@@ -18,7 +18,7 @@ struct LastPos: Codable {
     var t: Double
 }
 
-/// Osobny obiekt na czas odtwarzania, żeby listy nie przerysowywały się co 0,5 s.
+/// Osobny obiekt na czas odtwarzania, żeby listy nie przerysowywały się co 0,25 s.
 @MainActor
 final class PlaybackClock: ObservableObject {
     @Published var time = 0.0
@@ -43,13 +43,17 @@ final class PlayerStore: ObservableObject {
     @Published var showQueue = false
     @Published var tint: UIColor?
 
-    private let player = AVPlayer()
+    private let player = AVQueuePlayer()
     private var base: [String] = []
     private var timeObs: Any?
     private var statusObs: NSKeyValueObservation?
     private var itemObs: NSKeyValueObservation?
     private var sleepTask: Task<Void, Never>?
     private var lastSave = Date.distantPast
+    private var preloaded: (item: AVPlayerItem, index: Int)?
+    private var gain: Float = 1
+    private var fade: Float = 1
+    private var autoTried = Set<String>()
 
     init(lib: LibraryStore) {
         self.lib = lib
@@ -63,7 +67,7 @@ final class PlayerStore: ObservableObject {
         try? s.setCategory(.playback, mode: .default, options: [])
         try? s.setActive(true)
 
-        timeObs = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] t in
+        timeObs = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.25, preferredTimescale: 600), queue: .main) { [weak self] t in
             let sec = t.seconds
             Task { @MainActor in self?.tick(sec) }
         }
@@ -81,13 +85,15 @@ final class PlayerStore: ObservableObject {
         }
         setupRemote()
         lib.onRemoved = { [weak self] id in self?.handleRemoved(id) }
+        lib.onUpdated = { [weak self] id in self?.trackUpdated(id) }
         resume()
     }
 
     // MARK: sterowanie
 
     func play() {
-        guard current != nil else { return }
+        guard let c = current else { return }
+        if player.currentItem == nil { load(c, hold: false, at: 0); return }
         try? AVAudioSession.sharedInstance().setActive(true)
         if clock.duration > 0, clock.time >= clock.duration - 0.3 { seek(to: 0) }
         player.defaultRate = Float(rate)
@@ -100,6 +106,10 @@ final class PlayerStore: ObservableObject {
 
     func seek(to s: Double) {
         let t = max(0, s)
+        if player.currentItem == nil, let c = current {
+            load(c, hold: true, at: t)
+            return
+        }
         player.seek(to: CMTime(seconds: t, preferredTimescale: 600))
         clock.time = t
         updateNowPlaying(full: false)
@@ -164,44 +174,111 @@ final class PlayerStore: ObservableObject {
         load(t, hold: false, at: 0)
     }
 
-    private func load(_ t: Track, hold: Bool, at t0: Double) {
-        guard let url = lib.playURL(t) else {
-            lib.flash("Brak pliku audio: \(t.title)", 4)
-            return
-        }
-        current = t
-        clock.duration = t.duration
-        clock.time = t0
-        let item: AVPlayerItem
+    private func makeItem(_ t: Track, _ url: URL) -> AVPlayerItem {
         if t.src != nil, !url.isFileURL {
             // Wydania GitHuba oddają pliki jako application/octet-stream - podpowiadamy typ audio.
             let asset = AVURLAsset(url: url, options: ["AVURLAssetOutOfBandMIMETypeKey": "audio/mpeg"])
-            item = AVPlayerItem(asset: asset)
-        } else {
-            item = AVPlayerItem(url: url)
+            return AVPlayerItem(asset: asset)
         }
-        itemObs = item.observe(\.status, options: [.new]) { [weak self] it, _ in
+        return AVPlayerItem(url: url)
+    }
+
+    private func observeStatus(_ item: AVPlayerItem) -> NSKeyValueObservation {
+        item.observe(\.status, options: [.new]) { [weak self] it, _ in
             if it.status == .failed {
                 let msg = it.error?.localizedDescription ?? "nieznany błąd"
                 Task { @MainActor in self?.lib.flash("Błąd audio: \(msg)", 5) }
             }
         }
-        player.replaceCurrentItem(with: item)
+    }
+
+    private func applyVolume() {
+        player.volume = max(0, min(1, gain * fade))
+    }
+
+    private func load(_ t: Track, hold: Bool, at t0: Double) {
+        guard let url = lib.playURL(t) else {
+            lib.flash("Brak pliku audio: \(t.title)", 4)
+            return
+        }
+        cancelPreload()
+        current = t
+        clock.duration = t.duration
+        clock.time = t0
+        let item = makeItem(t, url)
+        itemObs = observeStatus(item)
+        player.removeAllItems()
+        player.insert(item, after: nil)
+        gain = lib.gain(for: t)
+        fade = (lib.fadeOn && t0 == 0) ? 0.1 : 1
+        applyVolume()
         if t0 > 0 { player.seek(to: CMTime(seconds: t0, preferredTimescale: 600)) }
         if hold { player.pause() } else { play() }
-        if t.preview == nil { Persist.store("last", LastPos(id: t.id, t: t0)) }
+        if t.preview == nil {
+            Persist.store("last", LastPos(id: t.id, t: t0))
+            if !hold { lib.noteRecent(t.id) }
+        }
         updateTint(t)
         updateNowPlaying(full: true)
+        lib.analyzeLoudness(t)
+    }
+
+    // MARK: wczytywanie następnego utworu z wyprzedzeniem
+
+    private func preloadNext() {
+        let i = qi + 1
+        guard preloaded == nil, i < queue.count, let t = lib.byId[queue[i]],
+              let url = lib.playURL(t), let cur = player.currentItem else { return }
+        let item = makeItem(t, url)
+        player.insert(item, after: cur)
+        preloaded = (item: item, index: i)
+    }
+
+    private func cancelPreload() {
+        if let p = preloaded { player.remove(p.item) }
+        preloaded = nil
+    }
+
+    /// Kolejka zadziałała sama (następny utwór już gra) - aktualizujemy tylko stan aplikacji.
+    private func adopt(_ t: Track, index: Int, item: AVPlayerItem) {
+        qi = index
+        current = t
+        clock.time = 0
+        clock.duration = t.duration
+        itemObs = observeStatus(item)
+        gain = lib.gain(for: t)
+        fade = lib.fadeOn ? 0.1 : 1
+        applyVolume()
+        saveQueue()
+        if t.preview == nil {
+            Persist.store("last", LastPos(id: t.id, t: 0))
+            lib.noteRecent(t.id)
+        }
+        updateTint(t)
+        updateNowPlaying(full: true)
+        lib.analyzeLoudness(t)
     }
 
     private func ended() {
         guard current != nil else { return }
         if sleepAtEnd {
             sleepAtEnd = false
+            cancelPreload()
             lib.flash("Timer: zatrzymano")
             return
         }
-        if repeatMode == 2 { seek(to: 0); play(); return }
+        if repeatMode == 2 {
+            cancelPreload()
+            if let c = current { load(c, hold: false, at: 0) }
+            return
+        }
+        if let p = preloaded {
+            preloaded = nil
+            if player.currentItem === p.item, p.index < queue.count, let t = lib.byId[queue[p.index]] {
+                adopt(t, index: p.index, item: p.item)
+                return
+            }
+        }
         next(auto: true)
     }
 
@@ -247,14 +324,16 @@ final class PlayerStore: ObservableObject {
     }
 
     private func qSet() {
+        cancelPreload()
         base = shuffle ? base.filter { queue.contains($0) } : queue
         saveQueue()
     }
 
     private func handleRemoved(_ id: String) {
+        cancelPreload()
         if current?.id == id {
             player.pause()
-            player.replaceCurrentItem(with: nil)
+            player.removeAllItems()
             current = nil
             queue = []; base = []; qi = -1
             showNowPlaying = false
@@ -269,9 +348,17 @@ final class PlayerStore: ObservableObject {
         saveQueue()
     }
 
+    private func trackUpdated(_ id: String) {
+        if let c = current, c.id == id, let t = lib.byId[id] {
+            current = t
+            updateNowPlaying(full: true)
+        }
+    }
+
     // MARK: tryby
 
     func toggleShuffle() {
+        cancelPreload()
         shuffle.toggle()
         if let c = current, !queue.isEmpty, qi >= 0 {
             if shuffle {
@@ -291,6 +378,7 @@ final class PlayerStore: ObservableObject {
 
     func cycleRepeat() {
         repeatMode = (repeatMode + 1) % 3
+        if repeatMode == 2 { cancelPreload() }
         savePrefs()
     }
 
@@ -321,6 +409,7 @@ final class PlayerStore: ObservableObject {
     func sleepAfterTrack() {
         setSleep(minutes: nil)
         sleepAtEnd = true
+        cancelPreload()
         lib.flash("Zatrzymam po tym utworze")
     }
 
@@ -358,19 +447,52 @@ final class PlayerStore: ObservableObject {
     // MARK: zdarzenia odtwarzacza
 
     private func tick(_ s: Double) {
-        guard current != nil else { return }
+        guard let cur = current else { return }
         if s.isFinite { clock.time = s }
         if let d = player.currentItem?.duration.seconds, d.isFinite, d > 0 {
             if abs(clock.duration - d) > 0.5 { clock.duration = d }
-            if let c = current, c.duration == 0, c.preview == nil {
-                lib.setDuration(c.id, d)
+            if cur.duration == 0, cur.preview == nil {
+                lib.setDuration(cur.id, d)
                 current?.duration = d
             }
         }
+
+        // płynne wyciszanie na końcu i wejście na początku utworu
+        var f: Float = 1
+        if lib.fadeOn, clock.duration > 8 {
+            let left = clock.duration - clock.time
+            if left < 3 { f = Float(max(0.05, left / 3)) }
+            else if clock.time < 2 { f = Float(max(0.1, clock.time / 2)) }
+        }
+        if abs(f - fade) > 0.02 || (f == 1 && fade != 1) {
+            fade = f
+            applyVolume()
+        }
+
+        // wyrównanie głośności (po zakończeniu analizy pliku)
+        let g = lib.normalize ? lib.gain(for: cur) : 1
+        if g != gain {
+            gain = g
+            applyVolume()
+        }
+
+        // następny utwór ładuje się z wyprzedzeniem
+        if preloaded == nil, !sleepAtEnd, repeatMode != 2, qi >= 0, qi + 1 < queue.count,
+           clock.duration > 0, clock.duration - clock.time < 20 {
+            preloadNext()
+        }
+
+        // odtworzone utwory zapamiętywane offline
+        if lib.autoPlayed, clock.time > 15, cur.src != nil, !autoTried.contains(cur.id),
+           let t = lib.byId[cur.id], t.localFile == nil {
+            autoTried.insert(cur.id)
+            lib.silentDownload(t)
+        }
+
         let n = Date()
         if n.timeIntervalSince(lastSave) > 3 {
             lastSave = n
-            if let c = current, c.preview == nil { Persist.store("last", LastPos(id: c.id, t: clock.time)) }
+            if cur.preview == nil { Persist.store("last", LastPos(id: cur.id, t: clock.time)) }
         }
     }
 
