@@ -13,6 +13,25 @@ struct Track: Identifiable, Codable, Hashable {
     var coverFile: String? = nil // okładka z ID3 zapisana lokalnie
     var localFile: String? = nil // pobrany plik audio (tryb offline)
     var preview: String? = nil  // URL podglądu z iTunes (nie zapisuje się w bibliotece)
+    var userEdited: Bool? = nil // dane poprawione ręcznie w aplikacji - synchronizacja ich nie nadpisuje
+}
+
+struct TrackEdit: Codable {
+    var id: String
+    var title: String
+    var artist: String
+    var album: String
+}
+
+/// Kopia zapasowa: ulubione, playlisty, ręczne poprawki, sortowanie, historia.
+struct Backup: Codable {
+    var version = 1
+    var favs: [String]
+    var playlists: [Playlist]
+    var sorts: [String: String]
+    var removed: [String]
+    var edits: [TrackEdit]
+    var recent: [String]
 }
 
 struct Playlist: Identifiable, Codable, Hashable {
