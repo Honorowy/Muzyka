@@ -62,14 +62,36 @@ final class LibraryStore: ObservableObject {
     @Published var namePrompt: NamePrompt?
     @Published var confirm: ConfirmPrompt?
     @Published var storageText = ""
+    @Published var editing: Track?
+    @Published private(set) var recent: [String] = []
+    @Published var autoFavs: Bool = UserDefaults.standard.bool(forKey: "autoFavs") {
+        didSet { UserDefaults.standard.set(autoFavs, forKey: "autoFavs") }
+    }
+    @Published var autoPlayed: Bool = UserDefaults.standard.bool(forKey: "autoPlayed") {
+        didSet { UserDefaults.standard.set(autoPlayed, forKey: "autoPlayed") }
+    }
+    @Published var fadeOn: Bool = UserDefaults.standard.bool(forKey: "fadeOn") {
+        didSet { UserDefaults.standard.set(fadeOn, forKey: "fadeOn") }
+    }
+    @Published var normalize: Bool = UserDefaults.standard.bool(forKey: "normalize") {
+        didSet { UserDefaults.standard.set(normalize, forKey: "normalize") }
+    }
+    @Published var autoLimitMB: Int = (UserDefaults.standard.object(forKey: "autoLimitMB") as? Int) ?? 2000 {
+        didSet { UserDefaults.standard.set(autoLimitMB, forKey: "autoLimitMB") }
+    }
 
     private(set) var byId: [String: Track] = [:]
     var onRemoved: ((String) -> Void)?
+    var onUpdated: ((String) -> Void)?
 
     private var removedSrc: [String] = []
     private var dlTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
     private var syncing = false
+    private var gains: [String: Float] = [:]
+    private var analyzing = Set<String>()
+    private var silentQueue: [Track] = []
+    private var silentRunning = false
     private let libFile = Dirs.root.appendingPathComponent("library.json")
 
     init() {
@@ -81,6 +103,8 @@ final class LibraryStore: ObservableObject {
         playlists = Persist.load("playlists", [Playlist]())
         sorts = Persist.load("sorts", [String: String]())
         removedSrc = Persist.load("removed", [String]())
+        recent = Persist.load("recent", [String]())
+        gains = Persist.load("gains", [String: Float]())
         refreshStorage()
     }
 
@@ -141,7 +165,12 @@ final class LibraryStore: ObservableObject {
     func isFav(_ t: Track) -> Bool { favs.contains(t.id) }
 
     func toggleFav(_ t: Track) {
-        if let i = favs.firstIndex(of: t.id) { favs.remove(at: i) } else { favs.append(t.id) }
+        if let i = favs.firstIndex(of: t.id) {
+            favs.remove(at: i)
+        } else {
+            favs.append(t.id)
+            if autoFavs { silentDownload(t) }
+        }
         Persist.store("favs", favs)
     }
 
@@ -329,9 +358,11 @@ final class LibraryStore: ObservableObject {
                 var t = list[i]
                 var u = false
                 if t.cover != s.cover { t.cover = s.cover; u = true }
-                if let v = s.title, !v.isEmpty, t.title != v { t.title = v; u = true }
-                if let v = s.album, !v.isEmpty, t.album != v { t.album = v; u = true }
-                if t.artist != artist { t.artist = artist; u = true }
+                if t.userEdited != true {
+                    if let v = s.title, !v.isEmpty, t.title != v { t.title = v; u = true }
+                    if let v = s.album, !v.isEmpty, t.album != v { t.album = v; u = true }
+                    if t.artist != artist { t.artist = artist; u = true }
+                }
                 if let v = s.dur, v > 0, t.duration != v { t.duration = v; u = true }
                 if let v = s.added, t.added != v { t.added = v; u = true }
                 if t.order != ord { t.order = ord; u = true }
@@ -353,6 +384,9 @@ final class LibraryStore: ObservableObject {
         if changed {
             tracks = list
             commit()
+        }
+        if autoFavs {
+            for t in tracks where favs.contains(t.id) { silentDownload(t) }
         }
         let urls = tracks.compactMap { coverSource($0) }.filter { !$0.isFileURL }
         if !urls.isEmpty {
@@ -481,6 +515,158 @@ final class LibraryStore: ObservableObject {
         else if fail > 0 { flash("Pobrano \(done) z \(todo.count), błędy: \(fail)", 3) }
         else { flash("Pobrano \(nSongs(done))") }
         refreshStorage()
+    }
+
+    // MARK: historia, ostatnio dodane, edycja
+
+    func noteRecent(_ id: String) {
+        recent.removeAll { $0 == id }
+        recent.insert(id, at: 0)
+        if recent.count > 60 { recent.removeLast(recent.count - 60) }
+        Persist.store("recent", recent)
+    }
+
+    func recentTracks() -> [Track] { recent.compactMap { byId[$0] } }
+
+    func newestTracks() -> [Track] {
+        let s = tracks.sorted {
+            if $0.added != $1.added { return $0.added > $1.added }
+            return $0.order > $1.order
+        }
+        return Array(s.prefix(50))
+    }
+
+    func updateTrack(_ id: String, title: String, artist: String, album: String) {
+        guard let i = tracks.firstIndex(where: { $0.id == id }) else { return }
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let a = artist.trimmingCharacters(in: .whitespacesAndNewlines)
+        let al = album.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty { tracks[i].title = t }
+        if !a.isEmpty { tracks[i].artist = a }
+        if !al.isEmpty { tracks[i].album = al }
+        tracks[i].userEdited = true
+        commit()
+        onUpdated?(id)
+    }
+
+    // MARK: automatyczne pobieranie w tle (ulubione, odtworzone utwory)
+
+    func silentDownload(_ t: Track) {
+        guard t.src != nil, t.localFile == nil, !silentQueue.contains(where: { $0.id == t.id }) else { return }
+        silentQueue.append(t)
+        if silentRunning { return }
+        silentRunning = true
+        Task {
+            while !silentQueue.isEmpty {
+                let t = silentQueue.removeFirst()
+                if Self.dirSize(Dirs.audio) > Int64(autoLimitMB) * 1_000_000 {
+                    silentQueue.removeAll()
+                    break
+                }
+                guard let i = tracks.firstIndex(where: { $0.id == t.id }), tracks[i].localFile == nil,
+                      let src = t.src, let url = Config.remote(src) else { continue }
+                let name = UUID().uuidString + ".mp3"
+                let dest = Dirs.audio.appendingPathComponent(name)
+                do {
+                    try await FileDownloader().download(url, to: dest) { _ in }
+                    if let k = tracks.firstIndex(where: { $0.id == t.id }) {
+                        tracks[k].localFile = name
+                        commit()
+                    }
+                } catch {
+                    try? FileManager.default.removeItem(at: dest)
+                }
+            }
+            silentRunning = false
+            refreshStorage()
+        }
+    }
+
+    // MARK: wyrównanie głośności (dla pobranych plików)
+
+    func gain(for t: Track) -> Float { normalize ? (gains[t.id] ?? 1) : 1 }
+
+    func analyzeLoudness(_ t: Track) {
+        guard normalize, gains[t.id] == nil, !analyzing.contains(t.id), let url = localURL(t) else { return }
+        analyzing.insert(t.id)
+        let id = t.id
+        Task {
+            let db = await Task.detached(priority: .utility) { Self.loudness(url) }.value
+            analyzing.remove(id)
+            guard let db else { return }
+            // cel: -12 dBFS RMS; tylko ściszamy (maks. do ok. -9 dB)
+            let g = Float(min(1.0, pow(10.0, (-12.0 - db) / 20.0)))
+            gains[id] = max(g, 0.35)
+            Persist.store("gains", gains)
+        }
+    }
+
+    nonisolated private static func loudness(_ url: URL) -> Double? {
+        guard let f = try? AVAudioFile(forReading: url) else { return nil }
+        let fmt = f.processingFormat
+        guard let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: 32768) else { return nil }
+        var sum = 0.0
+        var count = 0.0
+        while f.framePosition < f.length {
+            do { try f.read(into: buf) } catch { break }
+            let n = Int(buf.frameLength)
+            if n == 0 { break }
+            guard let ch = buf.floatChannelData else { return nil }
+            for c in 0..<Int(fmt.channelCount) {
+                let p = ch[c]
+                var s: Float = 0
+                for i in 0..<n { s += p[i] * p[i] }
+                sum += Double(s)
+                count += Double(n)
+            }
+        }
+        guard count > 0 else { return nil }
+        let rms = (sum / count).squareRoot()
+        return rms > 0 ? 20 * log10(rms) : nil
+    }
+
+    // MARK: kopia zapasowa
+
+    func makeBackup() -> URL? {
+        let edits = tracks.filter { $0.userEdited == true }
+            .map { TrackEdit(id: $0.id, title: $0.title, artist: $0.artist, album: $0.album) }
+        let b = Backup(version: 1, favs: favs, playlists: playlists, sorts: sorts,
+                       removed: removedSrc, edits: edits, recent: recent)
+        let enc = JSONEncoder()
+        enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        guard let d = try? enc.encode(b) else { return nil }
+        let f = FileManager.default.temporaryDirectory.appendingPathComponent("Muzyka-kopia.json")
+        do { try d.write(to: f, options: .atomic) } catch { return nil }
+        return f
+    }
+
+    func restoreBackup(_ url: URL) {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        guard let d = try? Data(contentsOf: url), let b = try? JSONDecoder().decode(Backup.self, from: d) else {
+            flash("To nie jest prawidłowy plik kopii", 3)
+            return
+        }
+        favs = b.favs
+        playlists = b.playlists
+        sorts = b.sorts
+        removedSrc = b.removed
+        recent = b.recent
+        for e in b.edits {
+            if let i = tracks.firstIndex(where: { $0.id == e.id }) {
+                tracks[i].title = e.title
+                tracks[i].artist = e.artist
+                tracks[i].album = e.album
+                tracks[i].userEdited = true
+            }
+        }
+        Persist.store("favs", favs)
+        Persist.store("playlists", playlists)
+        Persist.store("sorts", sorts)
+        Persist.store("removed", removedSrc)
+        Persist.store("recent", recent)
+        commit()
+        flash("Przywrócono kopię zapasową")
     }
 
     // MARK: miejsce na dysku
