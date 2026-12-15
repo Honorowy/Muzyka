@@ -132,3 +132,42 @@ extension UIImage {
         }
     }
 }
+
+
+// MARK: - wyszukiwanie z poprawką literówek
+
+func editDistance(_ a: [Character], _ b: [Character]) -> Int {
+    if a.isEmpty { return b.count }
+    if b.isEmpty { return a.count }
+    var prev = Array(0...b.count)
+    var cur = [Int](repeating: 0, count: b.count + 1)
+    for i in 1...a.count {
+        cur[0] = i
+        for j in 1...b.count {
+            let cost = a[i - 1] == b[j - 1] ? 0 : 1
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+        }
+        swap(&prev, &cur)
+    }
+    return prev[b.count]
+}
+
+/// hay i q są już znormalizowane (norm). Każde słowo zapytania musi występować w tekście
+/// albo różnić się od któregoś słowa o 1-2 znaki (literówka).
+func fuzzyContains(_ hay: String, _ q: String) -> Bool {
+    let tokens = q.split(separator: " ").map { String($0) }
+    if tokens.isEmpty { return false }
+    let words = hay.split(separator: " ").map { String($0) }
+    for t in tokens {
+        if hay.contains(t) { continue }
+        if t.count < 4 { return false }
+        let maxD = t.count >= 7 ? 2 : 1
+        let tc = Array(t)
+        var found = false
+        for w in words where abs(w.count - t.count) <= maxD {
+            if editDistance(Array(w), tc) <= maxD { found = true; break }
+        }
+        if !found { return false }
+    }
+    return true
+}
