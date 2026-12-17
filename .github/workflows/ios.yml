@@ -54,3 +54,37 @@ jobs:
         with:
           name: build-log
           path: ios/build.log
+
+  unit-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: App icon from icon-512.png
+        run: |
+          mkdir -p ios/Muzyka/Assets.xcassets/AppIcon.appiconset
+          sips -z 1024 1024 icon-512.png --out ios/Muzyka/Assets.xcassets/AppIcon.appiconset/icon.png
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Unit tests (simulator)
+        working-directory: ios
+        shell: bash
+        run: |
+          set -o pipefail
+          DEST=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          echo "Symulator: $DEST"
+          xcodebuild test -project Muzyka.xcodeproj -scheme Muzyka \
+            -destination "id=$DEST" CODE_SIGNING_ALLOWED=NO \
+            | tee test.log | tail -n 80
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-log
+          path: ios/test.log
