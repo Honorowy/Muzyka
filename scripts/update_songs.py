@@ -12,7 +12,9 @@ Workflow zapisuje listę plików z wydań do assets.json, a ten skrypt:
   5. szuka okładek: najpierw w tagach MP3, potem w iTunes i Deezer;
      z tego samego dopasowania uzupełnia nazwę albumu, jeśli jest tylko "Album",
   6. dopisuje do adresu okładki wersję (`covers/x.jpg?v=<hash>`).
-  7. utwory bez wykonawcy rozpoznaje po tytule i czasie trwania (iTunes, Deezer);
+  7. utwory bez wykonawcy rozpoznaje po odcisku dźwięku (AcoustID, gdy jest klucz ACOUSTID_KEY),
+     a potem po tytule i czasie trwania (iTunes, Deezer); w songs.json dostają "auto": true,
+     dzięki czemu aplikacja pokazuje je w widoku "Do sprawdzenia";
      takie dopasowania trafiają do covers_report.txt jako ZGADNIĘTO - warto je przejrzeć.
 
 Użycie:  python scripts/update_songs.py [--no-online]
@@ -23,6 +25,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import unicodedata
@@ -51,12 +55,13 @@ ASSETS_JSON = "assets.json"      # lista plików z wydań (robi ją workflow)
 CACHE_DIR = ".asset_cache"       # tu lądują pobrane nowe pliki (nie trafia do repozytorium)
 DONE_JSON = f"{COVERS_DIR}/_done.json"  # sprawdzone kombinacje plik|wykonawca|tytuł
 REPORT = "covers_report.txt"
-DONE_VER = "v5"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
+DONE_VER = "v6"  # zmiana wersji = ponowne sprawdzenie utworów (np. pod kątem albumu)
 ONLY_KNOWN_ARTIST = True  # dopasowanie po samym tytule bywa błędne
 EXTS = (".mp3",)
 KEY_ORDER = ["file", "title", "artist", "album", "dur", "added", "cover"]
 ONLINE = "--no-online" not in sys.argv
 GENERIC_ALBUM = ("", "Album")
+ACOUSTID_KEY = os.environ.get("ACOUSTID_KEY", "")  # darmowy klucz z acoustid.org (opcjonalny)
 
 os.makedirs(COVERS_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -252,6 +257,52 @@ def strip_noise(t):
     return re.sub(r"\s+", " ", NOISE.sub(" ", t)).strip()
 
 
+def fingerprint(path):
+    """(czas trwania, odcisk) z fpcalc (pakiet libchromaprint-tools) albo None."""
+    try:
+        out = subprocess.run(["fpcalc", "-json", path], capture_output=True, text=True, timeout=90)
+        j = json.loads(out.stdout)
+        return int(j["duration"]), j["fingerprint"]
+    except Exception:
+        return None
+
+
+def acoustid_lookup(path, min_score=0.85):
+    """Rozpoznanie utworu po odcisku dźwięku. Zwraca słownik jak z iTunes/Deezer albo None."""
+    fp = fingerprint(path)
+    if not fp or not ACOUSTID_KEY:
+        return None
+    dur, fing = fp
+    data = urllib.parse.urlencode({"client": ACOUSTID_KEY, "meta": "recordings releasegroups",
+                                   "duration": dur, "fingerprint": fing}).encode()
+    req = urllib.request.Request("https://api.acoustid.org/v2/lookup", data=data,
+                                 headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        res = json.loads(r.read())
+    time.sleep(0.4)  # limit API: 3 zapytania na sekundę
+    best = None
+    for r in res.get("results", []):
+        score = r.get("score", 0)
+        if score < min_score:
+            continue
+        for rec in r.get("recordings", []):
+            artists_ = rec.get("artists") or []
+            if not rec.get("title") or not artists_:
+                continue
+            parts = []
+            for i, a in enumerate(artists_):
+                parts.append(a["name"])
+                if i < len(artists_) - 1:
+                    parts.append(a.get("joinphrase") or ", ")
+            groups = rec.get("releasegroups") or []
+            albums = [g for g in groups if g.get("type") == "Album"] or groups
+            cand = {"title": rec["title"], "artist": "".join(parts), "src": "AcoustID",
+                    "album": albums[0].get("title") if albums else None, "score": score}
+            if best is None or cand["score"] > best["score"]:
+                best = cand
+    return best
+
+
 def core(t):
     """Tytuł bez dopisku feat., nawiasów i dopisków z YouTube, do porównań."""
     t = re.sub(r"\s+(?:feat|ft)\.?\s.*$", "", strip_noise(t), flags=re.I)
@@ -335,6 +386,7 @@ artists = load_json(ARTISTS_JSON, {})
 if not isinstance(artists, dict):
     artists = {}
 auto_found = {}  # file -> (artist, title) zgadnięte w tym przebiegu
+artists_dirty = False
 done = set(load_json(DONE_JSON, []))
 assets = load_json(ASSETS_JSON, [])
 asset_by_url = {a["url"]: a for a in assets}
@@ -349,6 +401,24 @@ def local_file(file):
             return p if os.path.exists(p) else None
         return None
     return file if os.path.exists(file) else None
+
+
+def ensure_local(e):
+    """Plik utworu na dysku runnera; dla plików z wydań pobiera go, jeśli jeszcze go nie ma."""
+    lf = local_file(e["file"])
+    if lf:
+        return lf
+    a = asset_by_url.get(e["file"])
+    if not a:
+        return None
+    p = f"{CACHE_DIR}/{a['name']}"
+    try:
+        with open(p, "wb") as f:
+            f.write(get(a["url"]))
+        return p
+    except Exception as ex:
+        print("Nie udało się pobrać", a["name"], ex)
+        return None
 
 
 def alive(f):
@@ -425,7 +495,7 @@ for e in songs:
         e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
 
 # jednorazowo: wpisy zgadnięte starszą, mniej dokładną wersją wracają do "bez wykonawcy"
-RESET_MARK = "v5|reset"
+RESET_MARK = "v6|reset"
 if RESET_MARK not in done:
     guessed = set()
     try:
@@ -439,6 +509,12 @@ if RESET_MARK not in done:
     for e in songs:
         if entry_name(e["file"]) not in guessed:
             continue
+        okey = base_name(e["file"])
+        oldov = artists.get(okey)
+        if oldov and oldov.get("artist") == e.get("artist"):  # dopisany automatycznie, nie poprawiany
+            del artists[okey]
+            artists_dirty = True
+        e.pop("auto", None)
         e["title"], e["artist"] = split_name(default_title(e["file"]), "Unknown")
         e["album"] = "Album"
         c = e.pop("cover", None)
@@ -452,9 +528,14 @@ if RESET_MARK not in done:
 for e in songs:
     ov = override(e)
     if ov:
+        changed = False
         for k in ("artist", "title", "album"):
             if ov.get(k):
+                if e.get(k) != ov[k]:
+                    changed = True
                 e[k] = ov[k]
+        if changed:
+            e.pop("auto", None)  # ręcznie poprawione = zatwierdzone
 
 # nadal bez wykonawcy, a nazwa pliku to "Wykonawca - Tytuł": rozdziel
 for e in songs:
@@ -488,6 +569,34 @@ for e in songs:
 
 # okładki i albumy: potem z internetu
 report = []
+if ONLINE and ACOUSTID_KEY and shutil.which("fpcalc"):
+    # 0) bez wykonawcy: rozpoznaj po odcisku dźwięku (najdokładniejsze)
+    for e in songs:
+        if e.get("artist", "Unknown") not in ("", "Unknown"):
+            continue
+        key = f'{DONE_VER}|F|{e["file"]}'
+        if key in done:
+            continue
+        lf = ensure_local(e)
+        if not lf:
+            continue
+        try:
+            r = acoustid_lookup(lf)
+            if r:
+                e["artist"], e["title"] = r["artist"], r["title"]
+                if r.get("album") and e.get("album", "") in GENERIC_ALBUM:
+                    e["album"] = r["album"]
+                e["auto"] = True
+                auto_found[e["file"]] = (e["artist"], e["title"])
+                report.append(f"ZGADNIĘTO {entry_name(e['file'])}  ->  {r['artist']} - {r['title']}"
+                              f"  [AcoustID, zgodność {r['score']:.2f}]")
+            done.add(key)
+        except Exception as ex:
+            report.append(f"BŁĄD     {entry_name(e['file'])}  (AcoustID: {ex})")
+            time.sleep(5)
+        if report:
+            print(report[-1])
+
 if ONLINE:
     # a) bez wykonawcy: rozpoznaj po tytule + czasie trwania
     for e in songs:
@@ -501,6 +610,7 @@ if ONLINE:
             if r:
                 old_title = e["title"]
                 e["artist"], e["title"] = r["artist"], r["title"]
+                e["auto"] = True
                 auto_found[e["file"]] = (e["artist"], e["title"])
                 if e.get("album", "") in GENERIC_ALBUM and r.get("album"):
                     e["album"] = r["album"]
@@ -579,7 +689,7 @@ for e in out:
     elif e.get("artist", "Unknown") in ("", "Unknown"):
         artists[key] = {"artist": "", "title": e["title"]}  # uzupełnij "artist"
         added_ov += 1
-if added_ov:
+if added_ov or artists_dirty:
     with open(ARTISTS_JSON, "w", encoding="utf-8") as f:
         json.dump(artists, f, ensure_ascii=False, indent=2)
         f.write("\n")
