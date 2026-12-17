@@ -51,7 +51,13 @@ jobs:
             | jq -s '.' > assets.json
           echo "Plików MP3 w wydaniach: $(jq length assets.json)"
 
-      - run: python scripts/update_songs.py
+      - name: Install chromaprint (fpcalc, rozpoznawanie po odcisku dźwięku)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libchromaprint-tools
+
+      - name: Update library
+        env:
+          ACOUSTID_KEY: ${{ secrets.ACOUSTID_KEY }}   # opcjonalny: Settings -> Secrets -> Actions
+        run: python scripts/update_songs.py
 
       - name: Commit
         run: |
