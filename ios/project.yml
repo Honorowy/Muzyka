@@ -13,6 +13,9 @@ targets:
     platform: iOS
     sources:
       - Muzyka
+    scheme:
+      testTargets:
+        - MuzykaTests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: pl.honorowy.muzyka
@@ -33,3 +36,14 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         ITSAppUsesNonExemptEncryption: false
+  MuzykaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Muzyka
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.honorowy.muzyka.tests
+        GENERATE_INFOPLIST_FILE: YES
