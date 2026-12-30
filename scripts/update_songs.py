@@ -432,8 +432,9 @@ def base_name(file):
 
 
 def override(e):
-    """Wpis z artists.json: kluczem może być adres/ścieżka z songs.json albo sama nazwa pliku."""
-    return artists.get(e["file"]) or artists.get(base_name(e["file"]))
+    """Wpis z artists.json: obsługuje adres, nazwę pliku i dawną ścieżkę songs/nazwa.mp3."""
+    name = base_name(e["file"])
+    return artists.get(e["file"]) or artists.get(name) or artists.get(f"{SONGS_DIR}/{name}")
 
 
 # zachowaj istniejące wpisy (z Twoimi poprawkami), usuń te bez pliku

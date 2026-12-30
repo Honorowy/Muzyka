@@ -87,11 +87,13 @@ final class LibraryStore: ObservableObject {
     private var removedSrc: [String] = []
     private var dlTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
+    private var storageTask: Task<Void, Never>?
     private var syncing = false
     private var gains: [String: Float] = [:]
     private var analyzing = Set<String>()
     private var silentQueue: [Track] = []
     private var silentRunning = false
+    private var downloadingIDs = Set<String>()
     private let libFile = Dirs.root.appendingPathComponent("library.json")
 
     init() {
@@ -470,10 +472,12 @@ final class LibraryStore: ObservableObject {
 
     func startDownloads(_ list: [Track]) {
         if dlTask != nil { flash("Pobieranie już trwa"); return }
-        let todo = list.filter { $0.src != nil && $0.localFile == nil }
+        let todo = list.filter { $0.src != nil && $0.localFile == nil && !downloadingIDs.contains($0.id) }
         guard !todo.isEmpty else { return }
+        for t in todo { downloadingIDs.insert(t.id) }
         dlTask = Task {
             await runDownloads(todo)
+            for t in todo { downloadingIDs.remove(t.id) }
             dlTask = nil
         }
     }
@@ -552,14 +556,17 @@ final class LibraryStore: ObservableObject {
     // MARK: automatyczne pobieranie w tle (ulubione, odtworzone utwory)
 
     func silentDownload(_ t: Track) {
-        guard t.src != nil, t.localFile == nil, !silentQueue.contains(where: { $0.id == t.id }) else { return }
+        guard t.src != nil, t.localFile == nil, !downloadingIDs.contains(t.id) else { return }
+        downloadingIDs.insert(t.id)
         silentQueue.append(t)
         if silentRunning { return }
         silentRunning = true
         Task {
             while !silentQueue.isEmpty {
                 let t = silentQueue.removeFirst()
+                defer { downloadingIDs.remove(t.id) }
                 if Self.dirSize(Dirs.audio) > Int64(autoLimitMB) * 1_000_000 {
+                    for pending in silentQueue { downloadingIDs.remove(pending.id) }
                     silentQueue.removeAll()
                     break
                 }
@@ -572,6 +579,8 @@ final class LibraryStore: ObservableObject {
                     if let k = tracks.firstIndex(where: { $0.id == t.id }) {
                         tracks[k].localFile = name
                         commit()
+                    } else {
+                        try? FileManager.default.removeItem(at: dest)
                     }
                 } catch {
                     try? FileManager.default.removeItem(at: dest)
@@ -674,10 +683,18 @@ final class LibraryStore: ObservableObject {
     func refreshStorage() {
         let repo = tracks.filter { $0.src != nil }
         let n = repo.filter { $0.localFile != nil }.count
-        var parts: [String] = []
-        if !repo.isEmpty { parts.append("Offline: \(n) z \(repo.count)") }
-        parts.append("zajęte " + mbText(Self.dirSize(Dirs.audio) + Self.dirSize(Dirs.covers)))
-        storageText = parts.joined(separator: " · ")
+        let total = repo.count
+        storageTask?.cancel()
+        storageTask = Task {
+            let size = await Task.detached(priority: .utility) {
+                Self.dirSize(Dirs.audio) + Self.dirSize(Dirs.covers)
+            }.value
+            guard !Task.isCancelled else { return }
+            var parts: [String] = []
+            if total > 0 { parts.append("Offline: \(n) z \(total)") }
+            parts.append("zajęte " + mbText(size))
+            storageText = parts.joined(separator: " · ")
+        }
     }
 
     nonisolated private static func dirSize(_ u: URL) -> Int64 {
