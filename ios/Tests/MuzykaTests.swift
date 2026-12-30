@@ -72,8 +72,30 @@ final class MuzykaTests: XCTestCase {
         let hay = norm("Czarno Biały Świat Malik")
         XCTAssertTrue(fuzzyContains(hay, norm("czarno")))
         XCTAssertTrue(fuzzyContains(hay, norm("bialy swiat")))
-        XCTAssertTrue(fuzzyContains(hay, norm("czarmo")))      // literówka
+        XCTAssertTrue(fuzzyContains(hay, norm("czarmo")))
         XCTAssertFalse(fuzzyContains(hay, norm("zupelnie inne")))
+    }
+
+    // MARK: teksty piosenek LRC
+
+    func testLyricsParserReadsAndSortsTimestamps() {
+        let source = """
+        [00:12.50]Druga linijka
+        [00:03.25]Pierwsza linijka
+        [00:20.000][00:25.00]Trzecia linijka
+        [ar:Wykonawca]
+        """
+        let lines = LyricsStore.parse(source)
+        XCTAssertEqual(lines.count, 4)
+        XCTAssertEqual(lines[0].text, "Pierwsza linijka")
+        XCTAssertEqual(lines[0].time, 3.25, accuracy: 0.001)
+        XCTAssertEqual(lines[1].time, 12.5, accuracy: 0.001)
+        XCTAssertEqual(lines[2].time, 20, accuracy: 0.001)
+        XCTAssertEqual(lines[3].time, 25, accuracy: 0.001)
+    }
+
+    func testLyricsParserIgnoresInvalidAndMetadataLines() {
+        XCTAssertTrue(LyricsStore.parse("[ar:Artist]\n[00:xx]Niepoprawna").isEmpty)
     }
 
     // MARK: adresy i formatowanie
