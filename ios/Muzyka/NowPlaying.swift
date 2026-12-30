@@ -1,4 +1,5 @@
 import SwiftUI
+import AVKit
 
 struct NowPlayingView: View {
     @EnvironmentObject var lib: LibraryStore
@@ -25,7 +26,10 @@ struct NowPlayingView: View {
                     SeekBar(clock: player.clock)
                     controls
                     extras
-                    SystemVolume().frame(height: 34)
+                    HStack(spacing: 12) {
+                        SystemVolume().frame(height: 34)
+                        AirPlayRoutePicker().frame(width: 44, height: 34)
+                    }
                 }
                 .padding(.horizontal, 28)
                 .padding(.top, 28)
@@ -241,4 +245,17 @@ struct QueueView: View {
         .opacity(j < player.qi ? 0.5 : 1)
         .deleteDisabled(true)
     }
+}
+
+
+struct AirPlayRoutePicker: UIViewRepresentable {
+    func makeUIView(context: Context) -> AVRoutePickerView {
+        let view = AVRoutePickerView(frame: .zero)
+        view.tintColor = .secondaryLabel
+        view.activeTintColor = UIColor(Color.brand)
+        view.prioritizesVideoDevices = false
+        return view
+    }
+
+    func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
 }
