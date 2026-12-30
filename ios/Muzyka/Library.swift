@@ -427,7 +427,7 @@ final class LibraryStore: ObservableObject {
 
     nonisolated private static func importOne(_ url: URL) -> Imported? {
         let uid = UUID().uuidString
-        let file = uid + ".mp3"
+        let file = importedAudioFilename(uid, extension: url.pathExtension)
         let dest = Dirs.audio.appendingPathComponent(file)
         do { try FileManager.default.copyItem(at: url, to: dest) } catch { return nil }
         let info = ID3.read(dest)

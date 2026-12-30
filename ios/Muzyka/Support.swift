@@ -171,3 +171,11 @@ func fuzzyContains(_ hay: String, _ q: String) -> Bool {
     }
     return true
 }
+
+
+/// Zachowuje właściwe rozszerzenie importowanego pliku audio.
+func importedAudioFilename(_ id: String, extension ext: String) -> String {
+    let value = ext.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ". "))
+    let supported = ["mp3", "m4a", "aac", "wav", "aiff", "aif", "caf", "flac", "alac"]
+    return id + "." + (supported.contains(value) ? value : "mp3")
+}

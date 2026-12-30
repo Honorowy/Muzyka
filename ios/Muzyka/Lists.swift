@@ -21,7 +21,7 @@ struct SongsTab: View {
         switch mode {
         case 1: return "Brak utworów."
         case 2: return "Nic jeszcze nie odtwarzałeś."
-        default: return "Biblioteka jest pusta.\nDotknij + i wybierz pliki MP3."
+        default: return "Biblioteka jest pusta.\nDotknij + i wybierz pliki audio."
         }
     }
 
@@ -42,7 +42,7 @@ struct SongsTab: View {
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu {
-                            Button { importing = true } label: { Label("Dodaj pliki MP3", systemImage: "plus") }
+                            Button { importing = true } label: { Label("Dodaj pliki audio", systemImage: "plus") }
                             Button { showSettings = true } label: { Label("Adres strony", systemImage: "gearshape") }
                         } label: {
                             Image(systemName: "plus.circle")

@@ -127,3 +127,15 @@ final class MuzykaTests: XCTestCase {
         XCTAssertEqual(nSongs(12), "12 utworów")
     }
 }
+
+
+    func testImportedAudioFilenameKeepsSupportedExtension() {
+        XCTAssertEqual(importedAudioFilename("abc", extension: "M4A"), "abc.m4a")
+        XCTAssertEqual(importedAudioFilename("abc", extension: ".wav"), "abc.wav")
+        XCTAssertEqual(importedAudioFilename("abc", extension: "mp3"), "abc.mp3")
+    }
+
+    func testImportedAudioFilenameUsesSafeFallback() {
+        XCTAssertEqual(importedAudioFilename("abc", extension: ""), "abc.mp3")
+        XCTAssertEqual(importedAudioFilename("abc", extension: "txt"), "abc.mp3")
+    }
