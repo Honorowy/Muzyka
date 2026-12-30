@@ -101,38 +101,66 @@ struct MiniPlayer: View {
 
     var body: some View {
         if let t = player.current {
-            HStack(spacing: 8) {
-                Button { player.showNowPlaying = true } label: {
-                    HStack(spacing: 12) {
-                        CoverView(url: lib.coverSource(t)).frame(width: 44)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(t.title).fontWeight(.medium).lineLimit(1)
-                            Text(t.artist).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+            let progress = player.clock.duration > 0
+                ? min(max(player.clock.time / player.clock.duration, 0), 1)
+                : 0
+            VStack(spacing: 0) {
+                HStack(spacing: 8) {
+                    Button { player.showNowPlaying = true } label: {
+                        HStack(spacing: 12) {
+                            CoverView(url: lib.coverSource(t)).frame(width: 44)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(t.title)
+                                    .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                                Text(t.artist)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
+                            Spacer(minLength: 0)
                         }
-                        Spacer(minLength: 0)
+                        .contentShape(Rectangle())
                     }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Otwórz odtwarzacz")
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Otwórz odtwarzacz")
 
-                Button { player.toggle() } label: {
-                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.title2).frame(width: 40, height: 40)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(player.isPlaying ? "Pauza" : "Odtwórz")
+                    Button { player.toggle() } label: {
+                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                            .font(.title3.weight(.semibold))
+                            .frame(width: 40, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(player.isPlaying ? "Pauza" : "Odtwórz")
 
-                Button { player.next() } label: {
-                    Image(systemName: "forward.fill")
-                        .font(.title2).frame(width: 40, height: 40)
+                    Button { player.next() } label: {
+                        Image(systemName: "forward.fill")
+                            .font(.title3)
+                            .frame(width: 36, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Następny utwór")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Następny utwór")
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+
+                GeometryReader { geometry in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.secondary.opacity(0.16))
+                        Capsule().fill(Color.brand)
+                            .frame(width: geometry.size.width * progress)
+                    }
+                }
+                .frame(height: 2)
+                .padding(.horizontal, 10)
+                .padding(.bottom, 2)
             }
-            .padding(8)
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.05), lineWidth: 1)
+            }
+            .shadow(color: .black.opacity(0.14), radius: 10, y: 3)
         }
     }
 }
