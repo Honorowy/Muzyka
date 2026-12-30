@@ -63,30 +63,8 @@ struct LyricsView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if lines.isEmpty {
-                    VStack(spacing: 16) {
-                        Image(systemName: "text.quote")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.secondary)
-                        Text("Brak tekstu piosenki").font(.title3.bold())
-                        Text("Zaimportuj plik LRC zawierający tekst i czasy kolejnych linijek.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 28)
-                        Button { importing = true } label: {
-                            Label("Importuj plik LRC", systemImage: "doc.badge.plus")
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.brand)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    LyricsScrollView(lines: lines)
-                }
-            }
-            .navigationBarTitleDisplayMode(.inline)
+            lyricsContent
+                .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 2) {
@@ -141,6 +119,31 @@ struct LyricsView: View {
             .task(id: track.id) {
                 lines = LyricsStore.load(for: track.id)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var lyricsContent: some View {
+        if lines.isEmpty {
+            VStack(spacing: 16) {
+                Image(systemName: "text.quote")
+                    .font(.system(size: 48))
+                    .foregroundStyle(.secondary)
+                Text("Brak tekstu piosenki").font(.title3.bold())
+                Text("Zaimportuj plik LRC zawierający tekst i czasy kolejnych linijek.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 28)
+                Button { importing = true } label: {
+                    Label("Importuj plik LRC", systemImage: "doc.badge.plus")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.brand)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            LyricsScrollView(lines: lines)
         }
     }
 }
