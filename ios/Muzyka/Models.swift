@@ -38,6 +38,7 @@ struct Playlist: Identifiable, Codable, Hashable {
     var id: String
     var name: String
     var items: [String]
+    var coverFile: String? = nil
 }
 
 enum SortKey: String, CaseIterable {

@@ -455,7 +455,7 @@ struct PlaylistsTab: View {
                                 }
                                 .frame(width: 52, height: 52)
                             } else {
-                                CoverView(url: lib.firstCover(ts)).frame(width: 52)
+                                CoverView(url: lib.playlistCover(p)).frame(width: 52)
                             }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(p.name).fontWeight(.medium).lineLimit(1)
@@ -531,6 +531,7 @@ struct AlbumDetail: View {
 struct PlaylistDetail: View {
     @EnvironmentObject var lib: LibraryStore
     @Environment(\.dismiss) private var dismiss
+    @State private var importingCover = false
     let pid: String
 
     var body: some View {
@@ -539,12 +540,23 @@ struct PlaylistDetail: View {
                       emptyText: pid == "fav" ? "Brak ulubionych.\nDotknij ♡ przy utworze." : "Playlista jest pusta.\nDodaj utwory z menu ···.")
                 .navigationTitle(p.name)
                 .navigationBarTitleDisplayMode(.inline)
+                .fileImporter(isPresented: $importingCover, allowedContentTypes: [.image]) { result in
+                    if case .success(let url) = result { Task { await lib.setPlaylistCover(pid, from: url) } }
+                }
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         if pid != "fav" {
                             Menu {
                                 Button { lib.promptName("Zmień nazwę", initial: p.name) { lib.rename(pid, $0) } } label: {
                                     Label("Zmień nazwę", systemImage: "pencil")
+                                }
+                                Button { importingCover = true } label: {
+                                    Label("Zmień okładkę", systemImage: "photo")
+                                }
+                                if p.coverFile != nil {
+                                    Button(role: .destructive) { lib.removePlaylistCover(pid) } label: {
+                                        Label("Przywróć domyślną okładkę", systemImage: "arrow.uturn.backward")
+                                    }
                                 }
                                 Button(role: .destructive) { lib.askDeletePlaylist(p) } label: {
                                     Label("Usuń playlistę", systemImage: "trash")

@@ -182,6 +182,44 @@ final class LibraryStore: ObservableObject {
 
     func playlist(_ id: String) -> Playlist? { allPlaylists.first { $0.id == id } }
 
+    func playlistCover(_ p: Playlist) -> URL? {
+        if let file = p.coverFile {
+            let url = Dirs.covers.appendingPathComponent(file)
+            if FileManager.default.fileExists(atPath: url.path) { return url }
+        }
+        return firstCover(tracks(in: p))
+    }
+
+    func setPlaylistCover(_ pid: String, from source: URL) async {
+        guard let index = playlists.firstIndex(where: { $0.id == pid }) else { return }
+        let access = source.startAccessingSecurityScopedResource()
+        defer { if access { source.stopAccessingSecurityScopedResource() } }
+        do {
+            let data = try Data(contentsOf: source)
+            guard let image = UIImage(data: data),
+                  let jpg = image.resized(maxSide: 1000).jpegData(compressionQuality: 0.88) else {
+                flash("Nie można odczytać obrazu", 3)
+                return
+            }
+            let name = "playlist-" + pid + ".jpg"
+            try jpg.write(to: Dirs.covers.appendingPathComponent(name), options: .atomic)
+            playlists[index].coverFile = name
+            Persist.store("playlists", playlists)
+            flash("Zmieniono okładkę playlisty")
+        } catch {
+            flash("Nie udało się zapisać okładki", 3)
+        }
+    }
+
+    func removePlaylistCover(_ pid: String) {
+        guard let index = playlists.firstIndex(where: { $0.id == pid }) else { return }
+        if let file = playlists[index].coverFile {
+            try? FileManager.default.removeItem(at: Dirs.covers.appendingPathComponent(file))
+        }
+        playlists[index].coverFile = nil
+        Persist.store("playlists", playlists)
+    }
+
     func tracks(in p: Playlist) -> [Track] { p.items.compactMap { byId[$0] } }
 
     @discardableResult
