@@ -205,6 +205,17 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("Cos.Dziwnego._abcdefghijk_.mp3", artists)      # miejsce do uzupełnienia
         self.assertEqual(artists["Cos.Dziwnego._abcdefghijk_.mp3"]["artist"], "")
 
+    def test_legacy_artists_path_override_is_applied(self):
+        name = "Reczny.mp3"
+        open(os.path.join(self.srv, name), "wb").write(b"x")
+        self.write("assets.json", [{"name": name, "url": self.url(name), "added": "2026-12-01T10:00:00Z"}])
+        self.write("songs.json", [])
+        self.write("artists.json", {"songs/Reczny.mp3": {"artist": "Stary Wykonawca", "title": "Poprawiony Tytul"}})
+        out = self.run_script()
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["artist"], "Stary Wykonawca")
+        self.assertEqual(out[0]["title"], "Poprawiony Tytul")
+
     def test_missing_release_list_does_not_delete_entries(self):
         name = "Zostaje.mp3"
         open(os.path.join(self.srv, name), "wb").write(b"x")
