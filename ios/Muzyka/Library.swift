@@ -408,7 +408,10 @@ final class LibraryStore: ObservableObject {
             let access = url.startAccessingSecurityScopedResource()
             let r = await Task.detached(priority: .userInitiated) { Self.importOne(url) }.value
             if access { url.stopAccessingSecurityScopedResource() }
-            guard let r else { continue }
+            guard let r else {
+                flash("Nieobsługiwany format pliku: " + url.lastPathComponent, 3)
+                continue
+            }
             let dur = await Self.duration(of: Dirs.audio.appendingPathComponent(r.file))
             let t = Track(id: "i:" + r.uid,
                           title: (r.info.title?.isEmpty == false) ? r.info.title! : r.fallback,
@@ -427,7 +430,7 @@ final class LibraryStore: ObservableObject {
 
     nonisolated private static func importOne(_ url: URL) -> Imported? {
         let uid = UUID().uuidString
-        let file = importedAudioFilename(uid, extension: url.pathExtension)
+        guard let file = importedAudioFilename(uid, extension: url.pathExtension) else { return nil }
         let dest = Dirs.audio.appendingPathComponent(file)
         do { try FileManager.default.copyItem(at: url, to: dest) } catch { return nil }
         let info = ID3.read(dest)
