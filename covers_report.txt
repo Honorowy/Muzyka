@@ -16,3 +16,41 @@ BŁĄD     Up.Down.Do.This.All.Day._EnF3eRCXeAw_  (AcoustID: HTTP Error 400: Bad
 BŁĄD     _7wDkrVU8qlE_  (AcoustID: HTTP Error 400: Bad Request)
 BŁĄD     _ccLuxma_No4_  (AcoustID: HTTP Error 400: Bad Request)
 BŁĄD     _VVe1HJBAnj4_  (AcoustID: HTTP Error 400: Bad Request)
+OK       112  ->  PRO8L3M - 112  [iTunes]  album: 112 - Single
+OK       200  ->  Gibbs - 200%  [iTunes]  album: 200 - Single
+OK       Adieu  ->  Rammstein - Adieu  [iTunes]  album: Nie dla wszystkich
+OK       BANDO  ->  ANNA - Bando  [iTunes]  album: BANDO
+OK       biznes  ->  Pięć Dwa Dębiec - Biznes  [iTunes]  album: KONTRAST
+OK       Bratan  ->  Malik Montana - Bratan  [Deezer]  album: Bratan
+OK       BUMBUM  ->  Sentino & Koneser - BUMBUM  [iTunes]  album: La Cultura Vol. 1
+OK       chillwagon  ->  Chillwagon - chillwagon  [iTunes]  album: chillwagon
+OK       FLEGMA  ->  Suumoo - Flegma  [iTunes]  album: BARBARA
+OK       FRASCATI  ->  Taco Hemingway & Zeppy Zep - FRASCATI (feat. Livka)  [iTunes]  album: LATARNIE WSZĘDZIE DAWNO ZGASŁY
+OK       FRISBEE  ->  Ahxello - Frisbee  [iTunes]  album: Zabójstwo Liryczne 5
+OK       Gelato  ->  Taco Hemingway - Gelato  [iTunes]  album: Gelato  Makarena Freestyle - Single
+OK       GLOBAL  ->  Pusher, Oska030, Baba Hassan & DeeVoe - GLOBAL  [iTunes]  album: GLOBAL - Single
+OK       How  ->  Białas & Lanek - How  [iTunes]  album: How - Single
+OK       Hrabia  ->  PLM - Hrabia  [Deezer]  album: Hrabia
+OK       Ibiza  ->  Spontan, Majki, Cypis & Roxaok - IBIZA  [iTunes]  album: Ibiza
+OK       jumper  ->  chillwagon - jumper  [Deezer]  album: jumper
+OK       Labirynt  ->  Wac Toja - Labirynt  [iTunes]  album: Labirynt - Single
+OK       LACOSTE  ->  Kony & Franky091 - Lacoste  [iTunes]  album: Vandal
+OK       LATER  ->  Baby V - LATER  [Deezer]  album: LATER
+OK       LEGEND  ->  Tevvez - Legend  [iTunes]  album: DOMINACJA GENETYCZNA ALVAREZA PAŁUCKIEGO
+OK       lustro  ->  PLM - lustro  [iTunes]  album: lustro - Single
+OK       MIELI  ->  Malik Montana - MIELI  [Deezer]  album: Tijara
+OK       MOLLY  ->  PRO8L3M - Molly  [iTunes]  album: PRO8L3M
+OK       mori  ->  Dawid Podsiadło - mori  [iTunes]  album: Lata Dwudzieste
+OK       Narcyz  ->  Kaz Bałagane - Narcyz  [iTunes]  album: Narkopop
+OK       Niewidzialny  ->  Gibbs - Niewidzialny  [iTunes]  album: Czarno na białym
+OK       Orbit  ->  Majki - Orbit  [Deezer]  album: Nie dla wszystkich
+OK       ORIGINAL  ->  Kronkel Dom - ORIGINAL  [Deezer]  album: LAMIF EP
+OK       Perypetie  ->  CatchUp & Magiera - Perypetie  [iTunes]  album: Perypetie
+OK       Rutyna  ->  KęKę - Rutyna  [iTunes]  album: Rutyna
+OK       Sicario  ->  Slon & Szpaku - Sicario  [iTunes]  album: Czary Mary
+OK       skubidubidubidu  ->  Seni - Skubidubidubidu  [iTunes]  album: skubidubidubidu (feat. Seni) [Majki Remix] - Single
+OK       sok  ->  Doublexx & Jutro - Sok  [iTunes]  album: sok - Single
+OK       Szampan  ->  sanah - Szampan  [iTunes]  album: Szampan - Single
+OK       Traficante  ->  DJ Remo & Sentino - Traficante  [iTunes]  album: Traficante - Single
+OK       Wasabi  ->  Deemz - Wasabi  [Deezer]  album: SAUCE
+OK       ZEMSTA  ->  Rusina - ZEMSTA  [Deezer]  album: ZEMSTA
