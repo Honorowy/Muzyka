@@ -3,6 +3,7 @@ import SwiftUI
 struct NowPlayingView: View {
     @EnvironmentObject var lib: LibraryStore
     @EnvironmentObject var player: PlayerStore
+    @State private var showLyrics = false
 
     var body: some View {
         ZStack {
@@ -13,9 +14,11 @@ struct NowPlayingView: View {
                         QueueView()
                     } else {
                         Spacer(minLength: 0)
-                        CoverView(url: lib.coverSource(t), corner: 14)
+                        CoverView(url: lib.coverSource(t), corner: 18)
                             .frame(maxWidth: 340, maxHeight: 340)
-                            .shadow(color: .black.opacity(0.25), radius: 24, y: 12)
+                            .shadow(color: .black.opacity(0.28), radius: 28, y: 14)
+                            .padding(.horizontal, 4)
+                            .transition(.opacity.combined(with: .scale(scale: 0.97)))
                         Spacer(minLength: 0)
                         meta(t)
                     }
@@ -28,6 +31,12 @@ struct NowPlayingView: View {
                 .padding(.top, 28)
                 .padding(.bottom, 12)
                 .frame(maxWidth: 420)
+                .animation(.easeInOut(duration: 0.3), value: player.showQueue)
+            }
+        }
+        .sheet(isPresented: $showLyrics) {
+            if let track = player.current {
+                LyricsView(track: track)
             }
         }
     }
@@ -36,19 +45,26 @@ struct NowPlayingView: View {
         ZStack {
             Color(.systemBackground)
             if let c = player.tint {
-                LinearGradient(colors: [Color(uiColor: c).opacity(0.5), Color(uiColor: c).opacity(0)],
-                               startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.75))
+                LinearGradient(colors: [Color(uiColor: c).opacity(0.58), Color(uiColor: c).opacity(0.02)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
             }
+            LinearGradient(colors: [Color.brand.opacity(0.06), .clear],
+                           startPoint: .bottomLeading, endPoint: .topTrailing)
         }
         .ignoresSafeArea()
-        .animation(.easeInOut(duration: 0.4), value: player.current?.id)
+        .animation(.easeInOut(duration: 0.45), value: player.current?.id)
     }
 
     private func meta(_ t: Track) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(t.title).font(.title3.weight(.bold)).lineLimit(1)
-                Text(t.artist).font(.body).foregroundStyle(.secondary).lineLimit(1)
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(t.title)
+                    .font(.title3.weight(.bold))
+                    .lineLimit(1)
+                Text(t.artist)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
             Spacer(minLength: 8)
             if t.preview == nil {
@@ -57,7 +73,8 @@ struct NowPlayingView: View {
                     Image(systemName: fav ? "heart.fill" : "heart")
                         .font(.title3)
                         .foregroundStyle(fav ? Color.brand : Color.secondary)
-                        .frame(width: 40, height: 40)
+                        .frame(width: 44, height: 44)
+                        .background(.ultraThinMaterial, in: Circle())
                 }
                 .accessibilityLabel(fav ? "Usuń z ulubionych" : "Dodaj do ulubionych")
             }
@@ -79,7 +96,10 @@ struct NowPlayingView: View {
             .accessibilityLabel("Poprzedni utwór")
             Button { player.toggle() } label: {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 44)).frame(width: 76, height: 76)
+                    .font(.system(size: 38, weight: .semibold))
+                    .foregroundStyle(Color.primary)
+                    .frame(width: 76, height: 76)
+                    .background(.ultraThinMaterial, in: Circle())
             }
             .accessibilityLabel(player.isPlaying ? "Pauza" : "Odtwórz")
             Button { player.next() } label: {
@@ -103,9 +123,17 @@ struct NowPlayingView: View {
                 Text(String(format: "%g×", player.rate))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(player.rate == 1 ? Color.secondary : Color.brand)
-                    .frame(minWidth: 52, minHeight: 40)
+                    .frame(minWidth: 44, minHeight: 40)
             }
             .accessibilityLabel("Prędkość odtwarzania")
+            Spacer()
+            Button { showLyrics = true } label: {
+                Image(systemName: "quote.opening")
+                    .font(.title3)
+                    .foregroundStyle(Color.secondary)
+                    .frame(width: 44, height: 40)
+            }
+            .accessibilityLabel("Tekst piosenki")
             Spacer()
             Menu {
                 ForEach([15, 30, 45, 60], id: \.self) { m in
@@ -118,13 +146,13 @@ struct NowPlayingView: View {
             } label: {
                 Image(systemName: "moon.zzz.fill")
                     .foregroundStyle((player.sleepEnd != nil || player.sleepAtEnd) ? Color.brand : Color.secondary)
-                    .frame(width: 52, height: 40)
+                    .frame(width: 44, height: 40)
             }
             Spacer()
             Button { player.showQueue.toggle() } label: {
                 Image(systemName: "list.bullet")
                     .foregroundStyle(player.showQueue ? Color.brand : Color.secondary)
-                    .frame(width: 52, height: 40)
+                    .frame(width: 44, height: 40)
             }
             .accessibilityLabel("Kolejka")
         }
