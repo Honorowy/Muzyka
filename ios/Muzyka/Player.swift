@@ -72,7 +72,7 @@ final class PlayerStore: ObservableObject {
             Task { @MainActor in self?.tick(sec) }
         }
         statusObs = player.observe(\.timeControlStatus, options: [.new]) { [weak self] p, _ in
-            let playing = p.timeControlStatus != .paused
+            let playing = p.timeControlStatus == .playing
             Task { @MainActor in self?.setPlaying(playing) }
         }
         NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main) { [weak self] _ in
