@@ -94,6 +94,7 @@ final class LibraryStore: ObservableObject {
     private var silentQueue: [Track] = []
     private var silentRunning = false
     private var downloadingIDs = Set<String>()
+    private var pendingDownloadIDs: [String] = Persist.load("pendingDownloads", [String]())
     private let libFile = Dirs.root.appendingPathComponent("library.json")
 
     init() {
@@ -108,6 +109,10 @@ final class LibraryStore: ObservableObject {
         recent = Persist.load("recent", [String]())
         gains = Persist.load("gains", [String: Float]())
         refreshStorage()
+        Task { @MainActor [weak self] in
+            await Task.yield()
+            self?.resumePendingDownloads()
+        }
     }
 
     private func commit() {
@@ -519,7 +524,28 @@ final class LibraryStore: ObservableObject {
         if dlTask != nil { flash("Pobieranie już trwa"); return }
         let todo = list.filter { $0.src != nil && $0.localFile == nil && !downloadingIDs.contains($0.id) }
         guard !todo.isEmpty else { return }
+        for t in todo {
+            downloadingIDs.insert(t.id)
+            if !pendingDownloadIDs.contains(t.id) { pendingDownloadIDs.append(t.id) }
+        }
+        Persist.store("pendingDownloads", pendingDownloadIDs)
+        launchDownloads(todo)
+    }
+
+    private func resumePendingDownloads() {
+        guard dlTask == nil, !pendingDownloadIDs.isEmpty else { return }
+        let todo = pendingDownloadIDs.compactMap { byId[$0] }
+            .filter { $0.src != nil && $0.localFile == nil && !downloadingIDs.contains($0.id) }
+        let valid = Set(todo.map { $0.id })
+        pendingDownloadIDs = pendingDownloadIDs.filter { valid.contains($0) }
+        Persist.store("pendingDownloads", pendingDownloadIDs)
+        guard !todo.isEmpty else { return }
         for t in todo { downloadingIDs.insert(t.id) }
+        flash("Wznawiam przerwane pobieranie")
+        launchDownloads(todo)
+    }
+
+    private func launchDownloads(_ todo: [Track]) {
         dlTask = Task {
             await runDownloads(todo)
             for t in todo { downloadingIDs.remove(t.id) }
@@ -548,6 +574,10 @@ final class LibraryStore: ObservableObject {
                 if let k = tracks.firstIndex(where: { $0.id == t.id }) {
                     tracks[k].localFile = name
                     commit()
+                    pendingDownloadIDs.removeAll { $0 == t.id }
+                    Persist.store("pendingDownloads", pendingDownloadIDs)
+                } else {
+                    try? FileManager.default.removeItem(at: dest)
                 }
                 done += 1
             } catch {
