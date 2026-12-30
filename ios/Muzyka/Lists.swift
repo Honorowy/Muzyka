@@ -354,7 +354,7 @@ struct TrackMenu: View {
         Button { lib.toggleFav(track) } label: {
             Label(lib.isFav(track) ? "Usuń z ulubionych" : "Dodaj do ulubionych", systemImage: lib.isFav(track) ? "heart.slash" : "heart")
         }
-        if let p = playlist {
+        if let p = playlist, !p.isSmart {
             Button(role: .destructive) { lib.remove(track.id, from: p.id) } label: {
                 Label("Usuń z playlisty „\(p.name)”", systemImage: "minus.circle")
             }
@@ -464,7 +464,7 @@ struct PlaylistsTab: View {
                         }
                     }
                     .swipeActions {
-                        if p.id != "fav" {
+                        if p.id != "fav" && !p.isSmart {
                             Button(role: .destructive) { lib.askDeletePlaylist(p) } label: { Label("Usuń", systemImage: "trash") }
                         }
                     }
@@ -545,7 +545,7 @@ struct PlaylistDetail: View {
                 }
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        if pid != "fav" {
+                        if pid != "fav" && !p.isSmart {
                             Menu {
                                 Button { lib.promptName("Zmień nazwę", initial: p.name) { lib.rename(pid, $0) } } label: {
                                     Label("Zmień nazwę", systemImage: "pencil")

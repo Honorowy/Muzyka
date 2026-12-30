@@ -177,7 +177,11 @@ final class LibraryStore: ObservableObject {
     }
 
     var allPlaylists: [Playlist] {
-        [Playlist(id: "fav", name: "Ulubione", items: favs)] + playlists
+        [
+            Playlist(id: "fav", name: "Ulubione", items: favs),
+            Playlist(id: "smart:recent", name: "Ostatnio odtwarzane", items: recent),
+            Playlist(id: "smart:new", name: "Ostatnio dodane", items: newestTracks().map { $0.id })
+        ] + playlists
     }
 
     func playlist(_ id: String) -> Playlist? { allPlaylists.first { $0.id == id } }

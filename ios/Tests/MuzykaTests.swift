@@ -116,6 +116,18 @@ final class MuzykaTests: XCTestCase {
         XCTAssertEqual(u?.query, "v=abc12345")
     }
 
+    func testPlaylistDecodesWithoutCustomCover() throws {
+        let data = Data(#"{"id":"legacy","name":"Stara","items":["a"]}"#.utf8)
+        let playlist = try JSONDecoder().decode(Playlist.self, from: data)
+        XCTAssertNil(playlist.coverFile)
+        XCTAssertFalse(playlist.isSmart)
+    }
+
+    func testSmartPlaylistIdentification() {
+        let playlist = Playlist(id: "smart:recent", name: "Ostatnio odtwarzane", items: [])
+        XCTAssertTrue(playlist.isSmart)
+    }
+
     func testFormatting() {
         XCTAssertEqual(fmt(65), "1:05")
         XCTAssertEqual(fmt(-1), "0:00")

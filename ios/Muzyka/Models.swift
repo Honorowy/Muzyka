@@ -39,6 +39,7 @@ struct Playlist: Identifiable, Codable, Hashable {
     var name: String
     var items: [String]
     var coverFile: String? = nil
+    var isSmart: Bool { id.hasPrefix("smart:") }
 }
 
 enum SortKey: String, CaseIterable {
