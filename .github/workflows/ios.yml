@@ -20,6 +20,7 @@ jobs:
       - name: App icon from icon-512.png
         run: |
           mkdir -p ios/Muzyka/Assets.xcassets/AppIcon.appiconset
+          cp ios/Muzyka/Assets.xcassets/AppIcon.appiconset/Contents.json ios/Muzyka/Assets.xcassets/AppIcon.appiconset/Contents.json
           sips -z 1024 1024 icon-512.png --out ios/Muzyka/Assets.xcassets/AppIcon.appiconset/icon.png
 
       - name: Generate Xcode project
