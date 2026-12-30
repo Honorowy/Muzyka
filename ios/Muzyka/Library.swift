@@ -87,6 +87,7 @@ final class LibraryStore: ObservableObject {
     private var removedSrc: [String] = []
     private var dlTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
+    private var storageTask: Task<Void, Never>?
     private var syncing = false
     private var gains: [String: Float] = [:]
     private var analyzing = Set<String>()
@@ -682,10 +683,18 @@ final class LibraryStore: ObservableObject {
     func refreshStorage() {
         let repo = tracks.filter { $0.src != nil }
         let n = repo.filter { $0.localFile != nil }.count
-        var parts: [String] = []
-        if !repo.isEmpty { parts.append("Offline: \(n) z \(repo.count)") }
-        parts.append("zajęte " + mbText(Self.dirSize(Dirs.audio) + Self.dirSize(Dirs.covers)))
-        storageText = parts.joined(separator: " · ")
+        let total = repo.count
+        storageTask?.cancel()
+        storageTask = Task {
+            let size = await Task.detached(priority: .utility) {
+                Self.dirSize(Dirs.audio) + Self.dirSize(Dirs.covers)
+            }.value
+            guard !Task.isCancelled else { return }
+            var parts: [String] = []
+            if total > 0 { parts.append("Offline: \(n) z \(total)") }
+            parts.append("zajęte " + mbText(size))
+            storageText = parts.joined(separator: " · ")
+        }
     }
 
     nonisolated private static func dirSize(_ u: URL) -> Int64 {
