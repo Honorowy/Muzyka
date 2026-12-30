@@ -19,8 +19,7 @@ enum LyricsStore {
     }
 
     static func load(for trackID: String) -> [LyricLine] {
-        let url = fileURL(for: trackID)
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        guard let text = try? String(contentsOf: fileURL(for: trackID), encoding: .utf8) else { return [] }
         return parse(text)
     }
 
@@ -47,12 +46,7 @@ enum LyricsStore {
                 let minutes = Double(ns.substring(with: match.range(at: 1))) ?? 0
                 let seconds = Double(ns.substring(with: match.range(at: 2))) ?? 0
                 let fractionText = match.range(at: 3).location == NSNotFound ? "" : ns.substring(with: match.range(at: 3))
-                let fraction: Double
-                if fractionText.isEmpty {
-                    fraction = 0
-                } else {
-                    fraction = (Double(fractionText) ?? 0) / pow(10, Double(fractionText.count))
-                }
+                let fraction = fractionText.isEmpty ? 0 : (Double(fractionText) ?? 0) / pow(10, Double(fractionText.count))
                 result.append(LyricLine(time: minutes * 60 + seconds + fraction, text: lyric))
             }
         }
@@ -71,20 +65,27 @@ struct LyricsView: View {
         NavigationStack {
             Group {
                 if lines.isEmpty {
-                    ContentUnavailableView {
-                        Label("Brak tekstu piosenki", systemImage: "text.quote")
-                    } description: {
-                        Text("Możesz zaimportować plik tekstowy LRC z czasami kolejnych linijek.")
-                    } actions: {
-                        Button("Importuj plik LRC") { importing = true }
-                            .buttonStyle(.borderedProminent)
-                            .tint(Color.brand)
+                    VStack(spacing: 16) {
+                        Image(systemName: "text.quote")
+                            .font(.system(size: 48))
+                            .foregroundStyle(.secondary)
+                        Text("Brak tekstu piosenki").font(.title3.bold())
+                        Text("Zaimportuj plik LRC zawierający tekst i czasy kolejnych linijek.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 28)
+                        Button { importing = true } label: {
+                            Label("Importuj plik LRC", systemImage: "doc.badge.plus")
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color.brand)
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    LyricsScrollView(lines: lines, time: currentTime)
+                    LyricsScrollView(lines: lines)
                 }
             }
-            .navigationTitle("Tekst piosenki")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -93,9 +94,11 @@ struct LyricsView: View {
                         Text(track.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
-                        Button("Importuj / zamień tekst", systemImage: "doc.badge.plus") { importing = true }
+                        Button { importing = true } label: {
+                            Label("Importuj / zamień tekst", systemImage: "doc.badge.plus")
+                        }
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
@@ -139,12 +142,6 @@ struct LyricsView: View {
                 lines = LyricsStore.load(for: track.id)
             }
         }
-    }
-
-    @Environment(\.self) private var environment
-    private var currentTime: Double {
-        // Playback time is supplied through the environment object in LyricsScrollContainer.
-        0
     }
 }
 
