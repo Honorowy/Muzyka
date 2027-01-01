@@ -32,9 +32,15 @@ enum LyricsStore {
         let pattern = "\\[(\\d{1,3}):(\\d{2})(?:[.:](\\d{1,3}))?\\]"
         guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
         var result: [LyricLine] = []
+        var offset = 0.0
 
         for raw in text.components(separatedBy: .newlines) {
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let range = line.range(of: #"^\[offset:([+-]?\d+)\]$"#, options: [.regularExpression, .caseInsensitive]) {
+                let value = String(line[range]).dropFirst(8).dropLast()
+                offset = (Double(value) ?? 0) / 1000
+                continue
+            }
             let ns = line as NSString
             let matches = regex.matches(in: line, range: NSRange(location: 0, length: ns.length))
             guard !matches.isEmpty else { continue }
@@ -45,9 +51,10 @@ enum LyricsStore {
             for match in matches {
                 let minutes = Double(ns.substring(with: match.range(at: 1))) ?? 0
                 let seconds = Double(ns.substring(with: match.range(at: 2))) ?? 0
+                guard seconds < 60 else { continue }
                 let fractionText = match.range(at: 3).location == NSNotFound ? "" : ns.substring(with: match.range(at: 3))
                 let fraction = fractionText.isEmpty ? 0 : (Double(fractionText) ?? 0) / pow(10, Double(fractionText.count))
-                result.append(LyricLine(time: minutes * 60 + seconds + fraction, text: lyric))
+                result.append(LyricLine(time: max(0, minutes * 60 + seconds + fraction + offset), text: lyric))
             }
         }
         return result.sorted { $0.time < $1.time }
