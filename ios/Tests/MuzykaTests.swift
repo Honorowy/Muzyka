@@ -108,7 +108,7 @@ final class MuzykaTests: XCTestCase {
 
     func testLyricsParserDoesNotReturnNegativeTimesAfterOffset() {
         let lines = LyricsStore.parse("[offset:-2000]\n[00:01.00]Pierwsza")
-        XCTAssertEqual(lines.first?.time, 0, accuracy: 0.001)
+        XCTAssertEqual(lines.first?.time ?? -1, 0, accuracy: 0.001)
     }
 
     // MARK: adresy i formatowanie
