@@ -96,6 +96,19 @@ final class MuzykaTests: XCTestCase {
 
     func testLyricsParserIgnoresInvalidAndMetadataLines() {
         XCTAssertTrue(LyricsStore.parse("[ar:Artist]\n[00:xx]Niepoprawna").isEmpty)
+        XCTAssertTrue(LyricsStore.parse("[00:99.00]Niepoprawny czas").isEmpty)
+    }
+
+    func testLyricsParserAppliesOffsetMetadata() {
+        let lines = LyricsStore.parse("[offset:-500]\n[00:01.00]Pierwsza\n[00:02.00]Druga")
+        XCTAssertEqual(lines.count, 2)
+        XCTAssertEqual(lines[0].time, 0.5, accuracy: 0.001)
+        XCTAssertEqual(lines[1].time, 1.5, accuracy: 0.001)
+    }
+
+    func testLyricsParserDoesNotReturnNegativeTimesAfterOffset() {
+        let lines = LyricsStore.parse("[offset:-2000]\n[00:01.00]Pierwsza")
+        XCTAssertEqual(lines.first?.time, 0, accuracy: 0.001)
     }
 
     // MARK: adresy i formatowanie
