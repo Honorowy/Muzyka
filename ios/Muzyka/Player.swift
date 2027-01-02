@@ -2,6 +2,7 @@ import Foundation
 import AVFoundation
 import MediaPlayer
 import UIKit
+import ActivityKit
 
 struct Prefs: Codable {
     var shuffle = false
@@ -54,6 +55,8 @@ final class PlayerStore: ObservableObject {
     private var gain: Float = 1
     private var fade: Float = 1
     private var autoTried = Set<String>()
+    private var liveActivity: Activity<PlaybackActivityAttributes>?
+    private var lastActivitySync = Date.distantPast
 
     init(lib: LibraryStore) {
         self.lib = lib
@@ -119,7 +122,7 @@ final class PlayerStore: ObservableObject {
         guard !queue.isEmpty else { return }
         var i = qi + 1
         if i >= queue.count {
-            if auto && repeatMode != 1 { player.pause(); return }
+            if auto && repeatMode != 1 { player.pause(); endLiveActivity(); return }
             i = 0
             if shuffle && queue.count > 1 {
                 let curId = current?.id
@@ -220,6 +223,7 @@ final class PlayerStore: ObservableObject {
         }
         updateTint(t)
         updateNowPlaying(full: true)
+        syncLiveActivity(force: true)
         lib.analyzeLoudness(t)
     }
 
@@ -256,6 +260,7 @@ final class PlayerStore: ObservableObject {
         }
         updateTint(t)
         updateNowPlaying(full: true)
+        syncLiveActivity(force: true)
         lib.analyzeLoudness(t)
     }
 
@@ -338,6 +343,7 @@ final class PlayerStore: ObservableObject {
             queue = []; base = []; qi = -1
             showNowPlaying = false
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            endLiveActivity()
         } else {
             let keep = queue.enumerated().filter { $0.element != id }
             let newQi = keep.firstIndex(where: { $0.offset == qi }) ?? -1
@@ -490,6 +496,8 @@ final class PlayerStore: ObservableObject {
         }
 
         let n = Date()
+        syncLiveActivity()
+
         if n.timeIntervalSince(lastSave) > 3 {
             lastSave = n
             if cur.preview == nil { Persist.store("last", LastPos(id: cur.id, t: clock.time)) }
@@ -499,6 +507,7 @@ final class PlayerStore: ObservableObject {
     private func setPlaying(_ p: Bool) {
         isPlaying = p
         updateNowPlaying(full: false)
+        syncLiveActivity(force: true)
     }
 
     private func interruption(_ type: UInt?, _ opts: UInt?) {
@@ -506,6 +515,57 @@ final class PlayerStore: ObservableObject {
         if type == AVAudioSession.InterruptionType.ended.rawValue,
            let opts, AVAudioSession.InterruptionOptions(rawValue: opts).contains(.shouldResume) {
             play()
+        }
+    }
+
+    // MARK: Live Activity
+
+    private func syncLiveActivity(force: Bool = false) {
+        let now = Date()
+        guard force || now.timeIntervalSince(lastActivitySync) >= 10 else { return }
+        lastActivitySync = now
+        guard let track = current else {
+            endLiveActivity()
+            return
+        }
+        let attributes = PlaybackActivityAttributes(trackID: track.id, title: track.title, artist: track.artist)
+        let state = PlaybackActivityAttributes.ContentState(
+            elapsedSeconds: max(0, clock.time),
+            duration: max(0, clock.duration),
+            isPlaying: isPlaying,
+            playbackRate: rate,
+            updatedAt: now
+        )
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            if let activity = self.liveActivity, activity.attributes.trackID == track.id {
+                await activity.update(using: state)
+                return
+            }
+            if let old = self.liveActivity {
+                await old.end(dismissalPolicy: .immediate)
+                self.liveActivity = nil
+            }
+            guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+            do {
+                self.liveActivity = try Activity.request(
+                    attributes: attributes,
+                    contentState: state,
+                    pushType: nil
+                )
+            } catch {
+                self.lib.flash("Nie udało się uruchomić Live Activity", 2)
+            }
+        }
+    }
+
+    private func endLiveActivity() {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            if let activity = self.liveActivity {
+                await activity.end(dismissalPolicy: .immediate)
+                self.liveActivity = nil
+            }
         }
     }
 

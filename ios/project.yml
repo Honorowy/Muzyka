@@ -13,6 +13,7 @@ targets:
     platform: iOS
     sources:
       - Muzyka
+      - Shared
     scheme:
       testTargets:
         - MuzykaTests
@@ -36,6 +37,7 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
   MuzykaTests:
     type: bundle.unit-test
     platform: iOS
@@ -47,3 +49,23 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: pl.honorowy.muzyka.tests
         GENERATE_INFOPLIST_FILE: YES
+
+  MuzykaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.honorowy.muzyka.widgets
+        PRODUCT_NAME: MuzykaWidgets
+        IPHONEOS_DEPLOYMENT_TARGET: "16.1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
