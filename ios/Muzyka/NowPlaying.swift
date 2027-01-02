@@ -5,6 +5,7 @@ struct NowPlayingView: View {
     @EnvironmentObject var lib: LibraryStore
     @EnvironmentObject var player: PlayerStore
     @State private var showLyrics = false
+    @State private var showEqualizer = false
 
     var body: some View {
         ZStack {
@@ -37,6 +38,11 @@ struct NowPlayingView: View {
                 .frame(maxWidth: 420)
                 .animation(.easeInOut(duration: 0.3), value: player.showQueue)
             }
+        }
+        .sheet(isPresented: $showEqualizer) {
+            EqualizerView()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showLyrics) {
             if let track = player.current {
@@ -130,6 +136,13 @@ struct NowPlayingView: View {
                     .frame(minWidth: 44, minHeight: 40)
             }
             .accessibilityLabel("Prędkość odtwarzania")
+            Button { showEqualizer = true } label: {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.title3)
+                    .foregroundStyle(player.equalizerEnabled ? Color.brand : Color.secondary)
+                    .frame(width: 44, height: 40)
+            }
+            .accessibilityLabel("Equalizer")
             Spacer()
             Button { showLyrics = true } label: {
                 Image(systemName: "quote.opening")
@@ -258,4 +271,95 @@ struct AirPlayRoutePicker: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
+}
+
+
+struct EqualizerView: View {
+    @EnvironmentObject var player: PlayerStore
+    @State private var selectedPreset = "Własny"
+
+    private let presets: [(String, [Float])] = [
+        ("Płaski", [0, 0, 0, 0, 0]),
+        ("Bass Boost", [6, 4, 0, 0, 1]),
+        ("Pop", [-1, 2, 4, 2, -1]),
+        ("Rock", [4, 2, -1, 3, 5]),
+        ("Hip-Hop", [5, 4, 1, 2, 3]),
+        ("Klasyczna", [3, 2, 0, 2, 3]),
+        ("Wokal", [-2, 0, 4, 5, 2])
+    ]
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 18) {
+                Toggle("Włącz equalizer", isOn: Binding(
+                    get: { player.equalizerEnabled },
+                    set: { player.setEqualizerEnabled($0) }
+                ))
+                .tint(Color.brand)
+
+                HStack(spacing: 0) {
+                    ForEach(Array(EqualizerProcessor.bands.enumerated()), id: \.offset) { index, band in
+                        VStack(spacing: 10) {
+                            Text(String(format: "%+.0f", player.equalizerGains.indices.contains(index) ? player.equalizerGains[index] : 0))
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                            Slider(value: Binding(
+                                get: { Double(player.equalizerGains.indices.contains(index) ? player.equalizerGains[index] : 0) },
+                                set: { player.setEqualizerBand(index, gain: Float($0)); selectedPreset = "Własny" }
+                            ), in: -12...12)
+                            .rotationEffect(.degrees(-90))
+                            .frame(width: 105, height: 30)
+                            .disabled(!player.equalizerEnabled)
+                            Text(band.name)
+                                .font(.caption2)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(height: 145)
+
+                HStack {
+                    Text("−12 dB")
+                    Spacer()
+                    Text("0 dB")
+                    Spacer()
+                    Text("+12 dB")
+                }
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+
+                HStack {
+                    Menu {
+                        ForEach(presets, id: \.0) { preset in
+                            Button(preset.0) {
+                                selectedPreset = preset.0
+                                player.setEqualizerPreset(preset.1)
+                            }
+                        }
+                    } label: {
+                        Label(selectedPreset, systemImage: "slider.horizontal.3")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    Spacer()
+                    Button("Resetuj") {
+                        selectedPreset = "Płaski"
+                        player.resetEqualizer()
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+            }
+            .padding(22)
+            .navigationTitle("Equalizer")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .onAppear {
+            if let preset = presets.first(where: { $0.1 == player.equalizerGains }) {
+                selectedPreset = preset.0
+            } else {
+                selectedPreset = "Własny"
+            }
+        }
+    }
 }

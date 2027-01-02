@@ -43,6 +43,10 @@ final class PlayerStore: ObservableObject {
     @Published var showNowPlaying = false
     @Published var showQueue = false
     @Published var tint: UIColor?
+    @Published var equalizerGains: [Float] = Persist.load("equalizerGains", Array(repeating: 0, count: 5))
+    @Published var equalizerEnabled = UserDefaults.standard.bool(forKey: "equalizerEnabled")
+
+    private let equalizerAudio = EqualizerAudio()
 
     private let player = AVQueuePlayer()
     private var base: [String] = []
@@ -65,6 +69,7 @@ final class PlayerStore: ObservableObject {
         repeatMode = p.rep
         rate = p.rate
         player.defaultRate = Float(rate)
+        equalizerAudio.setGains(equalizerEnabled ? equalizerGains : Array(repeating: 0, count: 5))
 
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, mode: .default, options: [])
@@ -181,9 +186,13 @@ final class PlayerStore: ObservableObject {
         if t.src != nil, !url.isFileURL {
             // Wydania GitHuba oddają pliki jako application/octet-stream - podpowiadamy typ audio.
             let asset = AVURLAsset(url: url, options: ["AVURLAssetOutOfBandMIMETypeKey": "audio/mpeg"])
-            return AVPlayerItem(asset: asset)
+            let item = AVPlayerItem(asset: asset)
+            equalizerAudio.apply(to: item)
+            return item
         }
-        return AVPlayerItem(url: url)
+        let item = AVPlayerItem(url: url)
+        equalizerAudio.apply(to: item)
+        return item
     }
 
     private func observeStatus(_ item: AVPlayerItem) -> NSKeyValueObservation {
@@ -386,6 +395,32 @@ final class PlayerStore: ObservableObject {
         repeatMode = (repeatMode + 1) % 3
         if repeatMode == 2 { cancelPreload() }
         savePrefs()
+    }
+
+    func setEqualizerBand(_ index: Int, gain: Float) {
+        guard index >= 0, index < 5 else { return }
+        if equalizerGains.count != 5 { equalizerGains = Array(repeating: 0, count: 5) }
+        equalizerGains[index] = min(12, max(-12, gain))
+        Persist.store("equalizerGains", equalizerGains)
+        equalizerAudio.setGains(equalizerEnabled ? equalizerGains : Array(repeating: 0, count: 5))
+    }
+
+    func setEqualizerEnabled(_ enabled: Bool) {
+        equalizerEnabled = enabled
+        UserDefaults.standard.set(enabled, forKey: "equalizerEnabled")
+        equalizerAudio.setGains(enabled ? equalizerGains : Array(repeating: 0, count: 5))
+    }
+
+    func setEqualizerPreset(_ gains: [Float]) {
+        equalizerGains = (0..<5).map { $0 < gains.count ? gains[$0] : 0 }
+        equalizerEnabled = true
+        Persist.store("equalizerGains", equalizerGains)
+        UserDefaults.standard.set(true, forKey: "equalizerEnabled")
+        equalizerAudio.setGains(equalizerGains)
+    }
+
+    func resetEqualizer() {
+        setEqualizerPreset(Array(repeating: 0, count: 5))
     }
 
     func cycleRate() {
