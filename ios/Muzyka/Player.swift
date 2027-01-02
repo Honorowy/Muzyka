@@ -187,11 +187,11 @@ final class PlayerStore: ObservableObject {
             // Wydania GitHuba oddają pliki jako application/octet-stream - podpowiadamy typ audio.
             let asset = AVURLAsset(url: url, options: ["AVURLAssetOutOfBandMIMETypeKey": "audio/mpeg"])
             let item = AVPlayerItem(asset: asset)
-            equalizerAudio.apply(to: item)
+            Task { await equalizerAudio.apply(to: item) }
             return item
         }
         let item = AVPlayerItem(url: url)
-        equalizerAudio.apply(to: item)
+        Task { await equalizerAudio.apply(to: item) }
         return item
     }
 
