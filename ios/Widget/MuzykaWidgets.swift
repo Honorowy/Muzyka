@@ -39,7 +39,7 @@ private struct MuzykaWidgetView: View {
                 .font(.caption.weight(.semibold))
         }
         .padding()
-        .containerBackground(.fill.tertiary, for: .widget)
+        .background(Color(.secondarySystemBackground))
     }
 }
 

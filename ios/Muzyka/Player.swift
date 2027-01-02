@@ -538,6 +538,7 @@ final class PlayerStore: ObservableObject {
         )
         Task { @MainActor [weak self] in
             guard let self else { return }
+            guard #available(iOS 16.1, *) else { return }
             if let activity = self.liveActivity, activity.attributes.trackID == track.id {
                 await activity.update(using: state)
                 return
