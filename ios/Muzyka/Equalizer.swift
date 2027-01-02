@@ -155,8 +155,9 @@ private func equalizerTapProcess(
 final class EqualizerAudio {
     let processor = EqualizerProcessor()
 
-    func apply(to item: AVPlayerItem) {
-        guard let track = item.asset.tracks(withMediaType: .audio).first else { return }
+    func apply(to item: AVPlayerItem) async {
+        guard let tracks = try? await item.asset.loadTracks(withMediaType: .audio),
+              let track = tracks.first else { return }
         var callbacks = MTAudioProcessingTapCallbacks(
             version: kMTAudioProcessingTapCallbacksVersion_0,
             clientInfo: Unmanaged.passUnretained(processor).toOpaque(),
