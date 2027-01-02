@@ -1,6 +1,7 @@
 import ActivityKit
 import SwiftUI
 import WidgetKit
+import UIKit
 
 private struct MuzykaEntry: TimelineEntry {
     let date: Date
@@ -106,7 +107,6 @@ struct MuzykaLiveActivityWidget: Widget {
             PlaybackActivityView(context: context)
                 .activityBackgroundTint(Color(.secondarySystemBackground))
                 .activitySystemActionForegroundColor(Color.primary)
-                .widgetURL(URL(string: "muzyka://"))
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -138,7 +138,6 @@ struct MuzykaLiveActivityWidget: Widget {
             } minimal: {
                 Image(systemName: "music.note")
             }
-            .widgetURL(URL(string: "muzyka://"))
             .keylineTint(Color(red: 0.98, green: 0.176, blue: 0.282))
         }
     }

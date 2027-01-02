@@ -2,7 +2,7 @@ name: Muzyka
 options:
   bundleIdPrefix: pl.honorowy
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "16.1"
 settings:
   base:
     SWIFT_VERSION: "5.0"
