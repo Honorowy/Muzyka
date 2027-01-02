@@ -543,10 +543,15 @@ final class PlayerStore: ObservableObject {
                 await activity.update(using: state)
                 return
             }
-            if let old = self.liveActivity {
-                await old.end(dismissalPolicy: .immediate)
-                self.liveActivity = nil
+            if let existing = Activity<PlaybackActivityAttributes>.activities.first(where: { $0.attributes.trackID == track.id }) {
+                self.liveActivity = existing
+                await existing.update(using: state)
+                return
             }
+            for old in Activity<PlaybackActivityAttributes>.activities {
+                await old.end(dismissalPolicy: .immediate)
+            }
+            self.liveActivity = nil
             guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
             do {
                 self.liveActivity = try Activity.request(
@@ -563,10 +568,10 @@ final class PlayerStore: ObservableObject {
     private func endLiveActivity() {
         Task { @MainActor [weak self] in
             guard let self else { return }
-            if let activity = self.liveActivity {
+            for activity in Activity<PlaybackActivityAttributes>.activities {
                 await activity.end(dismissalPolicy: .immediate)
-                self.liveActivity = nil
             }
+            self.liveActivity = nil
         }
     }
 
